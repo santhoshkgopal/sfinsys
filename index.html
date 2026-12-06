@@ -984,7 +984,7 @@
 
         /* Header */
         .app-header-row { padding-top: 12px !important; padding-bottom: 12px !important; }
-        .sf-menu-btn { border-radius: 12px !important; width: 42px !important; height: 42px !important; }
+        .sf-menu-btn { border-radius: 12px !important; width: 42px !important; height: 42px !important; padding: 0 !important; }
         .sf-brand-pill > div:first-child { border-radius: 11px !important; }
         #sfTopTaskbar h1 { font-size: 16px !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
         .sf-brand-pill span.bg-amber-400\/20 { display: none !important; }
@@ -1554,6 +1554,36 @@
   padding: 1px 5px !important;
 }
 
+/* More: two rows until expanded. Main menu: language only */
+.bk-actions:not(.is-expanded) > .bk-extra { display: none !important; }
+#topLeftDropdownMenu { width: 12rem !important; }
+#sfLangDd .sf-lang-dd-item { width: 100%; }
+#bkMorePanel.hidden { display: none; }
+/* Top-left language button: square matching Device Link button */
+#topLeftHamburgerBtn.sf-menu-btn {
+  background: #eff6ff !important;
+  color: #0a52ad !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 12px !important;
+  width: 42px !important;
+  height: 42px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#topLeftHamburgerBtn.sf-menu-btn.is-open {
+  background: var(--bk-blue, #0a5bb8) !important;
+  color: #ffffff !important;
+  border-color: var(--bk-blue, #0a5bb8) !important;
+  box-shadow: 0 0 0 3px rgba(10,91,184,.16) !important;
+}
+
+/* Summary popup: larger boxes */
+.bk-sum-box.bk-sum-lg { padding:18px 10px; gap:8px; border-radius:18px; }
+.bk-sum-lg .bk-sum-ic { width:44px; height:44px; border-radius:13px; font-size:17px; }
+.bk-sum-lg .bk-sum-lbl { font-size:12px; min-height:0; }
+.bk-sum-lg .bk-sum-amt { font-size:20px !important; }
+
+
 /* Language dropdown (above For you card) */
 .sf-lang-dd { position: relative; z-index: 40; }
 .sf-lang-dd.is-open { z-index: 200; }
@@ -1766,115 +1796,25 @@ main { padding-bottom: 110px !important; }
                 <div class="flex items-center gap-2.5 min-w-0">
                     <!-- 3 Horizontal Dash Line Menu Button at Top Left Corner -->
                     <div class="relative shrink-0" id="topLeftMenuWrapper">
-                        <button type="button" onclick="toggleTopLeftMenu(event)" id="topLeftHamburgerBtn" aria-label="Main Menu" aria-expanded="false" class="sf-menu-btn group w-10 h-10 active:scale-95 text-white rounded-2xl flex flex-col items-start justify-center gap-[4px] px-2.5 relative overflow-hidden" title="Main Menu">
-                            <span class="sf-bar sf-bar-top w-5 bg-white block shadow-sm"></span>
-                            <span class="sf-bar sf-bar-mid w-3.5 bg-amber-300 block shadow-sm"></span>
-                            <span class="sf-bar sf-bar-bot w-4 bg-white/95 block shadow-sm"></span>
+                        <button type="button" onclick="toggleTopLeftMenu(event)" id="topLeftHamburgerBtn" aria-label="Language" aria-expanded="false" class="sf-menu-btn active:scale-95 flex items-center justify-center relative" title="Language">
+                            <i class="fa-solid fa-globe text-xs"></i>
                         </button>
 
-                        <!-- Dropdown Menu with Cash Vault, GST Bill, Security, Backup & Sync -->
-                        <div id="topLeftDropdownMenu" class="hidden absolute left-0 top-full mt-2.5 w-64 bg-white/95 backdrop-blur-xl text-slate-900 rounded-2xl shadow-2xl border border-white/60 ring-1 ring-slate-900/10 overflow-hidden z-50">
-                            <div class="bg-gradient-to-r from-brandNavy-900 via-brandNavy-800 to-brandMagenta-800 px-3.5 py-2.5 text-white flex items-center justify-between">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-sparkles text-[9px]"></i> Quick Tools Menu
-                                </span>
-                                <span class="text-[9px] font-bold bg-white/15 px-2 py-0.5 rounded-full border border-white/20">Sfinsys Pro</span>
+                        <!-- Main menu: language options only -->
+                        <div id="topLeftDropdownMenu" class="hidden absolute left-0 top-full mt-2.5 bg-white text-slate-900 rounded-2xl shadow-2xl z-50">
+                            <div class="px-3.5 py-2.5 flex items-center gap-1.5">
+                                <span class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-globe text-amber-300"></i> Language</span>
                             </div>
-                            <div class="p-1.5 space-y-1 text-xs font-extrabold max-h-[75vh] overflow-y-auto">
-                                <button type="button" onclick="selectTopMenuAction('health')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-heart-pulse text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Health Analysis</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">Glucose, BP, Lipids & Vitals</span>
-                                    </div>
-                                    <span class="ml-auto text-[9px] font-black bg-emerald-500 text-white px-1.5 py-0.5 rounded">NEW</span>
+                            <div class="sf-lang-dd p-1.5" id="sfLangDd" role="listbox">
+                                <button type="button" class="sf-lang-dd-item is-active" data-lang="en" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('en');toggleTopLeftMenu();">
+                                    English <i class="fa-solid fa-check sf-lang-check"></i>
                                 </button>
-                                <button type="button" onclick="selectTopMenuAction('whole_statement')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-file-lines text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Whole Statement</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">All Transactions Statement</span>
-                                    </div>
+                                <button type="button" class="sf-lang-dd-item" data-lang="kn" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('kn');toggleTopLeftMenu();" style="font-family: 'Noto Sans Kannada', system-ui, sans-serif;">
+                                    ಕನ್ನಡ <i class="fa-solid fa-check sf-lang-check"></i>
                                 </button>
-                                <button type="button" onclick="selectTopMenuAction('entries')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-list-check text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Ledger</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">All Transaction Entries & Filter</span>
-                                    </div>
+                                <button type="button" class="sf-lang-dd-item" data-lang="ml" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('ml');toggleTopLeftMenu();" style="font-family: 'Noto Sans Malayalam', system-ui, sans-serif;">
+                                    മലയാളം <i class="fa-solid fa-check sf-lang-check"></i>
                                 </button>
-                                <button type="button" onclick="selectTopMenuAction('cash')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-vault text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Cash Vault</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">Cash on Hand & Passbook</span>
-                                    </div>
-                                </button>
-                                <button type="button" onclick="selectTopMenuAction('personal')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-purple-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-house-chimney-crack text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Personal Income &amp; Expense</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">Home Construction, Salary, Loan &amp; Maintenance</span>
-                                    </div>
-                                </button>
-                                <button type="button" onclick="selectTopMenuAction('gst')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brandMagenta-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-brandMagenta-100 text-brandMagenta-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-file-invoice-dollar text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">GST Invoice & Quotation</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">Tax Invoice / Customer Quotation</span>
-                                    </div>
-                                </button>
-                                <button type="button" onclick="selectTopMenuAction('gold')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-amber-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-coins text-sm"></i>
-                                    </span>
-                                    <div class="min-w-0">
-                                        <span class="block text-xs font-black text-slate-900">Today's Gold Rate</span>
-                                        <span id="menuGoldRateSubtext" class="block text-[9px] font-semibold text-slate-500 truncate">24K, 22K, 18K & Jewellery Estimator</span>
-                                    </div>
-                                </button>
-                                <button type="button" onclick="selectTopMenuAction('linked')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-qrcode text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Device Link</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">QR code &amp; barcode to link Mobile &amp; Computer</span>
-                                    </div>
-                                    <span class="ml-auto text-[9px] font-black bg-emerald-500 text-white px-1.5 py-0.5 rounded">NEW</span>
-                                </button>
-                                <button type="button" onclick="selectTopMenuAction('security')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-amber-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-shield-halved text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Security</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">PIN, Profile & Account Settings</span>
-                                    </div>
-                                </button>
-                                <button type="button" onclick="selectTopMenuAction('backup')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brandNavy-50 text-slate-800 transition text-left">
-                                    <span class="w-8 h-8 rounded-lg bg-brandNavy-100 text-brandNavy-700 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-database text-sm"></i>
-                                    </span>
-                                    <div>
-                                        <span class="block text-xs font-black text-slate-900">Backup & Sync</span>
-                                        <span class="block text-[9px] font-semibold text-slate-500">Cross-Device Sync & JSON Backup</span>
-                                    </div>
-                                </button>
-
-
                             </div>
                         </div>
                     </div>
@@ -1890,7 +1830,7 @@ main { padding-bottom: 110px !important; }
                                 <h1 class="font-black text-sm text-white tracking-tight leading-none drop-shadow-sm">Sfinsys Pro</h1>
                                 <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/35 leading-none">PRO</span>
                             </div>
-                            <p class="text-[10px] text-white/90 font-semibold truncate max-w-[135px] sm:max-w-xs mt-0.5 leading-tight" id="topBarSubtitle">Master Combined Ledger</p>
+                            <p class="text-[10px] text-white/90 font-semibold truncate max-w-[135px] sm:max-w-xs mt-0.5 leading-tight" id="topBarSubtitle"></p>
                         </div>
                     </div>
                 </div>
@@ -1964,15 +1904,21 @@ main { padding-bottom: 110px !important; }
 
                 <!-- ===== QUICK ACTIONS GRID ===== -->
                 <div class="bk-panel">
-                    <div class="bk-actions">
+                    <div class="bk-actions" id="bkActions">
                         <button type="button" onclick="openModal('transactionModal')"><span class="bk-ai c-blue"><i class="fa-solid fa-plus"></i></span>Add Entry</button>
                         <button type="button" onclick="openModal('partyModal')"><span class="bk-ai c-indigo"><i class="fa-solid fa-user-plus"></i></span>New Party</button>
                         <button type="button" onclick="selectTopMenuAction('entries')"><span class="bk-ai c-sky"><i class="fa-solid fa-book"></i></span>Ledger</button>
-                        <button type="button" onclick="selectTopMenuAction('cash')"><span class="bk-ai c-green"><i class="fa-solid fa-vault"></i></span>Cash Vault</button>
+                        <button type="button" onclick="openModal('summaryModal')"><span class="bk-ai c-violet"><i class="fa-solid fa-chart-pie"></i></span>Summary</button>
                         <button type="button" onclick="selectTopMenuAction('gst')"><span class="bk-ai c-violet"><i class="fa-solid fa-file-invoice"></i></span>GST Bill</button>
                         <button type="button" onclick="selectTopMenuAction('gold')"><span class="bk-ai c-gold"><i class="fa-solid fa-coins"></i></span>Gold Rate</button>
                         <button type="button" onclick="selectTopMenuAction('personal')"><span class="bk-ai c-rose"><i class="fa-solid fa-wallet"></i></span>Personal</button>
-                        <button type="button" onclick="toggleTopLeftMenu(event)"><span class="bk-ai c-slate"><i class="fa-solid fa-grip"></i></span>More</button>
+                        <button type="button" id="bkMoreBtn" onclick="toggleMoreActions()" aria-expanded="false" aria-controls="bkMorePanel"><span class="bk-ai c-slate"><i class="fa-solid fa-grip"></i></span><span id="bkMoreLabel">More</span></button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('health')"><span class="bk-ai c-green"><i class="fa-solid fa-heart-pulse"></i></span>Health</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('whole_statement')"><span class="bk-ai c-indigo"><i class="fa-solid fa-file-lines"></i></span>Statement</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('linked')"><span class="bk-ai c-sky"><i class="fa-solid fa-qrcode"></i></span>Device Link</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('security')"><span class="bk-ai c-gold"><i class="fa-solid fa-shield-halved"></i></span>Security</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('backup')"><span class="bk-ai c-blue"><i class="fa-solid fa-database"></i></span>Backup &amp; Sync</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('cash')"><span class="bk-ai c-green"><i class="fa-solid fa-vault"></i></span>Cash Vault</button>
                     </div>
                 </div>
 
@@ -1983,16 +1929,6 @@ main { padding-bottom: 110px !important; }
                         <span id="partySearchCount" class="bk-chip">0 Parties</span>
                     </div>
                     <div class="bk-panel space-y-3">
-                        <div class="relative">
-                            <input type="text" id="mainCustomerSearchInput" oninput="handleCustomerSearchInput()" placeholder="Search name, mobile, reference, or bank..." class="w-full pl-11 pr-10 py-3 rounded-2xl text-sm">
-                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <button onclick="clearMainCustomerSearch()" id="clearCustomerSearchBtn" class="hidden absolute right-2.5 top-2.5 text-slate-500 hover:text-slate-800 p-0.5">
-                            <i class="fa-solid fa-xmark text-xs"></i>
-                        </button>
-                            <div id="autocompleteSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-amber-500/50 rounded-xl shadow-2xl z-50 max-h-48 overflow-y-auto text-black">
-                            <!-- Dynamic Autocomplete Results -->
-                        </div>
-                        </div>
                         <select id="partyFilterSelect" onchange="onPartyFilterChange()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-black focus:ring-2 focus:ring-brandMagenta-500 focus:outline-none">
                             <option value="" style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800;">-- Master Combined Ledger (All Parties) --</option>
                         </select>
@@ -2015,58 +1951,10 @@ main { padding-bottom: 110px !important; }
                     </div>
                 </div>
 
-                <!-- ===== SUMMARY LIST ===== -->
-                <div>
-                    <div class="bk-section-head">
-                        <h3>Summary</h3>
-                        <button type="button" onclick="selectTopMenuAction('entries')" class="bk-link">View ledger</button>
-                    </div>
-                    <div class="bk-sum-grid">
-                        <div class="bk-sum-box">
-                            <span class="bk-sum-ic c-rose"><i class="fa-solid fa-arrow-up-right"></i></span>
-                            <span class="bk-sum-lbl">Total given</span>
-                            <h3 id="statTotalGiven" class="bk-sum-amt text-rose-600 sf-bal">₹0.00</h3>
-                        </div>
-                        <div class="bk-sum-box">
-                            <span class="bk-sum-ic c-green"><i class="fa-solid fa-arrow-down-left"></i></span>
-                            <span class="bk-sum-lbl">Principal received</span>
-                            <h3 id="statTotalReceived" class="bk-sum-amt text-emerald-600 sf-bal">₹0.00</h3>
-                        </div>
-                        <div class="bk-sum-box">
-                            <span class="bk-sum-ic c-blue"><i class="fa-solid fa-percent"></i></span>
-                            <span class="bk-sum-lbl">Gross interest</span>
-                            <h3 id="statTotalInterest" class="bk-sum-amt text-brandMagenta-600 sf-bal">₹0.00</h3>
-                        </div>
-                        <div class="bk-sum-box">
-                            <span class="bk-sum-ic c-violet"><i class="fa-solid fa-receipt"></i></span>
-                            <span class="bk-sum-lbl">Interest paid</span>
-                            <h3 id="statInterestPaid" class="bk-sum-amt text-purple-600 sf-bal">₹0.00</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== LANGUAGE + FOR YOU ===== -->
+                <!-- ===== FOR YOU ===== -->
                 <div style="position: relative; z-index: 60; overflow: visible;">
                     <div class="bk-section-head" style="margin-bottom: 8px; overflow: visible;">
                         <h3>For you</h3>
-                        <div class="sf-lang-dd" id="sfLangDd">
-                            <button type="button" class="sf-lang-dd-btn" id="sfLangDdBtn" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.toggleDd(event);" aria-haspopup="listbox" aria-expanded="false">
-                                <i class="fa-solid fa-globe"></i>
-                                <span id="sfLangDdLabel">English</span>
-                                <i class="fa-solid fa-chevron-down"></i>
-                            </button>
-                            <div class="sf-lang-dd-menu" id="sfLangDdMenu" role="listbox">
-                                <button type="button" class="sf-lang-dd-item is-active" data-lang="en" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('en');">
-                                    English <i class="fa-solid fa-check sf-lang-check"></i>
-                                </button>
-                                <button type="button" class="sf-lang-dd-item" data-lang="kn" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('kn');" style="font-family: 'Noto Sans Kannada', system-ui, sans-serif;">
-                                    ಕನ್ನಡ <i class="fa-solid fa-check sf-lang-check"></i>
-                                </button>
-                                <button type="button" class="sf-lang-dd-item" data-lang="ml" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('ml');" style="font-family: 'Noto Sans Malayalam', system-ui, sans-serif;">
-                                    മലയാളം <i class="fa-solid fa-check sf-lang-check"></i>
-                                </button>
-                            </div>
-                        </div>
                     </div>
                     <div class="bk-carousel no-scrollbar">
                         <div class="bk-offer bk-offer-blue">
@@ -3908,6 +3796,46 @@ main { padding-bottom: 110px !important; }
     </div>
 
     <!-- Modal: Invite Friends -->
+    <div id="summaryModal" class="fixed inset-0 bg-brandNavy-950/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden no-print" onclick="if(event.target===this)closeModal('summaryModal')">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl sheet-up text-slate-800 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="w-9 h-9 bg-violet-100 text-violet-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Summary</h3>
+                </div>
+                <button type="button" onclick="closeModal('summaryModal')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="bk-sum-grid">
+                <div class="bk-sum-box bk-sum-lg">
+                    <span class="bk-sum-ic c-rose"><i class="fa-solid fa-arrow-up-right"></i></span>
+                    <span class="bk-sum-lbl">Total given</span>
+                    <h3 id="statTotalGiven" class="bk-sum-amt text-rose-600 sf-bal">₹0.00</h3>
+                </div>
+                <div class="bk-sum-box bk-sum-lg">
+                    <span class="bk-sum-ic c-green"><i class="fa-solid fa-arrow-down-left"></i></span>
+                    <span class="bk-sum-lbl">Principal received</span>
+                    <h3 id="statTotalReceived" class="bk-sum-amt text-emerald-600 sf-bal">₹0.00</h3>
+                </div>
+                <div class="bk-sum-box bk-sum-lg">
+                    <span class="bk-sum-ic c-blue"><i class="fa-solid fa-percent"></i></span>
+                    <span class="bk-sum-lbl">Gross interest</span>
+                    <h3 id="statTotalInterest" class="bk-sum-amt text-brandMagenta-600 sf-bal">₹0.00</h3>
+                </div>
+                <div class="bk-sum-box bk-sum-lg">
+                    <span class="bk-sum-ic c-violet"><i class="fa-solid fa-receipt"></i></span>
+                    <span class="bk-sum-lbl">Interest paid</span>
+                    <h3 id="statInterestPaid" class="bk-sum-amt text-purple-600 sf-bal">₹0.00</h3>
+                </div>
+                <div class="bk-sum-box bk-sum-lg" style="grid-column: 1 / -1;">
+                    <span class="bk-sum-ic c-blue"><i class="fa-solid fa-scissors"></i></span>
+                    <span class="bk-sum-lbl">Round off</span>
+                    <h3 id="statRoundOff" class="bk-sum-amt text-sky-700 sf-bal">₹0.00</h3>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal('summaryModal'); selectTopMenuAction('entries')" class="w-full py-3 bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow flex items-center justify-center gap-2"><i class="fa-solid fa-book"></i> View ledger</button>
+        </div>
+    </div>
+
     <div id="inviteModal" class="fixed inset-0 bg-brandNavy-950/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden no-print">
         <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl sheet-up text-slate-800 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
@@ -4111,15 +4039,15 @@ main { padding-bottom: 110px !important; }
                 <div class="grid grid-cols-3 gap-2">
                     <div class="bg-slate-900/90 p-2 rounded-xl border border-amber-400/30 text-center">
                         <span class="bg-brandMagenta-500/30 text-brandMagenta-200 text-[8px] font-black px-1 py-0.5 rounded uppercase block mb-1">24K (999)</span>
-                        <p id="modalGoldRate24kDisplay" class="text-xs font-black text-amber-300">₹13,985/ g</p>
+                        <p id="modalGoldRate24kDisplay" class="text-xs font-black text-amber-300">₹13,200 / g</p>
                     </div>
                     <div class="bg-slate-900/90 p-2 rounded-xl border border-amber-400/30 text-center">
                         <span class="bg-brandMagenta-500/30 text-brandMagenta-200 text-[8px] font-black px-1 py-0.5 rounded uppercase block mb-1">22K (916)</span>
-                        <p id="modalGoldRate22kDisplay" class="text-xs font-black text-amber-400">₹12,815 / g</p>
+                        <p id="modalGoldRate22kDisplay" class="text-xs font-black text-amber-400">₹12,100 / g</p>
                     </div>
                     <div class="bg-slate-900/90 p-2 rounded-xl border border-amber-400/30 text-center">
                         <span class="bg-brandMagenta-500/30 text-brandMagenta-200 text-[8px] font-black px-1 py-0.5 rounded uppercase block mb-1">18K (750)</span>
-                        <p id="modalGoldRate18kDisplay" class="text-xs font-black text-amber-200">₹10,490 / g</p>
+                        <p id="modalGoldRate18kDisplay" class="text-xs font-black text-amber-200">₹9,900 / g</p>
                     </div>
                 </div>
 
@@ -4539,11 +4467,12 @@ main { padding-bottom: 110px !important; }
                 <!-- Interest Terms -->
                 <div class="p-3 bg-amber-50/50 border border-amber-200 rounded-xl space-y-2">
                     <label class="block font-bold text-amber-950">Interest Terms</label>
-                    <div class="grid grid-cols-2 gap-2">
+                    <div id="partyTermsGrid" class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-bold text-slate-600">Calculation Method</label>
                             <select id="partyCalcSystem" onchange="onPartyModalSystemChange()" class="w-full border border-slate-300 rounded-lg p-2 font-black">
-                                <option value="zero_interest">Zero Interest / Fixed Interest</option>
+                                <option value="zero_interest">Zero Interest</option>
+                                <option value="fixed_interest">Fixed Interest</option>
                                 <option value="rupee_monthly" selected>₹ / ₹100 / Month</option>
                                 <option value="simple_pa">Simple % p.a.</option>
                                 <option value="compound_pa">Compound % p.a</option>
@@ -4551,8 +4480,8 @@ main { padding-bottom: 110px !important; }
                             </select>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-slate-600">Interest Rate</label>
-                            <input type="number" id="partyCalcRate" step="0.01" value="2" required class="w-full border border-slate-300 rounded-lg p-2 font-black">
+                            <label id="partyCalcRateLabel" class="block text-[10px] font-bold text-slate-600">Interest Rate</label>
+                            <input type="number" min="0" id="partyCalcRate" step="0.01" value="2" required class="w-full border border-slate-300 rounded-lg p-2 font-black">
                         </div>
                     </div>
                 </div>
@@ -5025,10 +4954,10 @@ main { padding-bottom: 110px !important; }
         // GOLD RATE CONFIGURATION (EDIT THESE VALUES IN HTML CODE TO SET DEFAULTS)
         // Changing the numbers below will automatically reflect in the application:
         // =========================================================================
-        const HTML_GOLD_RATE_24K = 13205; // 24K (999) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_24K = 13200; // 24K (999) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_22K = 12100; // 22K (916) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_18K = 9905; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "26/11/2026, 12:08:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_18K = 9900; // 18K (750) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_UPDATED_AT = "06/12/2026, 08:22:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -6379,6 +6308,16 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
 
+        function toggleMoreActions() {
+            const grid = document.getElementById('bkActions');
+            const btn = document.getElementById('bkMoreBtn');
+            const open = grid.classList.toggle('is-expanded');
+            btn.setAttribute('aria-expanded', String(open));
+            btn.querySelector('i').className = 'fa-solid ' + (open ? 'fa-chevron-up' : 'fa-grip');
+            document.getElementById('bkMoreLabel').textContent = open ? 'Less' : 'More';
+            if (window.SFLang) window.SFLang.reapply();
+        }
+
         function toggleTopLeftMenu(e) {
             if (e) e.stopPropagation();
             const menu = document.getElementById('topLeftDropdownMenu');
@@ -6485,7 +6424,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     ? selectedLedgerCustomerId
                     : document.getElementById('partyFilterSelect')?.value;
                 const party = parties.find(p => p.id === pid);
-                document.getElementById('topBarSubtitle').innerText = party ? party.name : (tabName === 'entries' ? 'Customer Ledger Directory' : 'Master Combined Ledger');
+                document.getElementById('topBarSubtitle').innerText = party ? party.name : (tabName === 'entries' ? 'Customer Ledger Directory' : '');
             }
         }
 
@@ -6509,12 +6448,21 @@ window.addEventListener('DOMContentLoaded', () => {
             const system = document.getElementById('partyCalcSystem').value;
             const rateInput = document.getElementById('partyCalcRate');
 
+            const rateLabel = document.getElementById('partyCalcRateLabel');
+            if (rateLabel) rateLabel.textContent = system === 'fixed_interest' ? 'Interest Amount (₹)' : 'Interest Rate';
+
+            // A fixed rupee amount and a percentage rate are not interchangeable, so clear the box when switching between them
+            const wasFixed = rateInput.dataset.fixed === '1';
+            const isFixed = system === 'fixed_interest';
+            rateInput.dataset.fixed = isFixed ? '1' : '0';
+            if (isFixed !== wasFixed) rateInput.value = isFixed ? '' : 0;
+
             if (system === 'zero_interest') {
                 rateInput.value = 0;
                 rateInput.disabled = true;
             } else {
                 rateInput.disabled = false;
-                if (parseFloat(rateInput.value) === 0) {
+                if (!isFixed && parseFloat(rateInput.value) === 0) {
                     rateInput.value = (system === 'rupee_monthly' || system === 'compound_pm') ? 2 : 12;
                 }
             }
@@ -6546,6 +6494,11 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
 
+        // The "Given" ledger entry created from the Amount Given box in Fixed Interest terms
+        function findFixedGivenEntry(partyId) {
+            return transactions.find(t => t.partyId === partyId && t.type === 'GIVEN' && t.fromPartyTerms);
+        }
+
         function saveParty(e) {
             e.preventDefault();
             const editId = document.getElementById('partyEditId').value;
@@ -6561,27 +6514,32 @@ window.addEventListener('DOMContentLoaded', () => {
 
             if (!name) return;
 
+            const partyId = editId || 'p_' + Date.now();
             if (editId) {
                 const party = parties.find(p => p.id === editId);
                 if (party) Object.assign(party, { name, phone, ref, bankAcc, upiId, notes, important, calcSystem, calcRate });
             } else {
-                parties.push({ id: 'p_' + Date.now(), name, phone, ref, bankAcc, upiId, notes, important, calcSystem, calcRate });
+                parties.push({ id: partyId, name, phone, ref, bankAcc, upiId, notes, important, calcSystem, calcRate });
             }
+
 
             saveStorage();
             populatePartyDropdowns();
             renderPartiesList();
+            renderLedgerTable();
+            renderCashList();
             updateImportantBellBadge();
             closeModal('partyModal');
             document.getElementById('partyForm').reset();
             document.getElementById('partyEditId').value = '';
             document.getElementById('partyModalTitle').innerText = "Add Party Account";
+            onPartyFilterChange();
             updateStats();
             showToast("Party Profile Saved!");
         }
 
         function handleCustomerSearchInput() {
-            const query = document.getElementById('mainCustomerSearchInput').value.trim();
+            const inp = document.getElementById('mainCustomerSearchInput'); if (!inp) return; const query = inp.value.trim();
             const autocompleteBox = document.getElementById('autocompleteSuggestions');
             const clearBtn = document.getElementById('clearCustomerSearchBtn');
 
@@ -6624,15 +6582,17 @@ window.addEventListener('DOMContentLoaded', () => {
         function selectPartyFromAutocomplete(partyId) {
             const party = parties.find(p => p.id === partyId);
             if (!party) return;
-            document.getElementById('mainCustomerSearchInput').value = party.name;
-            document.getElementById('autocompleteSuggestions').classList.add('hidden');
+            const inp = document.getElementById('mainCustomerSearchInput'); if (inp) inp.value = party.name;
+            const ac = document.getElementById('autocompleteSuggestions'); if (ac) ac.classList.add('hidden');
             document.getElementById('partyFilterSelect').value = partyId;
             onPartyFilterChange();
         }
 
         function filterPartyDropdownOptions() {
-            const query = document.getElementById('mainCustomerSearchInput').value.toLowerCase().trim();
+            const searchEl = document.getElementById('mainCustomerSearchInput');
+            const query = searchEl ? searchEl.value.toLowerCase().trim() : '';
             const selectEl = document.getElementById('partyFilterSelect');
+            if (!selectEl) return;
             const currentVal = selectEl.value;
             selectEl.innerHTML = '<option value="" style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800;">-- Master Combined Ledger (All Parties) --</option>';
 
@@ -6643,13 +6603,14 @@ window.addEventListener('DOMContentLoaded', () => {
                     selectEl.innerHTML += `<option value="${p.id}" style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800;">${p.name} ${p.phone ? `(${p.phone})` : ''}</option>`;
                 }
             });
-            document.getElementById('partySearchCount').innerText = `${matchCount} Parties`;
+            const countEl = document.getElementById('partySearchCount');
+            if (countEl) countEl.innerText = `${matchCount} Parties`;
             if ([...selectEl.options].some(o => o.value === currentVal)) selectEl.value = currentVal;
         }
 
         function clearMainCustomerSearch() {
-            document.getElementById('mainCustomerSearchInput').value = '';
-            document.getElementById('autocompleteSuggestions').classList.add('hidden');
+            const inp = document.getElementById('mainCustomerSearchInput'); if (inp) inp.value = '';
+            const ac = document.getElementById('autocompleteSuggestions'); if (ac) ac.classList.add('hidden');
             filterPartyDropdownOptions();
             document.getElementById('partyFilterSelect').value = '';
             onPartyFilterChange();
@@ -6727,7 +6688,7 @@ window.addEventListener('DOMContentLoaded', () => {
         function onPartyFilterChange() {
             const pid = document.getElementById('partyFilterSelect').value;
             const party = parties.find(p => p.id === pid);
-            document.getElementById('topBarSubtitle').innerText = party ? party.name : 'Master Combined Ledger';
+            document.getElementById('topBarSubtitle').innerText = party ? party.name : '';
 
             const qrCard = document.getElementById('mainViewUpiQrCard');
             if (party && party.upiId) {
@@ -6750,6 +6711,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
         function getSystemDisplayLabel(sys, rate) {
             if (sys === 'zero_interest') return '0% (Zero Interest)';
+            if (sys === 'fixed_interest') return `₹${rate} Fixed Interest`;
             if (sys === 'rupee_monthly') return `₹${rate}/₹100/mo`;
             if (sys === 'simple_pa') return `${rate}% Simple p.a.`;
             if (sys === 'compound_pa') return `${rate}% Compound p.a.`;
@@ -7246,7 +7208,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
             if (editId) {
                 const idx = transactions.findIndex(t => t.id === editId);
-                if (idx !== -1) transactions[idx] = { id: editId, partyId, type, amount, date, mode, note, docDataUrl };
+                if (idx !== -1) transactions[idx] = { ...transactions[idx], id: editId, partyId, type, amount, date, mode, note, docDataUrl };
             } else {
                 transactions.push({ id: 't_' + Date.now(), partyId, type, amount, date, mode, note, docDataUrl });
             }
@@ -7352,7 +7314,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 else if (t.type === 'ROUND_OFF') roundOffTotal += t.amount;
                 else if (t.type === 'INTEREST_PAID') interestPaidTotal += t.amount;
 
-                if (system === 'zero_interest' || rate === 0) return;
+                if (system === 'zero_interest' || system === 'fixed_interest' || rate === 0) return;
 
                 if (t.type === 'GIVEN' || t.type === 'RECEIVED' || t.type === 'ROUND_OFF') {
                     const startObj = new Date(t.date);
@@ -7373,7 +7335,24 @@ window.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
+            // Fixed Interest: a one-time rupee amount that does not grow with time
+            if (system === 'fixed_interest' && totalGiven > 0) grossInterest = rate;
+
             grossInterest = Math.max(0, grossInterest);
+
+            // Fixed Interest only: every payment clears the interest first, and whatever is left over reduces the principal
+            if (system === 'fixed_interest') {
+                const isPayment = t => t.type === 'RECEIVED' || t.type === 'INTEREST_PAID';
+                // Payments made before a statement's start date have already used up part of the interest
+                const paidBefore = filterStartDateStr
+                    ? transactions.filter(t => t.partyId === partyId && t.date < filterStartDateStr && t.date <= targetDateStr && isPayment(t)).reduce((sum, t) => sum + t.amount, 0)
+                    : 0;
+                const paidNow = totalReceived + interestPaidTotal;
+                const toInterest = Math.min(rate, paidBefore + paidNow) - Math.min(rate, paidBefore);
+                interestPaidTotal = toInterest;
+                totalReceived = paidNow - toInterest;
+            }
+
             let netBalance = Math.max(0, totalGiven - totalReceived);
             let pendingInterest = Math.max(0, grossInterest - interestPaidTotal);
 
@@ -7394,7 +7373,7 @@ window.addEventListener('DOMContentLoaded', () => {
             const activePartyId = document.getElementById('partyFilterSelect').value;
             const asOfDateStr = new Date().toISOString().split('T')[0];
 
-            let totalGiven = 0, totalReceived = 0, netBalance = 0, grossInterest = 0, interestPaid = 0, totalPayable = 0;
+            let totalGiven = 0, totalReceived = 0, netBalance = 0, grossInterest = 0, interestPaid = 0, totalPayable = 0, roundOff = 0;
 
             if (activePartyId) {
                 const m = calculatePartyMetrics(activePartyId, asOfDateStr);
@@ -7404,6 +7383,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 grossInterest = m.grossInterest;
                 interestPaid = m.interestPaidTotal;
                 totalPayable = m.totalPayable;
+                roundOff = m.roundOffTotal;
             } else {
                 parties.forEach(p => {
                     const m = calculatePartyMetrics(p.id, asOfDateStr);
@@ -7413,6 +7393,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     grossInterest += m.grossInterest;
                     interestPaid += m.interestPaidTotal;
                     totalPayable += m.totalPayable;
+                    roundOff += m.roundOffTotal;
                 });
             }
 
@@ -7422,6 +7403,7 @@ window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('statTotalInterest').innerText = formatINR(grossInterest);
             document.getElementById('statInterestPaid').innerText = formatINR(interestPaid);
             document.getElementById('statTotalPayable').innerText = formatINR(totalPayable);
+            document.getElementById('statRoundOff').innerText = formatINR(roundOff);
         }
 
         let selectedLedgerCustomerId = '';
@@ -8657,6 +8639,9 @@ window.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('txnRoundOffBanner')?.classList.add('hidden');
             }
             if (id === 'partyModal') {
+                // Clear the form so the next "New Party" does not inherit these terms
+                document.getElementById('partyForm').reset();
+                onPartyModalSystemChange();
                 document.getElementById('partyEditId').value = '';
                 document.getElementById('partyModalTitle').innerText = "Add Party Account";
                 const impNew = document.getElementById('partyImportant');
@@ -14016,6 +14001,7 @@ const SfLink = (() => {
       "History": "ಇತಿಹಾಸ",
       "Parties": "ಪಾರ್ಟಿಗಳು",
       "More": "ಇನ್ನಷ್ಟು",
+      "Less": "ಕಡಿಮೆ",
       "NEW": "ಹೊಸದು",
       "PRO": "ಪ್ರೊ",
       "Back to Home": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
@@ -14108,7 +14094,13 @@ const SfLink = (() => {
       "Interest Rate": "ಬಡ್ಡಿ ದರ",
       "Calculation Method": "ಲೆಕ್ಕಾಚಾರದ ವಿಧಾನ",
       "Interest Terms": "ಬಡ್ಡಿ ನಿಯಮಗಳು",
+      "Amount Given (₹)": "ನೀಡಿದ ಮೊತ್ತ (₹)",
+      "Interest Amount (₹)": "ಬಡ್ಡಿ ಮೊತ್ತ (₹)",
       "Zero Interest / Fixed Interest": "ಶೂನ್ಯ ಬಡ್ಡಿ / ನಿಗದಿತ ಬಡ್ಡಿ",
+      "Zero Interest": "ಶೂನ್ಯ ಬಡ್ಡಿ",
+      "Fixed Interest": "ನಿಗದಿತ ಬಡ್ಡಿ",
+      "Fixed Interest Amount (₹)": "ನಿಗದಿತ ಬಡ್ಡಿ ಮೊತ್ತ (₹)",
+      "Round off": "ರೌಂಡ್ ಆಫ್",
       "₹ / ₹100 / Month": "₹ / ₹100 / ತಿಂಗಳು",
       "Simple % p.a.": "ಸರಳ ಬಡ್ಡಿ % ವಾರ್ಷಿಕ",
       "Compound % p.a": "ಚಕ್ರಬಡ್ಡಿ % ವಾರ್ಷಿಕ",
@@ -14830,6 +14822,7 @@ const SfLink = (() => {
       "History": "ചരിത്രം",
       "Parties": "പാർട്ടികൾ",
       "More": "കൂടുതൽ",
+      "Less": "കുറവ്",
       "NEW": "പുതിയത്",
       "PRO": "പ്രോ",
       "Back to Home": "ഹോമിലേക്ക് മടങ്ങുക",
@@ -14922,6 +14915,11 @@ const SfLink = (() => {
       "Interest Rate": "പലിശ നിരക്ക്",
       "Calculation Method": "കണക്കുകൂട്ടൽ രീതി",
       "Interest Terms": "പലിശ വ്യവസ്ഥകൾ",
+      "Amount Given (₹)": "നൽകിയ തുക (₹)",
+      "Interest Amount (₹)": "പലിശ തുക (₹)",
+      "Zero Interest": "പലിശ രഹിതം",
+      "Fixed Interest": "നിശ്ചിത പലിശ",
+      "Round off": "റൗണ്ട് ഓഫ്",
       "Zero Interest / Fixed Interest": "പലിശ രഹിതം / നിശ്ചിത പലിശ",
       "₹ / ₹100 / Month": "₹ / ₹100 / മാസം",
       "Simple % p.a.": "സാധാരണ പലിശ % വാർഷികം",
