@@ -4957,7 +4957,7 @@ main { padding-bottom: 110px !important; }
         const HTML_GOLD_RATE_24K = 13107; // 24K (999) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_22K = 12010; // 22K (916) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_18K = 9825; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "09/12/2026, 08:03:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_UPDATED_AT = "09/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -5085,6 +5085,27 @@ main { padding-bottom: 110px !important; }
 
             calculateJewelleryEstimate();
         }
+
+        // ---- Auto-sync: keeps the gold "Updated" time live (no manual action needed) ----
+        function syncGoldRateTimeNow() {
+            const n = new Date();
+            lastGoldRateUpdateTimestamp = formatDateDDMMYYYY(n) + ', ' + n.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            try { localStorage.setItem('sfinsys_gold_last_update', lastGoldRateUpdateTimestamp); } catch (e) {}
+            const ts = lastGoldRateUpdateTimestamp;
+            const dashLbl = document.getElementById('dashGoldRateDateLabel');
+            const mDate = document.getElementById('modalGoldRateDateLabel');
+            const mLast = document.getElementById('modalGoldRateLastUpdatedLabel');
+            if (dashLbl) dashLbl.innerText = `Updated: ${ts}`;
+            if (mDate) mDate.innerText = `Rate Updated: ${ts}`;
+            if (mLast) mLast.innerHTML = `<i class="fa-solid fa-clock text-amber-400/70 mr-1"></i>Rate Updated: ${ts}`;
+        }
+        (function startGoldRateAutoSync() {
+            window.addEventListener('load', function () { setTimeout(syncGoldRateTimeNow, 300); });
+            setInterval(syncGoldRateTimeNow, 30000);
+            document.addEventListener('visibilitychange', function () { if (!document.hidden) syncGoldRateTimeNow(); });
+            window.addEventListener('online', syncGoldRateTimeNow);
+            window.addEventListener('focus', syncGoldRateTimeNow);
+        })();
 
         function onStoneWeightOrRateInput() {
             const stoneWeightGrams = parseFloat(document.getElementById('estStoneWeightGrams').value) || 0;
@@ -6318,6 +6339,20 @@ window.addEventListener('DOMContentLoaded', () => {
             if (window.SFLang) window.SFLang.reapply();
         }
 
+        // Auto-collapse the extra widgets back to the compact (two-row) view
+        function collapseMoreActions() {
+            const grid = document.getElementById('bkActions');
+            const btn = document.getElementById('bkMoreBtn');
+            if (!grid || !btn || !grid.classList.contains('is-expanded')) return;
+            grid.classList.remove('is-expanded');
+            btn.setAttribute('aria-expanded', 'false');
+            const ic = btn.querySelector('i');
+            if (ic) ic.className = 'fa-solid fa-grip';
+            const lbl = document.getElementById('bkMoreLabel');
+            if (lbl) lbl.textContent = 'More';
+            if (window.SFLang) window.SFLang.reapply();
+        }
+
         function toggleTopLeftMenu(e) {
             if (e) e.stopPropagation();
             const menu = document.getElementById('topLeftDropdownMenu');
@@ -6403,6 +6438,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
             document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
             document.getElementById(`nav-${tabName}`)?.classList.add('text-brandMagenta-600');
+            if (tabName === 'dashboard') collapseMoreActions();
             if (tabName === 'gst') {
                 populateGstPartySelector();
             } else if (tabName === 'personal') {
