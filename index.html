@@ -600,11 +600,11 @@
 
         /* App bar: keep a clear gap between status bar, title bar and the power-off button (APK / WebView) */
         .app-header-safe {
-            padding-top: max(env(safe-area-inset-top, 0px), 4px);
+            padding-top: env(safe-area-inset-top, 0px);
             padding-left: env(safe-area-inset-left, 0px);
             padding-right: env(safe-area-inset-right, 0px);
         }
-        .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 4px; padding-bottom: 4px; gap: 10px; }
+        .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 2px; padding-bottom: 2px; gap: 10px; }
         .app-header-actions { gap: 8px; margin-left: 6px; margin-right: 2px; flex-shrink: 0; }
         .app-power-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
     
@@ -1002,13 +1002,13 @@
         #appMainContent .text-\[10px\] { font-size: 11px !important; }
         #appMainContent .text-\[9px\] { font-size: 10px !important; }
 
-        /* Header — compact height (reduced vertical length) */
-        .app-header-row { padding-top: 4px !important; padding-bottom: 4px !important; }
-        .sf-menu-btn { border-radius: 10px !important; width: 32px !important; height: 32px !important; padding: 0 !important; }
-        .sf-brand-pill > div:first-child { border-radius: 10px !important; }
-        #sfTopTaskbar h1 { font-size: 15px !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
+        /* Header — compact height; larger name + options */
+        .app-header-row { padding-top: 5px !important; padding-bottom: 5px !important; }
+        .sf-menu-btn { border-radius: 9px !important; width: 34px !important; height: 34px !important; padding: 0 !important; }
+        .sf-brand-pill > div:first-child { border-radius: 9px !important; }
+        #sfTopTaskbar h1 { font-size: 16px !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
         .sf-brand-pill span.bg-amber-400\/20 { display: none !important; }
-        .app-power-btn { border-radius: 10px !important; width: 32px !important; height: 32px !important; }
+        .app-power-btn { border-radius: 9px !important; width: 34px !important; height: 34px !important; }
 
         /* Main canvas */
         main { padding-bottom: 120px !important; }
@@ -5238,10 +5238,10 @@ html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#f
         // GOLD RATE CONFIGURATION (EDIT THESE VALUES IN HTML CODE TO SET DEFAULTS)
         // Changing the numbers below will automatically reflect in the application:
         // =========================================================================
-        const HTML_GOLD_RATE_24K = 13107; // 24K (999) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_22K = 12010; // 22K (916) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_18K = 9825; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "09/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_24K = 12796; // 24K (999) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_22K = 11725; // 22K (916) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_18K = 9595; // 18K (750) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_UPDATED_AT = "15/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -17167,34 +17167,90 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-g
 
 
 <style id="sfCompactHeaderHeight">
-/* Shrink top header height — remove excess vertical length */
+/* Compact bar height; larger name + option icons */
+#sfTopTaskbar.app-header-safe,
 .app-header-safe {
-  padding-top: max(env(safe-area-inset-top, 0px), 2px) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  padding-bottom: 0 !important;
 }
+#sfTopTaskbar .app-header-row,
 .app-header-row {
-  padding-top: 3px !important;
-  padding-bottom: 3px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
   min-height: 0 !important;
+  height: auto !important;
+  align-items: center !important;
 }
-.sf-header-avatar { width: 32px !important; height: 32px !important; }
-.sf-header-avatar .bk-avatar { width: 30px !important; height: 30px !important; }
-.sf-brand-pill > div:first-child { width: 28px !important; height: 28px !important; border-radius: 9px !important; font-size: 14px !important; }
-.sf-brand-pill { gap: 6px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
-#sfTopTaskbar h1 { font-size: 14px !important; line-height: 1.1 !important; }
-#sfTopTaskbar #topBarSubtitle { font-size: 10px !important; line-height: 1.1 !important; margin-top: 1px !important; }
-.app-header-actions .app-power-btn,
-#topLeftHamburgerBtn.sf-menu-btn,
-.app-header-actions button.app-power-btn[aria-label="Power Off"] {
+/* Single-line brand: hide empty subtitle + PRO chip */
+#sfTopTaskbar #topBarSubtitle { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }
+#sfTopTaskbar .sf-brand-pill span.bg-amber-400\/20,
+#sfTopTaskbar .sf-brand-pill .text-\[8px\] { display: none !important; }
+.sf-header-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 1px !important;
+}
+.sf-header-avatar .bk-avatar {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+}
+.sf-header-avatar .bk-avatar-badge {
+  width: 14px !important;
+  height: 14px !important;
+  font-size: 8px !important;
+  right: -3px !important;
+  bottom: -3px !important;
+}
+.sf-brand-pill {
+  gap: 8px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 2px !important;
+  padding-right: 8px !important;
+}
+.sf-brand-pill > div:first-child {
   width: 30px !important;
   height: 30px !important;
-  min-width: 30px !important;
+  border-radius: 9px !important;
+  font-size: 15px !important;
+}
+/* Larger header name */
+#sfTopTaskbar h1 {
+  font-size: 16px !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+/* Larger option icons (language, theme, device link, power) */
+.app-header-actions .app-power-btn,
+#topLeftHamburgerBtn.sf-menu-btn,
+.app-header-actions #topLeftHamburgerBtn.sf-menu-btn,
+.app-header-actions button.app-power-btn[aria-label="Power Off"],
+.app-header-actions #sfThemeBtn,
+.app-header-actions #deviceLinkHeaderBtn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 .app-header-actions #topLeftHamburgerBtn.sf-menu-btn > i,
 .app-header-actions #sfThemeBtn > i,
 .app-header-actions #deviceLinkHeaderBtn > i,
 .app-header-actions button.app-power-btn[aria-label="Power Off"] > i {
-  font-size: 13px !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
 }
+:root { --sf-hdr-h: 48px !important; }
+html.sf-hero-top .bk-home .bk-hero {
+  padding-top: calc(var(--sf-hdr-h) + 8px) !important;
+}
+#sfTopTaskbar > .pointer-events-none { display: none !important; height: 0 !important; }
+#sfTopTaskbar .sf-topbar-prismatic-line { display: none !important; height: 0 !important; }
 </style>
 </body>
 </html>
