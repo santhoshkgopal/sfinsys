@@ -598,13 +598,13 @@
             .pv-modal-head button, .pv-modal-head select { font-size: 10px; }
         }
 
-        /* App bar: keep a clear gap between status bar, title bar and the power-off button (APK / WebView) */
+        /* App bar: edge-to-edge under status bar (APK / WebView) — no extra forced gap */
         .app-header-safe {
-            padding-top: max(env(safe-area-inset-top, 0px), 10px);
+            padding-top: env(safe-area-inset-top, 0px);
             padding-left: env(safe-area-inset-left, 0px);
             padding-right: env(safe-area-inset-right, 0px);
         }
-        .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 9px; padding-bottom: 9px; gap: 10px; }
+        .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 6px; padding-bottom: 6px; gap: 10px; }
         .app-header-actions { gap: 8px; margin-left: 6px; margin-right: 2px; flex-shrink: 0; }
         .app-power-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
     
@@ -1002,8 +1002,8 @@
         #appMainContent .text-\[10px\] { font-size: 11px !important; }
         #appMainContent .text-\[9px\] { font-size: 10px !important; }
 
-        /* Header */
-        .app-header-row { padding-top: 12px !important; padding-bottom: 12px !important; }
+        /* Header — compact (full-bleed top; see sfHeaderFullBleedV98) */
+        .app-header-row { padding-top: 6px !important; padding-bottom: 6px !important; }
         .sf-menu-btn { border-radius: 12px !important; width: 42px !important; height: 42px !important; padding: 0 !important; }
         .sf-brand-pill > div:first-child { border-radius: 11px !important; }
         #sfTopTaskbar h1 { font-size: 16px !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
@@ -17027,11 +17027,10 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button[
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button[aria-label="Power Off"] i{color:#fecaca !important}
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .sf-brand-pill > div:first-child{box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 8px 18px -8px rgba(0,0,0,.45) !important}
 
-/* Scrolled (or any other tab): solid white header, covering the status-bar area too */
+/* Scrolled (or any other tab): solid white header edge-to-edge (blue strip removed — see sfHeaderFullBleedV98) */
 html.sf-hdr-scrolled #sfTopTaskbar,
 html:not(.sf-hero-top) #sfTopTaskbar{
-  /* white bar, but the strip behind the clock / network / battery stays blue so the white system icons remain readable */
-  background:linear-gradient(90deg,#0a1f3d,#0a3a78) 0 0 / 100% env(safe-area-inset-top,0px) no-repeat,rgba(255,255,255,.97) !important;
+  background: #ffffff !important;
 }
 /* Page itself extends under the status bar */
 html,body{background-color:#f4f7fb}
@@ -17046,6 +17045,90 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-la
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-lang-dd-item .sf-lang-check{color:#0a5bb8 !important}
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-globe{color:#0a5bb8 !important}
 #topLeftDropdownMenu{z-index:60}
+</style>
+
+<!-- v9.8: full-bleed top — header covers status-bar zone (arrow area), no separate blue gap -->
+<style id="sfHeaderFullBleedV98">
+/* Edge-to-edge page under system bars */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100% !important;
+  min-height: 100dvh !important;
+  background-color: #f4f7fb;
+}
+/* Header sits at the true top of the layout viewport */
+#sfTopTaskbar {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 40 !important;
+}
+/* Safe-area only — no extra forced gap under status bar */
+.app-header-safe {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  padding-left: env(safe-area-inset-left, 0px) !important;
+  padding-right: env(safe-area-inset-right, 0px) !important;
+}
+/* Compact title row */
+.app-header-row {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+.app-header-actions .app-power-btn,
+#topLeftHamburgerBtn.sf-menu-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+.sf-header-avatar,
+.sf-header-avatar .bk-avatar {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/*
+ * WHITE header (scrolled / other tabs): solid white from the very top.
+ * No blue status-bar strip — system theme-color + status bar handle contrast.
+ * This removes the blue band the arrows pointed at.
+ */
+html.sf-hdr-scrolled #sfTopTaskbar,
+html:not(.sf-hero-top) #sfTopTaskbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6edf5 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9), 0 6px 16px -12px rgba(10,22,40,.14) !important;
+}
+
+/* HOME top (not scrolled): transparent header over blue hero — one continuous surface into status bar */
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar.is-scrolled {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Hero pulls up under the header and into the status-bar zone */
+html.sf-hero-top #sfTopTaskbar {
+  margin-bottom: calc(-1 * var(--sf-hdr-h)) !important;
+}
+html.sf-hero-top .bk-home .bk-hero {
+  padding-top: calc(var(--sf-hdr-h) + 8px) !important;
+  margin-top: 0 !important;
+  border-radius: 0 0 28px 28px !important;
+}
+/* Default header height estimate (measure() updates live) */
+:root { --sf-hdr-h: 52px; }
+
+/* When app is showing, let body background match so no flash under bars */
+html.sf-hero-top:not(.sf-hdr-scrolled) body,
+html.sf-hero-top:not(.sf-hdr-scrolled) #appMainContent {
+  background-color: #0a2a55 !important;
+}
+html.sf-hdr-scrolled body,
+html:not(.sf-hero-top) body {
+  background-color: #f4f7fb !important;
+}
 </style>
 <script id="sfHeroHeaderV94Js">
 (function(){
