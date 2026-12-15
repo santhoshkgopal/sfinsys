@@ -8,9 +8,10 @@
     <!-- Android Web App Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0a5bb8">
     <meta name="application-name" content="Sfinsys Pro">
+    <script>(function(){try{document.documentElement.classList.toggle('sf-dark',localStorage.getItem('sfTheme')==='dark');}catch(e){}})();</script>
 
     <!-- Dynamic Favicon & Manifest -->
     <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect x='16' y='16' width='480' height='480' rx='116' fill='%230b63ce' stroke='%23fbbf24' stroke-width='28'/><text x='50%' y='68%' font-family='Arial, sans-serif' font-weight='900' font-size='340' fill='%23ffffff' text-anchor='middle'>S</text></svg>">
@@ -606,6 +607,25 @@
         .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 9px; padding-bottom: 9px; gap: 10px; }
         .app-header-actions { gap: 8px; margin-left: 6px; margin-right: 2px; flex-shrink: 0; }
         .app-power-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
+    
+/* v8.5 header refinement: compact language/theme/device/power controls */
+.app-header-row { gap: 6px !important; padding-left: 10px !important; padding-right: 10px !important; }
+.app-header-actions { gap: 2px !important; margin-left: 2px !important; margin-right: 0 !important; }
+.app-header-actions .app-power-btn,
+#topLeftHamburgerBtn.sf-menu-btn { width: 34px !important; height: 36px !important; min-width: 34px !important; }
+.sf-header-avatar { width: 38px; height: 38px; display:flex; align-items:center; justify-content:center; }
+.sf-header-avatar .bk-avatar { width: 36px !important; height: 36px !important; }
+.sf-header-avatar .bk-avatar-badge { width: 14px !important; height: 14px !important; right: -2px !important; bottom: -2px !important; }
+#topLeftDropdownMenu { right: 0 !important; left: auto !important; margin-top: 5px !important; }
+@media (max-width: 380px) {
+  .app-header-row { padding-left: 7px !important; padding-right: 7px !important; gap: 3px !important; }
+  .app-header-actions { gap: 0 !important; }
+  .app-header-actions .app-power-btn,
+  #topLeftHamburgerBtn.sf-menu-btn { width: 31px !important; min-width: 31px !important; }
+  .sf-header-avatar, .sf-header-avatar .bk-avatar { width: 33px !important; height: 33px !important; }
+  .sf-brand-pill { gap: 6px !important; padding-right: 4px !important; }
+}
+
     </style>
 
     <!-- ============ v77 PROFESSIONAL BANK DESIGN SYSTEM ============ -->
@@ -765,8 +785,8 @@
             border-color: #c9daf0 !important;
         }
         .sf-menu-btn {
-            background: #f1f5fa !important;
-            border: 1px solid var(--bk-line) !important;
+            background: transparent !important;
+            border: 0 !important;
             box-shadow: none !important;
             backdrop-filter: none !important;
             border-radius: 12px !important;
@@ -774,15 +794,15 @@
         .sf-menu-btn .sf-bar { background: var(--bk-navy) !important; box-shadow: none !important; }
         .sf-menu-btn .sf-bar-mid { background: var(--bk-blue) !important; }
         .sf-menu-btn.is-open {
-            background: var(--bk-blue) !important;
-            border-color: var(--bk-blue) !important;
-            box-shadow: 0 0 0 3px rgba(10,91,184,.16) !important;
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
         }
-        .sf-menu-btn.is-open .sf-bar { background: #fff !important; }
+        .sf-menu-btn.is-open .sf-bar { background: var(--bk-blue) !important; }
         .app-power-btn {
-            background: #fef2f2 !important;
+            background: transparent !important;
             color: var(--bk-danger) !important;
-            border: 1px solid #fecaca !important;
+            border: 0 !important;
             box-shadow: none !important;
             backdrop-filter: none !important;
             border-radius: 12px !important;
@@ -960,10 +980,10 @@
         
         /* Regional Script Font Support (Kannada & Malayalam) */
         html[lang="kn-IN"] body, html[lang="kn-IN"] button, html[lang="kn-IN"] input, html[lang="kn-IN"] select, html[lang="kn-IN"] textarea {
-            font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Kannada', system-ui, sans-serif !important;
         }
         html[lang="ml-IN"] body, html[lang="ml-IN"] button, html[lang="ml-IN"] input, html[lang="ml-IN"] select, html[lang="ml-IN"] textarea {
-            font-family: 'Noto Sans Malayalam', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif !important;
         }
 
         /* Calmer type */
@@ -1559,11 +1579,11 @@
 #topLeftDropdownMenu { width: 12rem !important; }
 #sfLangDd .sf-lang-dd-item { width: 100%; }
 #bkMorePanel.hidden { display: none; }
-/* Top-left language button: square matching Device Link button */
+/* Top-left language button: icon only (no square box) */
 #topLeftHamburgerBtn.sf-menu-btn {
-  background: #eff6ff !important;
+  background: transparent !important;
   color: #0a52ad !important;
-  border: 1px solid #bfdbfe !important;
+  border: 0 !important;
   border-radius: 12px !important;
   width: 42px !important;
   height: 42px !important;
@@ -1571,10 +1591,10 @@
   backdrop-filter: none !important;
 }
 #topLeftHamburgerBtn.sf-menu-btn.is-open {
-  background: var(--bk-blue, #0a5bb8) !important;
-  color: #ffffff !important;
-  border-color: var(--bk-blue, #0a5bb8) !important;
-  box-shadow: 0 0 0 3px rgba(10,91,184,.16) !important;
+  background: transparent !important;
+  color: var(--bk-blue, #0a5bb8) !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Summary popup: larger boxes */
@@ -1638,6 +1658,185 @@ main { padding-bottom: 110px !important; }
   window.addEventListener('load', wrap);
 })();
 </script>
+
+<style id="sfDarkAndBloom">
+/* ================= v8.1 · DARK MODE ================= */
+html.sf-dark{
+  background:#f4f7fb;
+  filter:invert(1) hue-rotate(180deg) contrast(.9) brightness(.96);
+}
+html.sf-theme-anim{transition:filter .4s ease}
+/* things that must keep their real colours: photos, video, QR / barcode, bill previews, promo cards */
+html.sf-dark img, html.sf-dark video, html.sf-dark iframe, html.sf-dark picture,
+html.sf-dark .sf-keep,
+html.sf-dark [data-sf-keep],
+html.sf-dark .bk-offer-blue,
+html.sf-dark .bk-offer-gold,
+html.sf-dark #mainViewUpiQrCard,
+html.sf-dark .sfl-qr,
+html.sf-dark .sfl-bar,
+html.sf-dark #gstLivePreviewViewport,
+html.sf-dark #statementLivePreviewViewport{filter:invert(1) hue-rotate(180deg)}
+html.sf-dark :is(.sf-keep,[data-sf-keep],.bk-offer-blue,.bk-offer-gold,#mainViewUpiQrCard,.sfl-qr,.sfl-bar,#gstLivePreviewViewport,#statementLivePreviewViewport) :is(img,video,iframe,picture){filter:none}
+/* dim modal backdrops stay dim (they would otherwise turn bright when inverted) */
+html.sf-dark .fixed.inset-0[class*="bg-brandNavy-950"],
+html.sf-dark .fixed.inset-0[class*="bg-black"]{background-color:rgba(226,232,240,.82) !important}
+html.sf-dark ::selection{background:#fde68a}
+@media print{
+  html.sf-dark, html.sf-dark *{filter:none !important}
+  html.sf-dark{background:#fff !important}
+}
+/* header toggle button */
+#sfThemeBtn.app-power-btn{background:transparent !important;color:#0a52ad !important;border:0 !important;box-shadow:none !important;position:relative}
+#sfThemeBtn i{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#sfThemeBtn:active i{transform:rotate(40deg) scale(.85)}
+
+/* ================= v8.1 · UPI BLOOM QR ================= */
+.sf-upi-card{
+  --c-text:#0a1628; --c-muted:#64748b; --c-field:#f8fafc; --c-line:#d5e0ee; --c-card:#ffffff;
+  --p1:#0a5bb8; --p2:#7db8ff; --g1:#f59e0b; --g2:#fde68a;
+  position:relative; margin-top:16px; padding:16px 16px 18px; border-radius:22px; overflow:hidden;
+  background:var(--c-card); color:var(--c-text); border:1px solid #e6edf5; text-align:center;
+  box-shadow:0 2px 4px rgba(10,22,40,.04), 0 12px 28px -14px rgba(10,22,40,.18);
+}
+html.sf-dark .sf-upi-card{
+  --c-text:#e8eefc; --c-muted:#9db0cf; --c-field:#0f1b30; --c-line:#2b3d5c; --c-card:#0e182b;
+  --p1:#2f6fe0; --p2:#9ccbff; --g1:#e0a418; --g2:#ffe29a;
+  background:linear-gradient(165deg,#12213b 0%,#0b1426 100%); border-color:#25375a;
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.7);
+}
+.sf-upi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.sf-upi-title{font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:var(--c-text)}
+.sf-upi-title i{color:#0b63ce;font-size:15px}
+html.sf-dark .sf-upi-title i{color:#7db8ff}
+.sf-upi-sub{font-size:11.5px;font-weight:600;color:var(--c-muted);text-align:left;margin:4px 0 12px;line-height:1.35}
+.sf-upi-field{position:relative;margin-bottom:8px}
+.sf-upi-field i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--c-muted);font-size:13px;pointer-events:none}
+#sfUpiInput,#sfUpiName{
+  width:100%; box-sizing:border-box; border-radius:14px; padding:12px 14px; font-size:14px; outline:none;
+  user-select:text; -webkit-user-select:text; text-align:left;
+}
+#sfUpiInput{padding-left:36px}
+html.sf-dark .sf-upi-card #sfUpiInput, html.sf-dark .sf-upi-card #sfUpiName{
+  background:var(--c-field) !important; color:var(--c-text) !important; -webkit-text-fill-color:var(--c-text) !important;
+  border-color:var(--c-line) !important;
+}
+html.sf-dark .sf-upi-card #sfUpiInput::placeholder, html.sf-dark .sf-upi-card #sfUpiName::placeholder{
+  color:#7f93b3 !important; -webkit-text-fill-color:#7f93b3 !important;
+}
+html.sf-dark .sf-upi-card #sfUpiInput:focus, html.sf-dark .sf-upi-card #sfUpiName:focus{
+  background:#13233f !important; border-color:#5aa2ff !important; box-shadow:0 0 0 3px rgba(90,162,255,.22);
+}
+.sf-upi-msg{min-height:18px;margin:6px 2px 0;font-size:11.5px;font-weight:700;color:var(--c-muted);text-align:left}
+.sf-upi-msg.ok{color:#059669} .sf-upi-msg.bad{color:#dc2626}
+html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#fb7185}
+.sf-hide{display:none !important}
+
+/* seed / bud shown until a valid UPI ID is typed */
+.sf-bud{margin:14px auto 4px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 10px;color:var(--c-muted);font-size:12px;font-weight:700}
+.sf-bud i{font-size:34px;color:#10b981;animation:sfBudSway 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sfBudSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* the flower */
+.sf-bloom{position:relative;width:min(100%,320px);aspect-ratio:1/1;margin:10px auto 0}
+.sf-bloom.open{animation:sfBreathe 4.8s ease-in-out 2.2s infinite}
+@keyframes sfBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.sf-petal{
+  position:absolute; left:calc(50% - var(--w)/2); top:calc(50% - var(--len)); width:var(--w); height:var(--len);
+  transform-origin:50% 100%; transform:rotate(calc(var(--a) - 85deg)) scale(0); opacity:0;
+  border-radius:50% 50% 50% 50% / 88% 88% 14% 14%;
+  background:linear-gradient(to top,var(--c1),var(--c2));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 4px 10px -4px rgba(10,22,40,.35);
+  transition:transform .45s ease, opacity .35s ease;
+  will-change:transform,opacity;
+}
+.sf-petal.back{--w:17%;--len:49%;--c1:var(--g1);--c2:var(--g2);z-index:1}
+.sf-petal.front{--w:20%;--len:43%;--c1:var(--p1);--c2:var(--p2);z-index:2}
+.sf-bloom.open .sf-petal{
+  transform:rotate(var(--a)) scale(1); opacity:1;
+  transition:transform 1.25s cubic-bezier(.2,1.15,.34,1) calc(var(--i) * 55ms), opacity .6s ease calc(var(--i) * 55ms);
+}
+.sf-core{
+  position:absolute; left:28%; top:28%; width:44%; height:44%; z-index:3; box-sizing:border-box;
+  background:#fff; border-radius:18px; padding:7px; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 26px -8px rgba(10,22,40,.55), 0 0 0 4px rgba(255,255,255,.55);
+  transform:scale(0) rotate(-140deg); opacity:0; transition:transform .4s ease, opacity .3s ease;
+}
+.sf-core img{width:100%;height:100%;display:block;image-rendering:auto}
+.sf-bloom.open .sf-core{transform:none;opacity:1;transition:transform .95s cubic-bezier(.22,1.3,.36,1) .7s, opacity .5s ease .7s}
+.sf-upi-id{margin-top:10px;font-size:14px;font-weight:800;color:var(--c-text);word-break:break-all}
+.sf-upi-hint{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted);margin-top:2px}
+.sf-upi-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.sf-upi-actions button{
+  border:1px solid var(--c-line); background:var(--c-field); color:var(--c-text); font-weight:800; font-size:12px;
+  padding:9px 14px; border-radius:12px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+}
+.sf-upi-actions button.primary{background:#0b63ce;border-color:#0b63ce;color:#fff}
+.sf-upi-actions button.sf-upi-del{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+.sf-upi-actions button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){
+  .sf-petal,.sf-core{transition:opacity .4s ease !important}
+  .sf-bloom.open{animation:none}
+  .sf-bud i{animation:none}
+}
+</style>
+
+<style id="sfHeaderControlsPlus20Power30">
+/* Language, Dark Mode and Device Link: +20%; Power Off: +30%. */
+.app-header-actions { gap: 1.8px !important; }
+
+#topLeftHamburgerBtn.sf-menu-btn,
+.app-header-actions #sfThemeBtn,
+.app-header-actions #deviceLinkHeaderBtn {
+  width: 50.4px !important;
+  min-width: 50.4px !important;
+  height: 50.4px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: -1px !important;
+  margin-right: -1px !important;
+}
+
+.app-header-actions button.app-power-btn[aria-label="Power Off"] {
+  width: 56.7px !important;
+  min-width: 56.7px !important;
+  height: 56.7px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: -1px !important;
+  margin-right: -1px !important;
+}
+
+#topLeftHamburgerBtn.sf-menu-btn > *,
+.app-header-actions #sfThemeBtn > *,
+.app-header-actions #deviceLinkHeaderBtn > * {
+  transform: scale(1.2);
+}
+
+.app-header-actions button.app-power-btn[aria-label="Power Off"] > * {
+  transform: scale(1.35);
+}
+
+@media (max-width: 380px) {
+  .app-header-actions { gap: 0 !important; }
+  #topLeftHamburgerBtn.sf-menu-btn,
+  .app-header-actions #sfThemeBtn,
+  .app-header-actions #deviceLinkHeaderBtn {
+    width: 50.4px !important;
+    min-width: 50.4px !important;
+    height: 50.4px !important;
+    margin-left: -1.5px !important;
+    margin-right: -1.5px !important;
+  }
+  .app-header-actions button.app-power-btn[aria-label="Power Off"] {
+    width: 56.7px !important;
+    min-width: 56.7px !important;
+    height: 56.7px !important;
+    margin-left: -1.5px !important;
+    margin-right: -1.5px !important;
+  }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-brandNavy-50 text-slate-900 antialiased overflow-x-hidden">
 
@@ -1779,7 +1978,7 @@ main { padding-bottom: 110px !important; }
 
         <div class="text-center text-[11px] text-brandNavy-200 pt-3 pb-2 flex flex-col items-center justify-center gap-0.5">
             <span>Account: <strong class="text-white font-mono" id="displayUsernameLabel">admin</strong></span>
-            <span id="displayRegContactLabel" class="text-[10px] text-amber-300 font-semibold"></span>
+            <span id="displayRegContactLabel" class="text-[10px] text-amber-300 font-semibold" style="display:none"></span>
         </div>
     </div>
 
@@ -1793,30 +1992,14 @@ main { padding-bottom: 110px !important; }
 
             <div class="app-header-row flex items-center justify-between relative max-w-2xl mx-auto">
                 <!-- Left: 3-Dash Glass Menu Button + Floating Brand Pill -->
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <!-- 3 Horizontal Dash Line Menu Button at Top Left Corner -->
-                    <div class="relative shrink-0" id="topLeftMenuWrapper">
-                        <button type="button" onclick="toggleTopLeftMenu(event)" id="topLeftHamburgerBtn" aria-label="Language" aria-expanded="false" class="sf-menu-btn active:scale-95 flex items-center justify-center relative" title="Language">
-                            <i class="fa-solid fa-globe text-xs"></i>
-                        </button>
-
-                        <!-- Main menu: language options only -->
-                        <div id="topLeftDropdownMenu" class="hidden absolute left-0 top-full mt-2.5 bg-white text-slate-900 rounded-2xl shadow-2xl z-50">
-                            <div class="px-3.5 py-2.5 flex items-center gap-1.5">
-                                <span class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-globe text-amber-300"></i> Language</span>
-                            </div>
-                            <div class="sf-lang-dd p-1.5" id="sfLangDd" role="listbox">
-                                <button type="button" class="sf-lang-dd-item is-active" data-lang="en" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('en');toggleTopLeftMenu();">
-                                    English <i class="fa-solid fa-check sf-lang-check"></i>
-                                </button>
-                                <button type="button" class="sf-lang-dd-item" data-lang="kn" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('kn');toggleTopLeftMenu();" style="font-family: 'Noto Sans Kannada', system-ui, sans-serif;">
-                                    ಕನ್ನಡ <i class="fa-solid fa-check sf-lang-check"></i>
-                                </button>
-                                <button type="button" class="sf-lang-dd-item" data-lang="ml" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('ml');toggleTopLeftMenu();" style="font-family: 'Noto Sans Malayalam', system-ui, sans-serif;">
-                                    മലയാളം <i class="fa-solid fa-check sf-lang-check"></i>
-                                </button>
-                            </div>
+                <div class="flex items-center gap-2 min-w-0">
+                    <!-- Profile image moved to the former language-selector position -->
+                    <div class="relative cursor-pointer shrink-0 sf-header-avatar" onclick="triggerProfilePhotoUpload()" title="Upload Profile Photo" aria-label="Upload profile photo">
+                        <div class="bk-avatar">
+                            <img id="adminProfileImage" src="" alt="Profile" class="w-full h-full object-cover hidden">
+                            <i id="adminProfileIcon" class="fa-solid fa-user"></i>
                         </div>
+                        <span class="bk-avatar-badge"><i class="fa-solid fa-camera"></i></span>
                     </div>
 
                     <!-- Floating Frosted Glass Brand Capsule -->
@@ -1837,15 +2020,42 @@ main { padding-bottom: 110px !important; }
 
                 <!-- Top Quick Actions (Install PWA & Frosted Power Off) -->
                 <div class="app-header-actions flex items-center">
+<div class="relative shrink-0" id="topLeftMenuWrapper">
+                        <button type="button" onclick="toggleTopLeftMenu(event)" id="topLeftHamburgerBtn" aria-label="Language" aria-expanded="false" class="sf-menu-btn active:scale-95 flex items-center justify-center relative" title="Language">
+                            <i class="fa-solid fa-globe text-xs"></i>
+                        </button>
+
+                        <!-- Main menu: language options only -->
+                        <div id="topLeftDropdownMenu" class="hidden absolute right-0 left-auto top-full mt-2.5 bg-white text-slate-900 rounded-2xl shadow-2xl z-50">
+                            <div class="px-3.5 py-2.5 flex items-center gap-1.5">
+                                <span class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-globe text-amber-300"></i> Language</span>
+                            </div>
+                            <div class="sf-lang-dd p-1.5" id="sfLangDd" role="listbox">
+                                <button type="button" class="sf-lang-dd-item is-active" data-lang="en" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('en');toggleTopLeftMenu();">
+                                    English <i class="fa-solid fa-check sf-lang-check"></i>
+                                </button>
+                                <button type="button" class="sf-lang-dd-item" data-lang="kn" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('kn');toggleTopLeftMenu();" style="font-family: 'Noto Sans Kannada', system-ui, sans-serif;">
+                                    ಕನ್ನಡ <i class="fa-solid fa-check sf-lang-check"></i>
+                                </button>
+                                <button type="button" class="sf-lang-dd-item" data-lang="ml" onclick="event.preventDefault();event.stopPropagation();window.SFLang&&SFLang.set('ml');toggleTopLeftMenu();" style="font-family: 'Noto Sans Malayalam', system-ui, sans-serif;">
+                                    മലയാളം <i class="fa-solid fa-check sf-lang-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <button id="installPWABtn" onclick="triggerPWAInstall()" class="hidden bg-gradient-to-r from-brandMagenta-500 to-amber-500 hover:from-brandMagenta-400 hover:to-amber-400 text-white px-3 py-2 rounded-2xl text-[11px] font-black transition flex items-center gap-1.5 shadow-lg border border-white/30 backdrop-blur-md">
                         <i class="fa-solid fa-download"></i>
                         <span>Install</span>
                     </button>
+                    <button type="button" id="sfThemeBtn" onclick="sfToggleTheme()" class="app-power-btn" title="Switch to dark mode" aria-label="Toggle dark mode" aria-pressed="false">
+                        <i class="fa-solid fa-moon text-xs"></i>
+                    </button>
                     <button type="button" id="deviceLinkHeaderBtn" onclick="SfLink.open()" class="app-power-btn" title="Device Link — QR Code &amp; Barcode" aria-label="Device Link">
                         <i class="fa-solid fa-link text-xs"></i>
                     </button>
-                    <button type="button" onclick="handleLogout()" class="app-power-btn bg-rose-500/25 hover:bg-rose-500/45 active:scale-95 text-rose-100 rounded-2xl border border-rose-300/45 backdrop-blur-md shadow-lg transition" title="Power Off — Exit to PIN Screen">
-                        <i class="fa-solid fa-power-off text-xs drop-shadow-sm"></i>
+                    <button type="button" onclick="handleLogout()" class="app-power-btn active:scale-95 transition" title="Power Off — Exit to PIN Screen" aria-label="Power Off">
+                        <i class="fa-solid fa-power-off text-xs"></i>
                     </button>
                 </div>
             </div>
@@ -1863,13 +2073,6 @@ main { padding-bottom: 110px !important; }
                 <!-- ===== HERO: greeting + balance card (bank style) ===== -->
                 <div class="bk-hero">
                     <div class="bk-hero-top">
-                        <div class="relative cursor-pointer shrink-0" onclick="triggerProfilePhotoUpload()" title="Upload Profile Photo">
-                            <div class="bk-avatar">
-                                <img id="adminProfileImage" src="" alt="Profile" class="w-full h-full object-cover hidden">
-                                <i id="adminProfileIcon" class="fa-solid fa-user"></i>
-                            </div>
-                            <span class="bk-avatar-badge"><i class="fa-solid fa-camera"></i></span>
-                        </div>
                         <div class="min-w-0 flex-1">
                             <p class="bk-hello"><span id="seasonalGreetingIcon">☀️</span> <span id="seasonalGreetingText">Good Day</span></p>
                             <h2 id="dashboardAdminName" class="bk-name">Welcome, Admin</h2>
@@ -1911,11 +2114,12 @@ main { padding-bottom: 110px !important; }
                         <button type="button" onclick="openModal('summaryModal')"><span class="bk-ai c-violet"><i class="fa-solid fa-chart-pie"></i></span>Summary</button>
                         <button type="button" onclick="selectTopMenuAction('gst')"><span class="bk-ai c-violet"><i class="fa-solid fa-file-invoice"></i></span>GST Bill</button>
                         <button type="button" onclick="selectTopMenuAction('gold')"><span class="bk-ai c-gold"><i class="fa-solid fa-coins"></i></span>Gold Rate</button>
-                        <button type="button" onclick="selectTopMenuAction('personal')"><span class="bk-ai c-rose"><i class="fa-solid fa-wallet"></i></span>Personal</button>
+                        <button type="button" onclick="openModal('upiQrModal')" id="bkUpiQrAction" class="bk-upi-new"><span class="bk-ai c-blue"><i class="fa-solid fa-qrcode"></i></span>UPI QR<span class="bk-upi-new-badge">NEW</span></button>
                         <button type="button" id="bkMoreBtn" onclick="toggleMoreActions()" aria-expanded="false" aria-controls="bkMorePanel"><span class="bk-ai c-slate"><i class="fa-solid fa-grip"></i></span><span id="bkMoreLabel">More</span></button>
                         <button type="button" class="bk-extra" onclick="selectTopMenuAction('health')"><span class="bk-ai c-green"><i class="fa-solid fa-heart-pulse"></i></span>Health</button>
                         <button type="button" class="bk-extra" onclick="selectTopMenuAction('whole_statement')"><span class="bk-ai c-indigo"><i class="fa-solid fa-file-lines"></i></span>Statement</button>
-                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('linked')"><span class="bk-ai c-sky"><i class="fa-solid fa-qrcode"></i></span>Device Link</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('linked')"><span class="bk-ai c-sky"><i class="fa-solid fa-link"></i></span>Device Link</button>
+                        <button type="button" class="bk-extra" onclick="selectTopMenuAction('personal')"><span class="bk-ai c-rose"><i class="fa-solid fa-wallet"></i></span>Personal</button>
                         <button type="button" class="bk-extra" onclick="selectTopMenuAction('security')"><span class="bk-ai c-gold"><i class="fa-solid fa-shield-halved"></i></span>Security</button>
                         <button type="button" class="bk-extra" onclick="selectTopMenuAction('backup')"><span class="bk-ai c-blue"><i class="fa-solid fa-database"></i></span>Backup &amp; Sync</button>
                         <button type="button" class="bk-extra" onclick="selectTopMenuAction('cash')"><span class="bk-ai c-green"><i class="fa-solid fa-vault"></i></span>Cash Vault</button>
@@ -1975,11 +2179,35 @@ main { padding-bottom: 110px !important; }
                             <p>24K, 22K, 18K rates &amp; jewellery estimator</p>
                             <button type="button" onclick="selectTopMenuAction('gold')">Check rates</button>
                         </div>
-                        <div class="bk-offer" style="background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: #fff;">
+                        <div class="bk-offer" data-sf-keep="1" style="background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: #fff;">
                             <i class="fa-solid fa-bullhorn bk-offer-ic" style="color: #fbbf24;"></i>
                             <h4>Featured Promotions</h4>
                             <p>Watch product videos, offers &amp; partner announcements</p>
                             <button type="button" onclick="switchTab('ads')" style="background: #fbbf24; color: #0a1628;">View Ads &amp; Offers</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ===== UPI BLOOM QR — shows selected UPI only; manage from More → UPI QR ===== -->
+                <div id="sfUpiCard" class="sf-upi-card sf-keep sf-hide">
+                    <div class="sf-upi-head">
+                        <div class="sf-upi-title"><i class="fa-solid fa-qrcode"></i><span>Your UPI QR</span></div>
+                    </div>
+                    <p class="sf-upi-sub" id="sfUpiHomeSub">Showing the UPI you selected in More → UPI QR.</p>
+                    <div id="sfUpiMsg" class="sf-upi-msg" role="status" aria-live="polite"></div>
+
+                    <div id="sfBud" class="sf-bud sf-hide"><i class="fa-solid fa-seedling"></i><span>No QR selected</span></div>
+
+                    <div id="sfBloomWrap" class="sf-hide">
+                        <div id="sfBloom" class="sf-bloom" aria-label="UPI payment QR">
+                            <div class="sf-core"><img id="sfUpiImg" alt="UPI payment QR code" src=""></div>
+                        </div>
+                        <div class="sf-upi-id" id="sfUpiShow" data-no-translate="1"></div>
+                        <div class="sf-upi-hint">Scan &amp; pay via UPI</div>
+                        <div class="sf-upi-actions">
+                            <button type="button" id="sfUpiDl" class="primary"><i class="fa-solid fa-download"></i><span>Download QR</span></button>
+                            <button type="button" id="sfUpiCopy"><i class="fa-regular fa-copy"></i><span>Copy ID</span></button>
                         </div>
                     </div>
                 </div>
@@ -3760,6 +3988,62 @@ main { padding-bottom: 110px !important; }
     </div>
 
     <!-- Modal: Customer Rating & Review -->
+    
+    <!-- UPI QR Manage Modal (from More menu only) — multi UPI save / select / delete -->
+    <div id="upiQrModal" class="fixed inset-0 bg-brandNavy-950/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden no-print" onclick="if(event.target===this)closeModal('upiQrModal')">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 pb-safe shadow-2xl sheet-up max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-qrcode text-brandMagenta-600"></i> UPI QR</h3>
+                <button type="button" onclick="closeModal('upiQrModal')" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 font-semibold mb-3">Save one or more UPI IDs. Choose which one shows on Home. Add / select / delete only here.</p>
+
+            <div class="mb-3">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-extrabold text-slate-600">Saved UPI IDs</span>
+                    <span id="sfUpiListCount" class="text-[10px] font-bold text-slate-400">0 saved</span>
+                </div>
+                <div id="sfUpiList" class="space-y-2 max-h-48 overflow-y-auto pr-0.5">
+                    <!-- dynamic rows -->
+                </div>
+                <p id="sfUpiListEmpty" class="text-[11px] font-semibold text-slate-400 py-3 text-center">No UPI IDs saved yet. Add one below.</p>
+            </div>
+
+            <div class="border-t border-slate-100 pt-3 mb-2">
+                <span class="text-[11px] font-extrabold text-slate-600 block mb-1.5">Add another UPI ID</span>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">UPI ID</label>
+                <div class="sf-upi-field mb-2">
+                    <i class="fa-solid fa-at"></i>
+                    <input id="sfUpiInput" type="text" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" placeholder="yourname@upi" aria-label="UPI ID" class="w-full">
+                </div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Bank name (optional)</label>
+                <input id="sfUpiBank" type="text" autocomplete="off" maxlength="30" placeholder="e.g. Axis Bank, HDFC Bank" aria-label="Bank name" class="w-full mb-2 rounded-[14px] px-3.5 py-3 text-sm font-bold bg-slate-50 border border-slate-200">
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Label / payee name (optional)</label>
+                <input id="sfUpiName" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Shop, Personal" aria-label="Payee name" class="w-full mb-2 rounded-[14px] px-3.5 py-3 text-sm font-bold bg-slate-50 border border-slate-200">
+                <div id="sfUpiModalMsg" class="sf-upi-msg mb-2" role="status" aria-live="polite"></div>
+                <button type="button" id="sfUpiGenerateBtn" class="w-full h-12 rounded-xl bg-brandMagenta-600 text-white font-extrabold text-sm shadow"><i class="fa-solid fa-plus mr-1"></i> Save &amp; Show on Home</button>
+            </div>
+            <button type="button" onclick="closeModal('upiQrModal')" class="w-full h-11 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm mt-1">Close</button>
+        </div>
+    </div>
+
+    <style id="sfUpiListStyle">
+    .sf-upi-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid #e6edf5;background:#f8fafc}
+    .sf-upi-row.is-active{border-color:#0a5bb8;background:#e8f1fb;box-shadow:0 0 0 2px rgba(10,91,184,.12)}
+    .sf-upi-row-main{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:0;cursor:pointer}
+    .sf-upi-row-id{display:block;font-size:13px;font-weight:800;color:#0a1628;word-break:break-all}
+    .sf-upi-row-name{display:block;font-size:11px;font-weight:600;color:#64748b;margin-top:2px}
+    .sf-upi-row-bank{flex-shrink:0;max-width:96px;font-size:11px;font-weight:800;color:#0a5bb8;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    html.sf-dark .sf-upi-row-bank{color:#8cc0ff}
+    .sf-upi-row-badge{font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0a5bb8;background:#dbeafe;padding:3px 7px;border-radius:999px;flex-shrink:0}
+    .sf-upi-row-del{width:34px;height:34px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sf-upi-row-del:active{transform:scale(.94)}
+    html.sf-dark .sf-upi-row{background:#0f1b30;border-color:#2b3d5c}
+    html.sf-dark .sf-upi-row.is-active{background:#13233f;border-color:#5aa2ff}
+    html.sf-dark .sf-upi-row-id{color:#e8eefc}
+    html.sf-dark .sf-upi-row-name{color:#9db0cf}
+    </style>
+
     <div id="ratingModal" class="fixed inset-0 bg-brandNavy-950/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden no-print">
         <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl sheet-up text-slate-800 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
@@ -4613,7 +4897,7 @@ main { padding-bottom: 110px !important; }
             </div>
 
             <button type="button" onclick="closeModal('backupModal'); SfLink.open();" class="w-full py-2.5 bg-emerald-600 text-white font-extrabold rounded-xl text-xs shadow flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-qrcode"></i> Device Link (QR Code &amp; Barcode)
+                <i class="fa-solid fa-link"></i> Device Link (QR Code &amp; Barcode)
             </button>
 
             <!-- Share Same User Data to Another Device -->
@@ -4954,10 +5238,10 @@ main { padding-bottom: 110px !important; }
         // GOLD RATE CONFIGURATION (EDIT THESE VALUES IN HTML CODE TO SET DEFAULTS)
         // Changing the numbers below will automatically reflect in the application:
         // =========================================================================
-        const HTML_GOLD_RATE_24K = 12851; // 24K (999) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_22K = 11775; // 22K (916) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_18K = 9635; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "14/12/2026, 07:55:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_24K = 13107; // 24K (999) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_22K = 12010; // 22K (916) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_18K = 9825; // 18K (750) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_UPDATED_AT = "09/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -5448,7 +5732,7 @@ main { padding-bottom: 110px !important; }
         }
 
         // ==================== INVITE FRIENDS ENGINE ====================
-        const DEFAULT_INVITE_URL = "https://santhoshkgopal.github.io/sfinsys---apk-v4/";
+        const DEFAULT_INVITE_URL = "https://santhoshkgopal.github.io/sfinsys_apk_professional/";
 
         function getInviteMessageText() {
             const appLink = DEFAULT_INVITE_URL;
@@ -6108,10 +6392,9 @@ window.addEventListener('DOMContentLoaded', () => {
             const summaryTxt = document.getElementById('syncAccountSummaryText');
             if (userLbl) userLbl.innerText = appUsername;
             if (contactLbl) {
-                const parts = [];
-                if (appMobile) parts.push(`Mobile: ${maskMobileDisplay(appMobile)}`);
-                if (appEmail) parts.push(`Email: ${appEmail}`);
-                contactLbl.innerText = parts.length > 0 ? parts.join(' • ') : 'Not Registered Yet (Tap Register)';
+                /* login screen: registered mobile number / email are no longer shown */
+                contactLbl.innerText = '';
+                contactLbl.style.display = 'none';
             }
             if (summaryTxt) {
                 summaryTxt.innerText = `User: ${appUsername} | Mobile: ${appMobile ? maskMobileDisplay(appMobile) : 'Not Set'} | Email: ${appEmail || 'Not Set'}`;
@@ -8190,6 +8473,122 @@ window.addEventListener('DOMContentLoaded', () => {
       <span>Design and Developed by Santhoshgopal</span>
     </div>
   </div>
+
+<style id="sfProfileUploadHighlight">
+/* Make the profile-photo image upload control easy to spot */
+.sf-header-avatar {
+  position: relative !important;
+  border-radius: 50% !important;
+  padding: 2px !important;
+  background: linear-gradient(135deg, #facc15, #fb923c, #22d3ee) !important;
+  box-shadow: 0 0 0 2px rgba(250,204,21,.35), 0 0 14px rgba(34,211,238,.65) !important;
+  cursor: pointer !important;
+  z-index: 2;
+}
+.sf-header-avatar .bk-avatar {
+  border: 2px solid #fff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35) !important;
+}
+.sf-header-avatar .bk-avatar-badge {
+  width: 21px !important; height: 21px !important;
+  right: -5px !important; bottom: -4px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  color: #111827 !important; background: #facc15 !important;
+  border: 2px solid #fff !important; border-radius: 50% !important;
+  font-size: 11px !important;
+  box-shadow: 0 0 0 2px rgba(250,204,21,.3), 0 3px 9px rgba(0,0,0,.35) !important;
+}
+.sf-header-avatar::after {
+  content: 'UPLOAD PHOTO'; position: absolute; left: 50%; bottom: -15px;
+  transform: translateX(-50%); white-space: nowrap;
+  padding: 1px 5px; border-radius: 5px;
+  color: #111827; background: #fde68a; border: 1px solid #f59e0b;
+  font: 800 7px/1.35 Arial, sans-serif; letter-spacing: .35px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2); pointer-events: none;
+}
+.sf-header-avatar:focus-visible { outline: 3px solid #22d3ee !important; outline-offset: 3px; }
+@media (max-width: 380px) {
+  .sf-header-avatar .bk-avatar-badge { width: 19px !important; height: 19px !important; }
+  .sf-header-avatar::after { font-size: 6px; bottom: -13px; }
+}
+</style>
+
+<style id="sfProfileUploadNoLabelCompactHeader">
+/* Keep the highlighted camera/profile upload control, but remove its text label. */
+.sf-header-avatar::after { content: none !important; display: none !important; }
+/* Bring Language, Dark Mode and Device Link controls closer together. */
+.app-header-actions { gap: 0 !important; }
+#topLeftMenuWrapper { margin-right: -4px !important; }
+.app-header-actions #sfThemeBtn,
+.app-header-actions #deviceLinkHeaderBtn {
+  margin-left: -3px !important;
+  margin-right: -3px !important;
+}
+@media (max-width: 380px) {
+  #topLeftMenuWrapper { margin-right: -4px !important; }
+  .app-header-actions #sfThemeBtn,
+  .app-header-actions #deviceLinkHeaderBtn {
+    margin-left: -3px !important;
+    margin-right: -3px !important;
+  }
+}
+</style>
+
+<style id="sfProfileUploadSoftLightStyle">
+/* Subtle, thin, light treatment for the profile photo upload option. */
+.sf-header-avatar {
+  padding: 1px !important;
+  background: linear-gradient(135deg, #e5e7eb, #f8fafc, #dbeafe) !important;
+  box-shadow: 0 0 0 1px rgba(203, 213, 225, .55), 0 0 4px rgba(148, 163, 184, .16) !important;
+}
+.sf-header-avatar .bk-avatar {
+  border: 1px solid rgba(248, 250, 252, .95) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .12) !important;
+}
+.sf-header-avatar .bk-avatar-badge {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .12) !important;
+}
+.sf-header-avatar:focus-visible { outline: 2px solid #cbd5e1 !important; outline-offset: 2px !important; }
+</style>
+
+<style id="sfProfileUploadLightBlue">
+/* Very thin, soft light-blue treatment for the profile photo upload control. */
+.sf-header-avatar {
+  padding: 1px !important;
+  background: #bfdbfe !important;
+  box-shadow: 0 0 0 1px rgba(147,197,253,.28), 0 0 7px rgba(147,197,253,.24) !important;
+}
+.sf-header-avatar .bk-avatar {
+  border: 1px solid rgba(219,234,254,.95) !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.16) !important;
+}
+.sf-header-avatar .bk-avatar-badge {
+  color: #315477 !important;
+  background: #dbeafe !important;
+  border: 1px solid #eff6ff !important;
+  box-shadow: 0 0 4px rgba(147,197,253,.22) !important;
+}
+.sf-header-avatar:focus-visible { outline: 2px solid #bfdbfe !important; outline-offset: 2px !important; }
+</style>
+
+<style id="sf-upi-device-icon-badge-refine">
+/* Keep the NEW tag snug against the UPI QR tile's upper-right outer edge. */
+#bkActions #bkUpiQrAction { position: relative !important; overflow: visible !important; }
+#bkActions #bkUpiQrAction .bk-upi-new-badge {
+  top: 0 !important; right: 0 !important; bottom: auto !important;
+  padding: 2px 5px !important; border-radius: 0 8px 0 8px !important;
+  border: 1px solid #b9d9fb !important;
+  box-shadow: 0 1px 3px rgba(37,99,235,.12) !important;
+}
+/* Distinct, recognizable symbols: QR pattern for UPI; phone for Device Link. */
+#bkActions #bkUpiQrAction .bk-ai i { font-size: 17px !important; }
+.app-header-actions #deviceLinkHeaderBtn i {
+  font-size: 16px !important; transform: scale(1.2) !important;
+}
+</style>
 </body>
 </html>`;
         }
@@ -11038,7 +11437,7 @@ window.addEventListener('DOMContentLoaded', () => {
             { id: 'opt_gold_rates', title: "Today's Gold Rate & Jewellery Estimator", desc: 'Update 24K/22K/18K gold rates, calculate jewellery making, stone & GST', keywords: 'gold rate 24k 22k 18k jewellery estimator calculator stone making bullion', icon: 'fa-coins', color: 'bg-amber-100 text-amber-800', action: () => { closeModal('globalQuickSearchModal'); openGoldRateModal(); } },
             { id: 'opt_print_statement', title: 'Party Statement Print & Preview', desc: 'Print or preview party / master statements, or share via WhatsApp', keywords: 'print preview statement master statement whatsapp share report', icon: 'fa-eye', color: 'bg-indigo-100 text-indigo-700', action: () => { closeModal('globalQuickSearchModal'); openPartyPrintModal(); } },
             { id: 'opt_export_csv', title: 'Export All Ledger Transactions to CSV', desc: 'Download Excel-compatible CSV file of all ledger transactions', keywords: 'export csv excel download ledger spreadsheet', icon: 'fa-file-csv', color: 'bg-emerald-100 text-emerald-700', action: () => { closeModal('globalQuickSearchModal'); exportToCSV(); } },
-            { id: 'opt_linked_devices', title: 'Device Link (QR Code & Barcode)', desc: 'Link mobile and computer with a QR code or barcode, verified by your registered mobile number', keywords: 'device link linked device qr barcode scan desktop computer mobile pc web sync pair', icon: 'fa-qrcode', color: 'bg-emerald-100 text-emerald-700', action: () => SfLink.open() },
+            { id: 'opt_linked_devices', title: 'Device Link (QR Code & Barcode)', desc: 'Link mobile and computer with a QR code or barcode, verified by your registered mobile number', keywords: 'device link linked device qr barcode scan desktop computer mobile pc web sync pair', icon: 'fa-link', color: 'bg-emerald-100 text-emerald-700', action: () => SfLink.open() },
             { id: 'opt_security', title: 'User Profile, PIN & Security Settings', desc: 'Change 4-digit security PIN, username, mobile, email & admin photo', keywords: 'security pin password profile photo mobile email account settings', icon: 'fa-shield-halved', color: 'bg-amber-100 text-amber-800', action: () => { closeModal('globalQuickSearchModal'); openModal('securitySettingsModal'); } },
             { id: 'opt_backup_sync', title: 'Backup, Restore & Cross-Device Sync', desc: 'Generate Sync Code, download JSON backup, or download offline HTML app', keywords: 'backup sync restore json cross device code download html offline', icon: 'fa-database', color: 'bg-brandNavy-100 text-brandNavy-700', action: () => { closeModal('globalQuickSearchModal'); openModal('backupModal'); } },
             { id: 'opt_rating', title: 'Customer Rating & Feedback', desc: 'Rate Sfinsys Pro (1-5 stars) and send feedback review', keywords: 'rating review feedback stars support', icon: 'fa-star', color: 'bg-brandMagenta-100 text-brandMagenta-700', action: () => { closeModal('globalQuickSearchModal'); openModal('ratingModal'); } },
@@ -13021,7 +13420,7 @@ window.addEventListener('DOMContentLoaded', () => {
 .sfl-dev small{color:#64748b;font-weight:700}
 .sfl-dev small.on{color:#047857}
 .sfl-dev button{border:0;border-radius:9px;background:#ffe4e6;color:#be123c;font-weight:800;padding:7px 10px;font-size:11px}
-#deviceLinkHeaderBtn.app-power-btn{background:#eff6ff !important;color:#0a52ad !important;border:1px solid #bfdbfe !important;position:relative}
+#deviceLinkHeaderBtn.app-power-btn{background:transparent !important;color:#0a52ad !important;border:0 !important;box-shadow:none !important;position:relative}
 .sfl-dot{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;border:2px solid #fff;background:#f59e0b;transition:transform .25s}
 .sfl-dot.live{background:#16a34a;animation:sflPulse 2s infinite}
 .sfl-dot.flash{transform:scale(1.6)}
@@ -13952,7 +14351,7 @@ const SfLink = (() => {
             const b = document.createElement('button');
             b.type = 'button';
             b.id = 'sfLinkLoginBtn';
-            b.innerHTML = '<i class="fa-solid fa-qrcode"></i> Link with Phone (QR code &amp; barcode)';
+            b.innerHTML = '<i class="fa-solid fa-link"></i> Link with Phone (QR code &amp; barcode)';
             b.onclick = () => { open(); showQr(); };
             tabs.parentElement.parentElement.appendChild(b);
             const refresh = () => { b.style.display = appIsRegistered ? 'none' : ''; };
@@ -14094,6 +14493,12 @@ const SfLink = (() => {
       "Today's Gold Rates": "ಇಂದಿನ ಚಿನ್ನದ ದರಗಳು",
       "24K, 22K, 18K & Jewellery Estimator": "24K, 22K, 18K ಮತ್ತು ಆಭರಣ ಅಂದಾಜು",
       "For you": "ನಿಮಗಾಗಿ",
+      "Your UPI QR": "ನಿಮ್ಮ UPI QR",
+      "Type your UPI ID and your payment QR blooms below.": "ನಿಮ್ಮ UPI ಐಡಿ ಟೈಪ್ ಮಾಡಿ, ಪಾವತಿ QR ಕೆಳಗೆ ಅರಳುತ್ತದೆ.",
+      "Your QR will bloom here": "ನಿಮ್ಮ QR ಇಲ್ಲಿ ಅರಳುತ್ತದೆ",
+      "Scan & pay via UPI": "UPI ಮೂಲಕ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಿ",
+      "Download QR": "QR ಡೌನ್‌ಲೋಡ್",
+      "Copy ID": "ಐಡಿ ನಕಲಿಸಿ",
       "Invite friends": "ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ",
       "Invite Friends": "ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ",
       "Share Sfinsys Pro with friends & business associates": "ಸ್ನೇಹಿತರು ಮತ್ತು ವ್ಯಾಪಾರ ಸಹಚರರೊಂದಿಗೆ Sfinsys Pro ಹಂಚಿಕೊಳ್ಳಿ",
@@ -14915,6 +15320,12 @@ const SfLink = (() => {
       "Today's Gold Rates": "ഇന്നത്തെ സ്വർണ്ണ നിരക്കുകൾ",
       "24K, 22K, 18K & Jewellery Estimator": "24K, 22K, 18K & ആഭരണ എസ്റ്റിമേറ്റർ",
       "For you": "നിങ്ങൾക്കായി",
+      "Your UPI QR": "നിങ്ങളുടെ UPI QR",
+      "Type your UPI ID and your payment QR blooms below.": "UPI ഐഡി ടൈപ്പ് ചെയ്യൂ, പേയ്മെന്റ് QR താഴെ വിരിയും.",
+      "Your QR will bloom here": "നിങ്ങളുടെ QR ഇവിടെ വിരിയും",
+      "Scan & pay via UPI": "UPI വഴി സ്കാൻ ചെയ്ത് പണമടയ്ക്കൂ",
+      "Download QR": "QR ഡൗൺലോഡ്",
+      "Copy ID": "ഐഡി പകർത്തുക",
       "Invite friends": "സുഹൃത്തുക്കളെ ക്ഷണിക്കുക",
       "Invite Friends": "സുഹൃത്തുക്കളെ ക്ഷണിക്കുക",
       "Share Sfinsys Pro with friends & business associates": "സുഹൃത്തുക്കളുമായും ബിസിനസ്സ് പങ്കാളികളുമായും Sfinsys Pro പങ്കിടുക",
@@ -15959,13 +16370,9 @@ const SfLink = (() => {
     // Keep document <title> brand name intact
     document.title = 'Sfinsys Pro';
 
-    if (lang === 'kn') {
-      document.body.style.fontFamily = "'Noto Sans Kannada', 'Plus Jakarta Sans', Inter, system-ui, sans-serif";
-    } else if (lang === 'ml') {
-      document.body.style.fontFamily = "'Noto Sans Malayalam', 'Plus Jakarta Sans', Inter, system-ui, sans-serif";
-    } else {
-      document.body.style.fontFamily = "";
-    }
+    // Keep the English/Latin typeface and brand styling consistent in every language.
+    // Kannada and Malayalam glyphs fall back to their script fonts only where needed.
+    document.body.style.fontFamily = "'Plus Jakarta Sans', 'Inter', 'Noto Sans Kannada', 'Noto Sans Malayalam', system-ui, sans-serif";
 
     busy = true;
     walk(document.body, lang);
@@ -16091,5 +16498,671 @@ const SfLink = (() => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update); else update();
 })();
 </script>
+
+<script id="sfDarkAndBloomJs">
+(function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    /* ================= DARK MODE ================= */
+    var root = document.documentElement;
+    function applyTheme(dark, animate) {
+        if (animate) {
+            root.classList.add('sf-theme-anim');
+            setTimeout(function () { root.classList.remove('sf-theme-anim'); }, 480);
+        }
+        root.classList.toggle('sf-dark', !!dark);
+        var b = $('sfThemeBtn');
+        if (b) {
+            b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            b.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+            var i = b.querySelector('i');
+            if (i) i.className = 'fa-solid ' + (dark ? 'fa-sun' : 'fa-moon') + ' text-xs';
+        }
+    }
+    window.sfToggleTheme = function () {
+        var dark = !root.classList.contains('sf-dark');
+        lsSet('sfTheme', dark ? 'dark' : 'light');
+        applyTheme(dark, true);
+    };
+    applyTheme(lsGet('sfTheme') === 'dark', false);
+
+    /* ================= UPI BLOOM QR (multi-ID: save / choose / delete in More → UPI QR only) ================= */
+    var inp = $('sfUpiInput'), nm = $('sfUpiName'), bk = $('sfUpiBank'), msg = $('sfUpiMsg');
+    var modalMsg = $('sfUpiModalMsg');
+    var card = $('sfUpiCard');
+    var bud = $('sfBud'), wrap = $('sfBloomWrap'), bloom = $('sfBloom');
+    var img = $('sfUpiImg'), show = $('sfUpiShow');
+    var genBtn = $('sfUpiGenerateBtn');
+    var listEl = $('sfUpiList'), listEmpty = $('sfUpiListEmpty'), listCount = $('sfUpiListCount');
+    if (!inp || !bloom) return;
+
+    /* build the petals: a gold back ring and a blue front ring */
+    (function buildPetals() {
+        var core = bloom.querySelector('.sf-core'), frag = document.createDocumentFragment();
+        for (var r = 0; r < 2; r++) {
+            for (var k = 0; k < 12; k++) {
+                var p = document.createElement('span');
+                p.className = 'sf-petal ' + (r === 0 ? 'back' : 'front');
+                p.style.setProperty('--a', (k * 30 + (r === 0 ? 15 : 0)) + 'deg');
+                p.style.setProperty('--i', String(k + (r === 0 ? 0 : 3)));
+                frag.appendChild(p);
+            }
+        }
+        bloom.insertBefore(frag, core);
+    })();
+
+    var VPA = /^[a-z0-9][a-z0-9._-]{1,255}@[a-z][a-z0-9]{1,63}$/i;
+    var STORE_LIST = 'sfUpiQrList';
+    var STORE_ACTIVE = 'sfUpiQrActive';
+    var qrSrc = '', curId = '', curName = '', token = 0, inView = false;
+
+    function setHomeMsg(t, cls) {
+        if (!msg) return;
+        msg.textContent = t || '';
+        msg.className = 'sf-upi-msg' + (cls ? ' ' + cls : '');
+    }
+    function setModalMsg(t, cls) {
+        if (!modalMsg) return;
+        modalMsg.textContent = t || '';
+        modalMsg.className = 'sf-upi-msg' + (cls ? ' ' + cls : '');
+    }
+    function syncBloom() { bloom.classList.toggle('open', !!qrSrc && inView); }
+
+    function loadList() {
+        try {
+            var raw = lsGet(STORE_LIST);
+            if (raw) {
+                var arr = JSON.parse(raw);
+                if (Array.isArray(arr)) return arr.filter(function (x) { return x && x.id; });
+            }
+        } catch (e) {}
+        /* migrate single legacy keys */
+        var legacyId = lsGet('sfUpiQrId');
+        if (legacyId && VPA.test(legacyId)) {
+            var one = [{ id: legacyId, name: lsGet('sfUpiQrName') || '' }];
+            saveList(one);
+            lsSet(STORE_ACTIVE, legacyId);
+            return one;
+        }
+        return [];
+    }
+    function saveList(arr) {
+        try { lsSet(STORE_LIST, JSON.stringify(arr || [])); } catch (e) {}
+    }
+    function getActiveId() {
+        return lsGet(STORE_ACTIVE) || '';
+    }
+    function setActiveId(id) {
+        lsSet(STORE_ACTIVE, id || '');
+    }
+
+    function upiUri(id, name) {
+        var u = 'upi://pay?pa=' + encodeURIComponent(id).replace(/%40/g, '@');
+        if (name) u += '&pn=' + encodeURIComponent(name);
+        return u + '&cu=INR';
+    }
+    function makeQr(text, cb) {
+        var so = window.SfOffline, u = '';
+        try { u = (so && so.qrDataUrl) ? so.qrDataUrl(text, 300) : ''; } catch (e) {}
+        if (u) return cb(u);
+        if (so && so.script) {
+            so.script('QRCode').then(function () {
+                var v = ''; try { v = so.qrDataUrl(text, 300); } catch (e) {}
+                cb(v || '');
+            }).catch(function () { cb(''); });
+        } else cb('');
+    }
+
+    function showEmptyHome() {
+        token++;
+        qrSrc = ''; curId = ''; curName = '';
+        if (wrap) wrap.classList.add('sf-hide');
+        if (bud) bud.classList.add('sf-hide');
+        if (card) card.classList.add('sf-hide');
+        if (img) img.removeAttribute('src');
+        if (show) show.textContent = '';
+        setHomeMsg('', '');
+        syncBloom();
+    }
+
+    function showQrHome(src, id, name) {
+        qrSrc = src; curId = id; curName = name || '';
+        if (img) img.src = src;
+        if (show) show.textContent = id;
+        if (bud) bud.classList.add('sf-hide');
+        if (wrap) wrap.classList.remove('sf-hide');
+        if (card) card.classList.remove('sf-hide');
+        setHomeMsg('QR ready. Scan it with any UPI app.', 'ok');
+        syncBloom();
+    }
+
+    function applyActiveToHome(cb) {
+        var list = loadList();
+        var active = getActiveId();
+        var item = null;
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].id === active) { item = list[i]; break; }
+        }
+        if (!item && list.length) {
+            item = list[0];
+            setActiveId(item.id);
+        }
+        if (!item) {
+            showEmptyHome();
+            if (cb) cb();
+            return;
+        }
+        var my = ++token;
+        makeQr(upiUri(item.id, item.name || ''), function (src) {
+            if (my !== token) return;
+            if (src) showQrHome(src, item.id, item.name || '');
+            else showEmptyHome();
+            if (cb) cb();
+        });
+    }
+
+    function renderList() {
+        if (!listEl) return;
+        var list = loadList();
+        var active = getActiveId();
+        listEl.innerHTML = '';
+        if (listCount) listCount.textContent = list.length + (list.length === 1 ? ' saved' : ' saved');
+        if (listEmpty) listEmpty.classList.toggle('sf-hide', list.length > 0);
+        list.forEach(function (item) {
+            var row = document.createElement('div');
+            row.className = 'sf-upi-row' + (item.id === active ? ' is-active' : '');
+            var main = document.createElement('button');
+            main.type = 'button';
+            main.className = 'sf-upi-row-main';
+            main.innerHTML = '<span class="sf-upi-row-id" data-no-translate="1"></span><span class="sf-upi-row-name"></span>';
+            main.querySelector('.sf-upi-row-id').textContent = item.id;
+            main.querySelector('.sf-upi-row-name').textContent = item.name ? item.name : (item.id === active ? 'Showing on Home' : 'Tap to show on Home');
+            main.addEventListener('click', function () {
+                setActiveId(item.id);
+                applyActiveToHome();
+                renderList();
+                setModalMsg('Now showing on Home: ' + item.id, 'ok');
+                try { if (typeof showToast === 'function') showToast('UPI selected for Home', 'fa-qrcode'); } catch (e) {}
+            });
+            row.appendChild(main);
+            if (item.bank) {
+                var bankEl = document.createElement('span');
+                bankEl.className = 'sf-upi-row-bank';
+                bankEl.setAttribute('data-no-translate', '1');
+                bankEl.textContent = item.bank;
+                bankEl.title = item.bank;
+                row.appendChild(bankEl);
+            }
+            if (item.id === active) {
+                var badge = document.createElement('span');
+                badge.className = 'sf-upi-row-badge';
+                badge.textContent = 'On Home';
+                row.appendChild(badge);
+            }
+            var del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'sf-upi-row-del';
+            del.title = 'Delete this UPI';
+            del.innerHTML = '<i class="fa-regular fa-trash-can text-xs"></i>';
+            del.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var ok = true;
+                try { ok = window.confirm('Delete UPI ID ' + item.id + '?'); } catch (err) {}
+                if (!ok) return;
+                var next = loadList().filter(function (x) { return x.id !== item.id; });
+                saveList(next);
+                if (getActiveId() === item.id) {
+                    setActiveId(next.length ? next[0].id : '');
+                }
+                applyActiveToHome();
+                renderList();
+                setModalMsg('Deleted ' + item.id, 'ok');
+                try { if (typeof showToast === 'function') showToast('UPI deleted', 'fa-trash'); } catch (err) {}
+            });
+            row.appendChild(del);
+            listEl.appendChild(row);
+        });
+    }
+
+    function addFromModal() {
+        var id = (inp.value || '').replace(/\s+/g, '');
+        var name = (nm.value || '').trim();
+        var bank = bk ? (bk.value || '').trim() : '';
+        if (!id) {
+            setModalMsg('Enter a UPI ID (e.g. name@okhdfcbank)', 'bad');
+            return;
+        }
+        if (!VPA.test(id)) {
+            setModalMsg('That does not look like a UPI ID. Use the format name@bank', 'bad');
+            return;
+        }
+        var list = loadList();
+        var found = -1;
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].id.toLowerCase() === id.toLowerCase()) { found = i; break; }
+        }
+        if (found >= 0) {
+            list[found].id = id;
+            list[found].name = name;
+            if (bank) list[found].bank = bank;
+        } else {
+            list.push({ id: id, name: name, bank: bank });
+        }
+        saveList(list);
+        setActiveId(id);
+        /* clear add form */
+        inp.value = '';
+        nm.value = '';
+        if (bk) { bk.value = ''; bk.removeAttribute('data-auto'); }
+        setModalMsg('Saved. Showing on Home: ' + id, 'ok');
+        applyActiveToHome();
+        renderList();
+        try { if (typeof showToast === 'function') showToast('UPI saved & shown on Home', 'fa-qrcode'); } catch (e) {}
+    }
+
+    if (genBtn) genBtn.addEventListener('click', addFromModal);
+    if (inp) {
+        inp.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); addFromModal(); }
+        });
+    }
+    /* bank name: suggest from the UPI handle (editable); typing your own name always wins */
+    var HANDLE_BANK = { okaxis:'Axis Bank', axisbank:'Axis Bank', axl:'Axis Bank', okhdfcbank:'HDFC Bank', hdfcbank:'HDFC Bank',
+        okicici:'ICICI Bank', icici:'ICICI Bank', ibl:'ICICI Bank', oksbi:'State Bank of India', sbi:'State Bank of India',
+        ybl:'Yes Bank', yesbank:'Yes Bank', paytm:'Paytm Payments Bank', apl:'Amazon Pay', kotak:'Kotak Mahindra Bank',
+        pnb:'Punjab National Bank', cnrb:'Canara Bank', barodampay:'Bank of Baroda', unionbank:'Union Bank', indus:'IndusInd Bank',
+        fbl:'Federal Bank', upi:'BHIM UPI' };
+    if (bk && inp) {
+        bk.addEventListener('input', function () { bk.removeAttribute('data-auto'); });
+        bk.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); addFromModal(); }
+        });
+        inp.addEventListener('input', function () {
+            var h = (inp.value.split('@')[1] || '').toLowerCase().trim();
+            var guess = HANDLE_BANK[h] || '';
+            if (!bk.value || bk.getAttribute('data-auto')) {
+                bk.value = guess;
+                if (guess) bk.setAttribute('data-auto', '1'); else bk.removeAttribute('data-auto');
+            }
+        });
+    }
+    if (nm) {
+        nm.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); addFromModal(); }
+        });
+    }
+
+    /* refresh list whenever modal is opened */
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest('[onclick*="upiQrModal"]')) {
+            setTimeout(function () {
+                setModalMsg('', '');
+                renderList();
+            }, 40);
+        }
+    }, true);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+            es.forEach(function (e) { inView = e.isIntersecting; });
+            syncBloom();
+        }, { threshold: 0.35 }).observe(card || bloom);
+    } else { inView = true; }
+
+    var dlBtn = $('sfUpiDl');
+    if (dlBtn) dlBtn.addEventListener('click', function () {
+        if (!qrSrc) return;
+        var im = new Image();
+        im.onload = function () {
+            var W = 720, H = 880, c = document.createElement('canvas');
+            c.width = W; c.height = H;
+            var x = c.getContext('2d');
+            x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+            x.textAlign = 'center'; x.fillStyle = '#0a1628';
+            x.font = '800 36px Inter, Arial, sans-serif';
+            x.fillText(curName || 'Pay via UPI', W / 2, 84, W - 60);
+            x.imageSmoothingEnabled = false;
+            x.drawImage(im, 110, 130, 500, 500);
+            x.font = '700 30px Inter, Arial, sans-serif';
+            x.fillText(curId, W / 2, 698, W - 60);
+            x.font = '600 22px Inter, Arial, sans-serif'; x.fillStyle = '#64748b';
+            x.fillText('Scan & pay with any UPI app', W / 2, 744);
+            x.font = '700 18px Inter, Arial, sans-serif'; x.fillStyle = '#0a5bb8';
+            x.fillText('Sfinsys Pro', W / 2, 830);
+            c.toBlob(function (b) {
+                if (!b) return;
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(b);
+                a.download = 'upi-qr-' + curId.replace(/[^a-z0-9]+/gi, '-') + '.png';
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            }, 'image/png');
+        };
+        im.src = qrSrc;
+    });
+
+    var copyBtn = $('sfUpiCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+        if (!curId) return;
+        var btn = this, label = btn.querySelector('span'), old = label ? label.textContent : '';
+        function done() { if (label) { label.textContent = 'Copied'; setTimeout(function () { label.textContent = old; }, 1500); } }
+        function fallback() {
+            var t = document.createElement('textarea');
+            t.value = curId; t.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            t.remove();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(curId).then(done, fallback);
+        else fallback();
+    });
+
+    /* boot: restore selected UPI on Home */
+    applyActiveToHome();
+})();
+</script>
+
+<style id="sfProfileUploadHighlight">
+/* Make the profile-photo image upload control easy to spot */
+.sf-header-avatar {
+  position: relative !important;
+  border-radius: 50% !important;
+  padding: 2px !important;
+  background: linear-gradient(135deg, #facc15, #fb923c, #22d3ee) !important;
+  box-shadow: 0 0 0 2px rgba(250,204,21,.35), 0 0 14px rgba(34,211,238,.65) !important;
+  cursor: pointer !important;
+  z-index: 2;
+}
+.sf-header-avatar .bk-avatar {
+  border: 2px solid #fff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35) !important;
+}
+.sf-header-avatar .bk-avatar-badge {
+  width: 21px !important; height: 21px !important;
+  right: -5px !important; bottom: -4px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  color: #111827 !important; background: #facc15 !important;
+  border: 2px solid #fff !important; border-radius: 50% !important;
+  font-size: 11px !important;
+  box-shadow: 0 0 0 2px rgba(250,204,21,.3), 0 3px 9px rgba(0,0,0,.35) !important;
+}
+.sf-header-avatar::after {
+  content: 'UPLOAD PHOTO'; position: absolute; left: 50%; bottom: -15px;
+  transform: translateX(-50%); white-space: nowrap;
+  padding: 1px 5px; border-radius: 5px;
+  color: #111827; background: #fde68a; border: 1px solid #f59e0b;
+  font: 800 7px/1.35 Arial, sans-serif; letter-spacing: .35px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2); pointer-events: none;
+}
+.sf-header-avatar:focus-visible { outline: 3px solid #22d3ee !important; outline-offset: 3px; }
+@media (max-width: 380px) {
+  .sf-header-avatar .bk-avatar-badge { width: 19px !important; height: 19px !important; }
+  .sf-header-avatar::after { font-size: 6px; bottom: -13px; }
+}
+</style>
+
+<style id="sfProfileUploadNoLabelCompactHeader">
+/* Keep the highlighted camera/profile upload control, but remove its text label. */
+.sf-header-avatar::after { content: none !important; display: none !important; }
+/* Bring Language, Dark Mode and Device Link controls closer together. */
+.app-header-actions { gap: 0 !important; }
+#topLeftMenuWrapper { margin-right: -4px !important; }
+.app-header-actions #sfThemeBtn,
+.app-header-actions #deviceLinkHeaderBtn {
+  margin-left: -3px !important;
+  margin-right: -3px !important;
+}
+@media (max-width: 380px) {
+  #topLeftMenuWrapper { margin-right: -4px !important; }
+  .app-header-actions #sfThemeBtn,
+  .app-header-actions #deviceLinkHeaderBtn {
+    margin-left: -3px !important;
+    margin-right: -3px !important;
+  }
+}
+</style>
+
+<style id="sfProfileUploadLightBlue">
+/* Very thin, soft light-blue treatment for the profile photo upload control. */
+.sf-header-avatar {
+  padding: 1px !important;
+  background: #bfdbfe !important;
+  box-shadow: 0 0 0 1px rgba(147,197,253,.28), 0 0 7px rgba(147,197,253,.24) !important;
+}
+.sf-header-avatar .bk-avatar {
+  border: 1px solid rgba(219,234,254,.95) !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.16) !important;
+}
+.sf-header-avatar .bk-avatar-badge {
+  color: #315477 !important;
+  background: #dbeafe !important;
+  border: 1px solid #eff6ff !important;
+  box-shadow: 0 0 4px rgba(147,197,253,.22) !important;
+}
+.sf-header-avatar:focus-visible { outline: 2px solid #bfdbfe !important; outline-offset: 2px !important; }
+</style>
+
+<style id="sf-upi-qr-new-badge-style">
+/* UPI QR is promoted to the main quick-actions grid; Personal is in More. */
+#bkActions #bkUpiQrAction { position: relative !important; overflow: visible !important; }
+#bkActions #bkUpiQrAction .bk-upi-new-badge {
+  position: absolute; right: 3px; bottom: 3px; z-index: 2;
+  padding: 2px 5px; border-radius: 999px;
+  background: #e8f3ff; color: #1764b0; border: 1px solid #b9d9fb;
+  font-size: 7px; line-height: 1; font-weight: 900; letter-spacing: .04em;
+  box-shadow: 0 1px 3px rgba(37,99,235,.12);
+}
+html.sf-dark #bkActions #bkUpiQrAction .bk-upi-new-badge {
+  background: #173653; color: #b9dcff; border-color: #315c82;
+}
+</style>
+
+<style id="sf-upi-device-icon-badge-refine">
+/* Keep the NEW tag snug against the UPI QR tile's upper-right outer edge. */
+#bkActions #bkUpiQrAction { position: relative !important; overflow: visible !important; }
+#bkActions #bkUpiQrAction .bk-upi-new-badge {
+  top: 0 !important; right: 0 !important; bottom: auto !important;
+  padding: 2px 5px !important; border-radius: 0 8px 0 8px !important;
+  border: 1px solid #b9d9fb !important;
+  box-shadow: 0 1px 3px rgba(37,99,235,.12) !important;
+}
+/* Distinct, recognizable symbols: QR pattern for UPI; phone for Device Link. */
+#bkActions #bkUpiQrAction .bk-ai i { font-size: 17px !important; }
+.app-header-actions #deviceLinkHeaderBtn i {
+  font-size: 16px !important; transform: scale(1.2) !important;
+}
+</style>
+<style id="sfHeaderIcons4mmGap">
+/* Header symbols: exactly 4mm between Language, Dark Mode, Device Link and Power Off.
+   Each button keeps 2mm of tap space on both sides of its symbol. */
+.app-header-actions { gap: 0 !important; }
+.app-header-actions #topLeftMenuWrapper { margin: 0 !important; }
+.app-header-actions #topLeftHamburgerBtn.sf-menu-btn,
+.app-header-actions #sfThemeBtn,
+.app-header-actions #deviceLinkHeaderBtn,
+.app-header-actions button.app-power-btn[aria-label="Power Off"] {
+  width: auto !important; min-width: 0 !important;
+  margin: 0 !important; padding-left: 2mm !important; padding-right: 2mm !important;
+}
+/* Size the symbols by font size (not scale) so the spacing measures true. */
+.app-header-actions #topLeftHamburgerBtn.sf-menu-btn > i,
+.app-header-actions #sfThemeBtn > i:not(:active),
+.app-header-actions #deviceLinkHeaderBtn > i { font-size: 14.4px !important; transform: none; }
+.app-header-actions #topLeftHamburgerBtn.sf-menu-btn > i,
+.app-header-actions #deviceLinkHeaderBtn > i { transform: none !important; }
+.app-header-actions button.app-power-btn[aria-label="Power Off"] > i { font-size: 16.2px !important; transform: none !important; }
+</style>
+<!-- v9.4: full-bleed blue header over the home hero (covers the status bar), turns white on scroll -->
+<style id="sfHeroHeaderV94">
+:root{--sf-hdr-h:64px}
+#sfTopTaskbar{transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease}
+#sfTopTaskbar h1,#sfTopTaskbar #topBarSubtitle,#sfTopTaskbar .app-header-actions button,#sfTopTaskbar .app-header-actions button i{transition:color .3s ease}
+
+/* Home tab: hero slides up underneath the header so one blue surface fills the whole top, status bar included */
+html.sf-hero-top #sfTopTaskbar{margin-bottom:calc(-1 * var(--sf-hdr-h))}
+html.sf-hero-top .bk-home .bk-hero{padding-top:calc(var(--sf-hdr-h) + 14px) !important}
+
+/* At the top of the home screen: transparent header, white text and icons on the blue mesh */
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar.is-scrolled{
+  background:transparent !important;
+  border-bottom-color:transparent !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar h1{color:#fff !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topBarSubtitle{color:rgba(255,255,255,.82) !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button i,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #sfThemeBtn.app-power-btn,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #deviceLinkHeaderBtn.app-power-btn{
+  color:#fff !important;background:transparent !important;box-shadow:none !important;border-color:transparent !important;
+}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button[aria-label="Power Off"],
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button[aria-label="Power Off"] i{color:#fecaca !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .sf-brand-pill > div:first-child{box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 8px 18px -8px rgba(0,0,0,.45) !important}
+
+/* Scrolled (or any other tab): solid white header, covering the status-bar area too */
+html.sf-hdr-scrolled #sfTopTaskbar,
+html:not(.sf-hero-top) #sfTopTaskbar{
+  /* white bar, but the strip behind the clock / network / battery stays blue so the white system icons remain readable */
+  background:linear-gradient(90deg,#0a1f3d,#0a3a78) 0 0 / 100% env(safe-area-inset-top,0px) no-repeat,rgba(255,255,255,.97) !important;
+}
+/* Page itself extends under the status bar */
+html,body{background-color:#f4f7fb}
+
+/* Language dropdown: keep its own dark text on the white panel (not the white header icon colour) */
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu span{color:#0f172a !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-lang-dd-item{color:#0f172a !important;background:transparent !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-lang-dd-item:hover,
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-lang-dd-item:focus{background:#f1f5f9 !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-lang-dd-item.is-active{color:#0a5bb8 !important;background:#e8f1fb !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu .sf-lang-dd-item .sf-lang-check{color:#0a5bb8 !important}
+html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-globe{color:#0a5bb8 !important}
+#topLeftDropdownMenu{z-index:60}
+</style>
+<script id="sfHeroHeaderV94Js">
+(function(){
+  var root=document.documentElement, THRESH=24, raf=0, meta=null;
+  var BLUE='#0a2a55', WHITE='#ffffff', DARKBAR='#14181f', LOGIN='#0a5bb8';
+  function el(id){return document.getElementById(id);}
+  function appVisible(){var a=el('appMainContent');return !!a && !a.classList.contains('hidden');}
+  function homeVisible(){var t=el('tab-dashboard');return appVisible() && !!t && !t.classList.contains('hidden');}
+  function measure(){var h=el('sfTopTaskbar');if(h&&h.offsetHeight>0)root.style.setProperty('--sf-hdr-h',h.offsetHeight+'px');}
+  function setThemeColor(c){
+    meta=meta||document.querySelector('meta[name="theme-color"]');
+    if(meta&&meta.getAttribute('content')!==c)meta.setAttribute('content',c);
+  }
+  function update(){
+    raf=0;
+    var app=appVisible(), home=homeVisible();
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var scrolled=y>THRESH;
+    root.classList.toggle('sf-hero-top',home);
+    root.classList.toggle('sf-hdr-scrolled',scrolled);
+    measure();
+    if(!app)setThemeColor(LOGIN);
+    else if(home&&!scrolled)setThemeColor(BLUE);
+    else setThemeColor(root.classList.contains('sf-dark')?DARKBAR:WHITE);
+  }
+  function queue(){if(!raf)raf=requestAnimationFrame(update);}
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  window.addEventListener('orientationchange',function(){setTimeout(queue,200);});
+  window.addEventListener('load',function(){queue();setTimeout(queue,400);setTimeout(queue,1200);});
+  try{
+    var mo=new MutationObserver(queue);
+    ['appMainContent','tab-dashboard'].forEach(function(id){var n=el(id);if(n)mo.observe(n,{attributes:true,attributeFilter:['class']});});
+    mo.observe(root,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queue);
+  queue();
+})();
+</script>
+
+<!-- v9.5: "For you" carousel — auto-slide, swipe, pagination dots -->
+<style id="sfForYouCarouselCss">
+.bk-home .bk-carousel{position:relative;gap:12px;padding:4px 16px 8px;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch}
+.bk-home .bk-carousel .bk-offer{flex:0 0 min(86%,360px);max-width:none;min-height:132px;scroll-snap-align:start;scroll-snap-stop:always;
+  transform:scale(.94);opacity:.72;transform-origin:center;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,box-shadow .45s ease}
+.bk-home .bk-carousel .bk-offer.is-active{transform:scale(1);opacity:1;box-shadow:0 14px 26px -14px rgba(10,22,40,.35)}
+.sf-car-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin:2px 0 4px}
+.sf-car-dot{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#cbd5e1;transition:width .3s ease,background-color .3s ease;cursor:pointer}
+.sf-car-dot.is-active{width:22px;background:#0a5bb8}
+@media (prefers-reduced-motion:reduce){.bk-home .bk-carousel .bk-offer{transition:none}}
+</style>
+<script id="sfForYouCarouselJs">
+(function(){
+  var DELAY=4200, IDLE=6000;
+  var car, cards, dots, idx=0, timer=null, idleT=null, paused=false, visible=false, raf=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function left(i){ var c=cards[i]; return c?c.offsetLeft-16:0; }
+  function maxScroll(){ return car.scrollWidth-car.clientWidth; }
+  function current(){
+    var x=car.scrollLeft, best=0, d=1e9;
+    if(x>=maxScroll()-4) return cards.length-1;
+    for(var i=0;i<cards.length;i++){var dd=Math.abs(left(i)-x); if(dd<d){d=dd;best=i;}}
+    return best;
+  }
+  function paint(i){
+    idx=i;
+    for(var k=0;k<cards.length;k++){
+      cards[k].classList.toggle('is-active',k===i);
+      if(dots[k]){dots[k].classList.toggle('is-active',k===i);dots[k].setAttribute('aria-current',k===i?'true':'false');}
+    }
+  }
+  function go(i){
+    i=(i+cards.length)%cards.length;
+    try{car.scrollTo({left:left(i),behavior:reduce?'auto':'smooth'});}catch(e){car.scrollLeft=left(i);}
+    paint(i);
+  }
+  function onScroll(){ if(raf)return; raf=requestAnimationFrame(function(){raf=0;paint(current());}); }
+  function canPlay(){ return !paused && visible && !document.hidden && !reduce; }
+  function start(){ stop(); timer=setInterval(function(){ if(canPlay()) go(idx+1); },DELAY); }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  function hold(){ paused=true; clearTimeout(idleT); }
+  function release(){ clearTimeout(idleT); idleT=setTimeout(function(){paused=false;},IDLE); }
+
+  function init(){
+    car=document.querySelector('.bk-home .bk-carousel');
+    if(!car||car.getAttribute('data-sf-car'))return;
+    cards=[].slice.call(car.querySelectorAll('.bk-offer'));
+    if(cards.length<2)return;
+    car.setAttribute('data-sf-car','1');
+    car.setAttribute('role','region'); car.setAttribute('aria-roledescription','carousel'); car.setAttribute('aria-label','For you');
+
+    var wrap=document.createElement('div'); wrap.className='sf-car-dots'; dots=[];
+    cards.forEach(function(c,i){
+      var b=document.createElement('button'); b.type='button'; b.className='sf-car-dot'; b.setAttribute('aria-label','Go to card '+(i+1));
+      b.addEventListener('click',function(){hold();go(i);release();});
+      wrap.appendChild(b); dots.push(b);
+    });
+    car.parentNode.insertBefore(wrap,car.nextSibling);
+
+    car.addEventListener('scroll',onScroll,{passive:true});
+    ['touchstart','pointerdown','mouseenter','focusin'].forEach(function(ev){car.addEventListener(ev,hold,{passive:true});});
+    ['touchend','touchcancel','pointerup','mouseleave','focusout'].forEach(function(ev){car.addEventListener(ev,release,{passive:true});});
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) release(); });
+    window.addEventListener('resize',function(){paint(current());});
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:.4}).observe(car);
+    } else visible=true;
+
+    paint(0); start();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+  window.addEventListener('load',init);
+  setTimeout(init,600);
+})();
+</script>
+
 </body>
 </html>
