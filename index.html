@@ -1153,7 +1153,8 @@
             margin: -16px -16px 0;
             padding: 18px 18px 24px;
             border-radius: 0 0 28px 28px;
-            background: linear-gradient(155deg, #0a1f3d 0%, #0b3d7a 55%, #0a5bb8 100%);
+            /* Shared mesh with header (A) so A+B are one continuous blue including the bottom curve */
+            background: var(--sf-hero-mesh, linear-gradient(155deg, #0a1f3d 0%, #0b3d7a 55%, #0a5bb8 100%));
             color: #fff;
             position: relative;
             overflow: hidden;
@@ -16997,10 +16998,15 @@ html.sf-dark #bkActions #bkUpiQrAction .bk-upi-new-badge {
 .app-header-actions #deviceLinkHeaderBtn > i { transform: none !important; }
 .app-header-actions button.app-power-btn[aria-label="Power Off"] > i { font-size: 16.2px !important; transform: none !important; }
 </style>
-<!-- v9.4: full-bleed blue header over the home hero (covers the status bar), turns white on scroll -->
+<!-- v9.4+: seamless A+B blue mesh (header + hero + bottom curve are one surface) -->
 <style id="sfHeroHeaderV94">
-:root{--sf-hdr-h:48px;--sf-hero-top-blue:#0a1f3d}
-#sfTopTaskbar{transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease}
+:root{
+  --sf-hdr-h:48px;
+  --sf-hero-top-blue:#0a1f3d;
+  /* Single shared gradient for status bar, header (A), hero body (B) and the curved bottom edge */
+  --sf-hero-mesh: linear-gradient(155deg, #0a1f3d 0%, #0b3d7a 55%, #0a5bb8 100%);
+}
+#sfTopTaskbar{transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease,backdrop-filter .3s ease}
 #sfTopTaskbar h1,#sfTopTaskbar #topBarSubtitle,#sfTopTaskbar .app-header-actions button,#sfTopTaskbar .app-header-actions button i{transition:color .3s ease}
 
 /* Home tab: hero slides up underneath the header so one blue surface fills the whole top, status bar included */
@@ -17008,23 +17014,26 @@ html.sf-hero-top #sfTopTaskbar{margin-bottom:calc(-1 * var(--sf-hdr-h))}
 html.sf-hero-top .bk-home .bk-hero{padding-top:calc(var(--sf-hdr-h) + 14px) !important}
 
 /*
- * At the top of the home screen: solid hero-blue header (not white).
- * Fills the Android/iOS status-bar safe-area with the same blue as the hero mesh
- * so the white strip above the app bar is gone.
+ * At the top of Home: header (A) is transparent so the hero (B) paints continuously
+ * under the status bar and app bar. One colour + one bottom curve — no seam between A and B.
  */
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar,
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar.is-scrolled{
-  background: var(--sf-hero-top-blue) !important;
-  background-image: linear-gradient(155deg, #0a1f3d 0%, #0b3d7a 70%, #0a5bb8 140%) !important;
+  background: transparent !important;
+  background-image: none !important;
   border-bottom-color:transparent !important;
   box-shadow:none !important;
   backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
 }
-/* Paint page chrome under the status bar the same blue (viewport-fit=cover) */
+/* Page chrome + body under the status bar match the top of the shared mesh */
 html.sf-hero-top:not(.sf-hdr-scrolled),
 html.sf-hero-top:not(.sf-hdr-scrolled) body{
   background-color: var(--sf-hero-top-blue) !important;
   background-image: none !important;
+}
+/* Ensure hero uses the shared mesh (covers A area + B + curve) */
+html.sf-hero-top:not(.sf-hdr-scrolled) .bk-home .bk-hero{
+  background: var(--sf-hero-mesh) !important;
 }
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar h1{color:#fff !important}
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topBarSubtitle{color:rgba(255,255,255,.82) !important}
