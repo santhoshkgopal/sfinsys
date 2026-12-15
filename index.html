@@ -17027,11 +17027,12 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button[
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .app-header-actions button[aria-label="Power Off"] i{color:#fecaca !important}
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .sf-brand-pill > div:first-child{box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 8px 18px -8px rgba(0,0,0,.45) !important}
 
-/* Scrolled (or any other tab): solid white header, covering the status-bar area too */
+/* Scrolled (or any other tab): solid white header, including the status-bar safe area — no blue strip */
 html.sf-hdr-scrolled #sfTopTaskbar,
 html:not(.sf-hero-top) #sfTopTaskbar{
-  /* white bar, but the strip behind the clock / network / battery stays blue so the white system icons remain readable */
-  background:linear-gradient(90deg,#0a1f3d,#0a3a78) 0 0 / 100% env(safe-area-inset-top,0px) no-repeat,rgba(255,255,255,.97) !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6edf5 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 8px 20px -16px rgba(10,22,40,.12) !important;
 }
 /* Page itself extends under the status bar */
 html,body{background-color:#f4f7fb}
