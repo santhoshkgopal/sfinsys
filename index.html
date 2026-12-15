@@ -9,7 +9,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0a5bb8">
+    <meta name="theme-color" content="#0a1f3d">
     <meta name="application-name" content="Sfinsys Pro">
     <script>(function(){try{document.documentElement.classList.toggle('sf-dark',localStorage.getItem('sfTheme')==='dark');}catch(e){}})();</script>
 
@@ -16999,7 +16999,7 @@ html.sf-dark #bkActions #bkUpiQrAction .bk-upi-new-badge {
 </style>
 <!-- v9.4: full-bleed blue header over the home hero (covers the status bar), turns white on scroll -->
 <style id="sfHeroHeaderV94">
-:root{--sf-hdr-h:48px}
+:root{--sf-hdr-h:48px;--sf-hero-top-blue:#0a1f3d}
 #sfTopTaskbar{transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease}
 #sfTopTaskbar h1,#sfTopTaskbar #topBarSubtitle,#sfTopTaskbar .app-header-actions button,#sfTopTaskbar .app-header-actions button i{transition:color .3s ease}
 
@@ -17007,13 +17007,24 @@ html.sf-dark #bkActions #bkUpiQrAction .bk-upi-new-badge {
 html.sf-hero-top #sfTopTaskbar{margin-bottom:calc(-1 * var(--sf-hdr-h))}
 html.sf-hero-top .bk-home .bk-hero{padding-top:calc(var(--sf-hdr-h) + 14px) !important}
 
-/* At the top of the home screen: transparent header, white text and icons on the blue mesh */
+/*
+ * At the top of the home screen: solid hero-blue header (not white).
+ * Fills the Android/iOS status-bar safe-area with the same blue as the hero mesh
+ * so the white strip above the app bar is gone.
+ */
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar,
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar.is-scrolled{
-  background:transparent !important;
+  background: var(--sf-hero-top-blue) !important;
+  background-image: linear-gradient(155deg, #0a1f3d 0%, #0b3d7a 70%, #0a5bb8 140%) !important;
   border-bottom-color:transparent !important;
   box-shadow:none !important;
   backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+/* Paint page chrome under the status bar the same blue (viewport-fit=cover) */
+html.sf-hero-top:not(.sf-hdr-scrolled),
+html.sf-hero-top:not(.sf-hdr-scrolled) body{
+  background-color: var(--sf-hero-top-blue) !important;
+  background-image: none !important;
 }
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar h1{color:#fff !important}
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topBarSubtitle{color:rgba(255,255,255,.82) !important}
@@ -17031,11 +17042,18 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar .sf-brand-pill > div:first-
 html.sf-hdr-scrolled #sfTopTaskbar,
 html:not(.sf-hero-top) #sfTopTaskbar{
   background: #ffffff !important;
+  background-image: none !important;
   border-bottom: 1px solid #e6edf5 !important;
   box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 8px 20px -16px rgba(10,22,40,.12) !important;
 }
-/* Page itself extends under the status bar */
+/* Default page surface (restored when not on home hero) */
 html,body{background-color:#f4f7fb}
+html.sf-hdr-scrolled,
+html.sf-hdr-scrolled body,
+html:not(.sf-hero-top),
+html:not(.sf-hero-top) body{
+  background-color:#f4f7fb !important;
+}
 
 /* Language dropdown: keep its own dark text on the white panel (not the white header icon colour) */
 html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu,
@@ -17051,7 +17069,8 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-g
 <script id="sfHeroHeaderV94Js">
 (function(){
   var root=document.documentElement, THRESH=24, raf=0, meta=null;
-  var BLUE='#0a2a55', WHITE='#ffffff', DARKBAR='#14181f', LOGIN='#0a5bb8';
+  /* Match hero mesh top so Android status bar (theme-color) is continuous blue, not white */
+  var BLUE='#0a1f3d', WHITE='#ffffff', DARKBAR='#14181f', LOGIN='#0a5bb8';
   function el(id){return document.getElementById(id);}
   function appVisible(){var a=el('appMainContent');return !!a && !a.classList.contains('hidden');}
   function homeVisible(){var t=el('tab-dashboard');return appVisible() && !!t && !t.classList.contains('hidden');}
