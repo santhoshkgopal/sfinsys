@@ -600,11 +600,11 @@
 
         /* App bar: keep a clear gap between status bar, title bar and the power-off button (APK / WebView) */
         .app-header-safe {
-            padding-top: max(env(safe-area-inset-top, 0px), 10px);
+            padding-top: max(env(safe-area-inset-top, 0px), 4px);
             padding-left: env(safe-area-inset-left, 0px);
             padding-right: env(safe-area-inset-right, 0px);
         }
-        .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 9px; padding-bottom: 9px; gap: 10px; }
+        .app-header-row { padding-left: 14px; padding-right: 14px; padding-top: 4px; padding-bottom: 4px; gap: 10px; }
         .app-header-actions { gap: 8px; margin-left: 6px; margin-right: 2px; flex-shrink: 0; }
         .app-power-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
     
@@ -1002,13 +1002,13 @@
         #appMainContent .text-\[10px\] { font-size: 11px !important; }
         #appMainContent .text-\[9px\] { font-size: 10px !important; }
 
-        /* Header */
-        .app-header-row { padding-top: 12px !important; padding-bottom: 12px !important; }
-        .sf-menu-btn { border-radius: 12px !important; width: 42px !important; height: 42px !important; padding: 0 !important; }
-        .sf-brand-pill > div:first-child { border-radius: 11px !important; }
-        #sfTopTaskbar h1 { font-size: 16px !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
+        /* Header — compact height (reduced vertical length) */
+        .app-header-row { padding-top: 4px !important; padding-bottom: 4px !important; }
+        .sf-menu-btn { border-radius: 10px !important; width: 32px !important; height: 32px !important; padding: 0 !important; }
+        .sf-brand-pill > div:first-child { border-radius: 10px !important; }
+        #sfTopTaskbar h1 { font-size: 15px !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
         .sf-brand-pill span.bg-amber-400\/20 { display: none !important; }
-        .app-power-btn { border-radius: 12px !important; width: 42px !important; height: 42px !important; }
+        .app-power-btn { border-radius: 10px !important; width: 32px !important; height: 32px !important; }
 
         /* Main canvas */
         main { padding-bottom: 120px !important; }
@@ -16999,7 +16999,7 @@ html.sf-dark #bkActions #bkUpiQrAction .bk-upi-new-badge {
 </style>
 <!-- v9.4: full-bleed blue header over the home hero (covers the status bar), turns white on scroll -->
 <style id="sfHeroHeaderV94">
-:root{--sf-hdr-h:64px}
+:root{--sf-hdr-h:48px}
 #sfTopTaskbar{transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease}
 #sfTopTaskbar h1,#sfTopTaskbar #topBarSubtitle,#sfTopTaskbar .app-header-actions button,#sfTopTaskbar .app-header-actions button i{transition:color .3s ease}
 
@@ -17165,5 +17165,36 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-g
 })();
 </script>
 
+
+<style id="sfCompactHeaderHeight">
+/* Shrink top header height — remove excess vertical length */
+.app-header-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 2px) !important;
+}
+.app-header-row {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  min-height: 0 !important;
+}
+.sf-header-avatar { width: 32px !important; height: 32px !important; }
+.sf-header-avatar .bk-avatar { width: 30px !important; height: 30px !important; }
+.sf-brand-pill > div:first-child { width: 28px !important; height: 28px !important; border-radius: 9px !important; font-size: 14px !important; }
+.sf-brand-pill { gap: 6px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+#sfTopTaskbar h1 { font-size: 14px !important; line-height: 1.1 !important; }
+#sfTopTaskbar #topBarSubtitle { font-size: 10px !important; line-height: 1.1 !important; margin-top: 1px !important; }
+.app-header-actions .app-power-btn,
+#topLeftHamburgerBtn.sf-menu-btn,
+.app-header-actions button.app-power-btn[aria-label="Power Off"] {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+}
+.app-header-actions #topLeftHamburgerBtn.sf-menu-btn > i,
+.app-header-actions #sfThemeBtn > i,
+.app-header-actions #deviceLinkHeaderBtn > i,
+.app-header-actions button.app-power-btn[aria-label="Power Off"] > i {
+  font-size: 13px !important;
+}
+</style>
 </body>
 </html>
