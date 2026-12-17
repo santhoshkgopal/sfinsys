@@ -6012,7 +6012,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 start_url: ".",
                 display: "standalone",
                 background_color: "#ffffff",
-                theme_color: "#ffffff",
+                theme_color: "#0a2a55",
                 icons: [{
                     src: document.getElementById('faviconLink').href,
                     sizes: "512x512",
@@ -17296,7 +17296,8 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-g
   font-size: 15px !important;
   line-height: 1 !important;
 }
-:root { --sf-hdr-h: 48px !important; }
+/* v10.5: no !important here, so the JS-measured header height (incl. status-bar inset) wins and the blue hero fully covers the top gap */
+:root { --sf-hdr-h: 48px; }
 html.sf-hero-top .bk-home .bk-hero {
   padding-top: calc(var(--sf-hdr-h) + 8px) !important;
 }
