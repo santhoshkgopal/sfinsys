@@ -5238,10 +5238,10 @@ html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#f
         // GOLD RATE CONFIGURATION (EDIT THESE VALUES IN HTML CODE TO SET DEFAULTS)
         // Changing the numbers below will automatically reflect in the application:
         // =========================================================================
-        const HTML_GOLD_RATE_24K = 12780; // 24K (999) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_22K = 11710; // 22K (916) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_18K = 9585; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "15/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_24K = 12769; // 24K (999) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_22K = 11700; // 22K (916) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_18K = 9580; // 18K (750) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_UPDATED_AT = "17/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -6012,7 +6012,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 start_url: ".",
                 display: "standalone",
                 background_color: "#ffffff",
-                theme_color: "#ffffff",
+                theme_color: "#0a2a55",
                 icons: [{
                     src: document.getElementById('faviconLink').href,
                     sizes: "512x512",
@@ -17296,7 +17296,8 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-g
   font-size: 15px !important;
   line-height: 1 !important;
 }
-:root { --sf-hdr-h: 48px !important; }
+/* v10.5: no !important here, so the JS-measured header height (incl. status-bar inset) wins and the blue hero fully covers the top gap */
+:root { --sf-hdr-h: 48px; }
 html.sf-hero-top .bk-home .bk-hero {
   padding-top: calc(var(--sf-hdr-h) + 8px) !important;
 }
