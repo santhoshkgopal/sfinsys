@@ -9,7 +9,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0a1f3d">
+    <meta name="theme-color" content="#0a5bb8">
     <meta name="application-name" content="Sfinsys Pro">
     <script>(function(){try{document.documentElement.classList.toggle('sf-dark',localStorage.getItem('sfTheme')==='dark');}catch(e){}})();</script>
 
@@ -6011,8 +6011,8 @@ window.addEventListener('DOMContentLoaded', () => {
                 short_name: "Sfinsys Pro",
                 start_url: ".",
                 display: "standalone",
-                background_color: "#0a1f3d",
-                theme_color: "#0a1f3d",
+                background_color: "#ffffff",
+                theme_color: "#0a2a55",
                 icons: [{
                     src: document.getElementById('faviconLink').href,
                     sizes: "512x512",
@@ -17102,7 +17102,7 @@ html.sf-hero-top:not(.sf-hdr-scrolled) #sfTopTaskbar #topLeftDropdownMenu i.fa-g
 <script id="sfHeroHeaderV94Js">
 (function(){
   var root=document.documentElement, THRESH=24, raf=0, meta=null;
-  var BLUE='#0a1f3d', WHITE='#ffffff', DARKBAR='#14181f', LOGIN='#0a5bb8';
+  var BLUE='#0a2a55', WHITE='#ffffff', DARKBAR='#14181f', LOGIN='#0a5bb8';
   function el(id){return document.getElementById(id);}
   function appVisible(){var a=el('appMainContent');return !!a && !a.classList.contains('hidden');}
   function homeVisible(){var t=el('tab-dashboard');return appVisible() && !!t && !t.classList.contains('hidden');}
@@ -17322,29 +17322,5 @@ html.sf-hero-top .bk-home .bk-hero {
   box-sizing: border-box !important;
 }
 </style>
-
-<style id="sfStatusBarFillV106">
-/* v10.6: blue hero colour also fills the status-bar area on the home screen */
-#sfStatusBarFill{
-  position:fixed;top:0;left:0;right:0;
-  height:max(env(safe-area-inset-top,0px),var(--sf-sb-h,0px));
-  background:linear-gradient(155deg,#0a1f3d 0%,#0b3d7a 100%);
-  z-index:40;pointer-events:none;display:none;
-}
-html.sf-hero-top:not(.sf-hdr-scrolled) #sfStatusBarFill{display:block}
-html.sf-hero-top:not(.sf-hdr-scrolled){background-color:#0a1f3d}
-html.sf-hero-top:not(.sf-hdr-scrolled) body{background-color:#f4f7fb}
-</style>
-<script id="sfStatusBarFillV106Js">
-(function(){
-  function ensure(){
-    if(document.getElementById('sfStatusBarFill')||!document.body)return;
-    var d=document.createElement('div');d.id='sfStatusBarFill';d.setAttribute('aria-hidden','true');
-    document.body.insertBefore(d,document.body.firstChild);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure);else ensure();
-  window.addEventListener('load',ensure);
-})();
-</script>
 </body>
 </html>
