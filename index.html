@@ -1837,6 +1837,93 @@ html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#f
   }
 }
 </style>
+
+<style id="sfContactsPickerCss">
+/* ===== Mobile contacts-style Active account picker ===== */
+.sf-party-select-hidden{
+  position:absolute!important;width:1px!important;height:1px!important;
+  opacity:0!important;pointer-events:none!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;border:0!important;padding:0!important;margin:0!important;
+}
+.sf-contacts-panel{padding:12px!important;position:relative;}
+.sf-ct-search-wrap{position:relative;display:flex;align-items:center;margin-bottom:10px;}
+.sf-ct-search-ico{position:absolute;left:12px;z-index:2;color:#64748b;font-size:13px;pointer-events:none;}
+.sf-ct-search{
+  width:100%;height:42px;padding:0 40px 0 36px!important;border-radius:12px!important;
+  border:1px solid #d5e0ee!important;background:#f5f8fc!important;
+  font-size:13px!important;font-weight:600!important;color:#0f172a!important;
+}
+.sf-ct-search:focus{background:#fff!important;border-color:#0a5bb8!important;box-shadow:0 0 0 3px rgba(10,91,184,.12)!important;}
+.sf-ct-placeholder{
+  position:absolute;left:36px;right:40px;top:50%;transform:translateY(-50%);
+  pointer-events:none;z-index:1;font-size:13px;font-weight:600;color:#94a3b8;
+  white-space:nowrap;overflow:hidden;letter-spacing:.01em;
+}
+.sf-ct-placeholder.sf-ct-ph-hide{display:none!important;}
+.sf-ct-placeholder .sf-ct-cursor{
+  display:inline-block;width:1.5px;height:14px;background:#0a5bb8;margin-left:1px;vertical-align:-2px;
+  animation:sfCtBlink 1s steps(1) infinite;
+}
+@keyframes sfCtBlink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+.sf-ct-clear{
+  position:absolute;right:8px;z-index:2;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#475569;border:0;font-size:12px;
+}
+.sf-ct-clear.hidden{display:none!important;}
+.sf-ct-ac{
+  position:absolute;left:12px;right:12px;top:54px;z-index:30;max-height:220px;overflow:auto;
+  background:#fff;border:1px solid #e6edf5;border-radius:14px;box-shadow:0 12px 28px -14px rgba(10,22,40,.25);
+}
+.sf-ct-selected{
+  width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;
+  border:1px solid #e6edf5;background:linear-gradient(180deg,#fff 0%,#f7fafc 100%);text-align:left;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.sf-ct-selected:active,.sf-ct-selected[aria-expanded="true"]{border-color:#0a5bb8;box-shadow:0 0 0 3px rgba(10,91,184,.12);}
+.sf-ct-av{
+  width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 2px 6px rgba(10,22,40,.12);
+}
+.sf-ct-av-all{background:linear-gradient(145deg,#0a5bb8,#083d7a)!important;font-size:13px;}
+.sf-ct-sel-text{flex:1;min-width:0;}
+.sf-ct-sel-name{display:block;font-size:14px;font-weight:800;color:#0a1628;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sf-ct-sel-sub{display:block;font-size:11px;font-weight:600;color:#64748b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sf-ct-chev{color:#94a3b8;font-size:12px;transition:transform .2s ease;}
+.sf-ct-selected[aria-expanded="true"] .sf-ct-chev{transform:rotate(180deg);color:#0a5bb8;}
+.sf-ct-list{
+  display:none;margin-top:10px;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid #e6edf5;border-radius:14px;background:#fff;
+}
+.sf-ct-list.is-open{display:block;}
+.sf-ct-letter{
+  position:sticky;top:0;z-index:1;padding:4px 14px;font-size:11px;font-weight:800;
+  color:#0a5bb8;letter-spacing:.06em;background:#f0f5fb;border-bottom:1px solid #e6edf5;
+}
+.sf-ct-row{
+  display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #f1f5f9;
+  background:transparent;text-align:left;transition:background .12s ease;
+}
+.sf-ct-row:last-child{border-bottom:0;}
+.sf-ct-row:active,.sf-ct-row.is-active{background:#eef5ff;}
+.sf-ct-row.is-active .sf-ct-name{color:#0a5bb8;}
+.sf-ct-row-body{flex:1;min-width:0;}
+.sf-ct-name{display:block;font-size:14px;font-weight:700;color:#0f172a;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sf-ct-phone{display:block;font-size:11px;font-weight:600;color:#64748b;margin-top:1px;}
+.sf-ct-check{color:#0a5bb8;font-size:14px;opacity:0;}
+.sf-ct-row.is-active .sf-ct-check{opacity:1;}
+.sf-ct-empty{padding:22px 16px;text-align:center;font-size:12px;font-weight:600;color:#94a3b8;}
+html.sf-dark .sf-ct-search{background:#1a2332!important;border-color:#2a3a50!important;color:#e2e8f0!important;}
+html.sf-dark .sf-ct-selected{background:#1a2332;border-color:#2a3a50;}
+html.sf-dark .sf-ct-sel-name{color:#f1f5f9;}
+html.sf-dark .sf-ct-list{background:#141c28;border-color:#2a3a50;}
+html.sf-dark .sf-ct-letter{background:#1a2740;color:#7db3f0;border-color:#2a3a50;}
+html.sf-dark .sf-ct-row{border-color:#1f2a3a;}
+html.sf-dark .sf-ct-name{color:#e2e8f0;}
+html.sf-dark .sf-ct-row.is-active{background:#1a2f4a;}
+html.sf-dark .sf-ct-placeholder{color:#64748b;}
+html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col bg-brandNavy-50 text-slate-900 antialiased overflow-x-hidden">
 
@@ -2098,8 +2185,8 @@ html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#f
                                 <span>Net principal balance</span>
                                 <strong id="statNetOutstanding" class="sf-bal">₹0.00</strong>
                             </div>
-                            <button type="button" onclick="selectTopMenuAction('whole_statement')" class="bk-statement-btn">
-                                Statement <i class="fa-solid fa-chevron-right"></i>
+                            <button type="button" onclick="sfHomeRefresh()" class="bk-statement-btn" title="Refresh · clear selected customer and go Home">
+                                <i class="fa-solid fa-arrows-rotate" style="margin-left:0;margin-right:6px"></i>Refresh
                             </button>
                         </div>
                     </div>
@@ -2126,16 +2213,50 @@ html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#f
                     </div>
                 </div>
 
-                <!-- ===== ACCOUNT SEARCH ===== -->
-                <div>
+                <!-- ===== ACCOUNT SEARCH (mobile contacts style) ===== -->
+                <div id="sfActiveAccountBlock">
                     <div class="bk-section-head">
                         <h3>Active account</h3>
                         <span id="partySearchCount" class="bk-chip">0 Parties</span>
                     </div>
-                    <div class="bk-panel space-y-3">
-                        <select id="partyFilterSelect" onchange="onPartyFilterChange()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-black focus:ring-2 focus:ring-brandMagenta-500 focus:outline-none">
-                            <option value="" style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800;">-- Master Combined Ledger (All Parties) --</option>
+                    <div class="bk-panel sf-contacts-panel">
+                        <!-- Hidden select kept for existing JS compatibility -->
+                        <select id="partyFilterSelect" onchange="onPartyFilterChange()" class="sf-party-select-hidden" aria-hidden="true" tabindex="-1">
+                            <option value="">-- Master Combined Ledger (All Parties) --</option>
                         </select>
+
+                        <!-- Search with typing placeholder motion -->
+                        <div class="sf-ct-search-wrap">
+                            <i class="fa-solid fa-magnifying-glass sf-ct-search-ico" aria-hidden="true"></i>
+                            <input type="search" id="mainCustomerSearchInput" class="sf-ct-search"
+                                   autocomplete="off" enterkeyhint="search" placeholder=" "
+                                   oninput="handleCustomerSearchInput(); sfRenderPartyContacts();"
+                                   onfocus="sfOpenPartyContacts();"
+                                   onblur="setTimeout(function(){var i=document.getElementById('mainCustomerSearchInput');if(!i||document.activeElement===i)return;var list=document.getElementById('sfPartyContactsList');if(list&&list.contains(document.activeElement))return;if(!(i.value||'').trim()){if(typeof sfClosePartyContacts==='function')sfClosePartyContacts();}else{if(typeof sfRenderPartyContacts==='function')sfRenderPartyContacts();}},220);"
+                                   aria-label="Search parties">
+                            <span id="sfCtPlaceholder" class="sf-ct-placeholder" aria-hidden="true"></span>
+                            <button type="button" id="clearCustomerSearchBtn" class="sf-ct-clear hidden"
+                                    onclick="clearMainCustomerSearch(); sfRenderPartyContacts();"
+                                    title="Clear search" aria-label="Clear">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <div id="autocompleteSuggestions" class="hidden sf-ct-ac"></div>
+
+                        <!-- Selected party chip: hidden for "All Parties"; only shows when a real party is selected -->
+                        <button type="button" id="sfPartySelectedBtn" class="sf-ct-selected hidden"
+                                onclick="(function(){var i=document.getElementById('mainCustomerSearchInput');if(i)i.focus();})()"
+                                aria-expanded="false" aria-controls="sfPartyContactsList">
+                            <span class="sf-ct-av sf-ct-av-all" id="sfPartySelectedAv">A</span>
+                            <span class="sf-ct-sel-text">
+                                <span class="sf-ct-sel-name" id="sfPartySelectedName">All Parties</span>
+                                <span class="sf-ct-sel-sub" id="sfPartySelectedSub">Master Combined Ledger</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down sf-ct-chev" id="sfPartySelectedChev"></i>
+                        </button>
+
+                        <!-- Contact list: only opens when search bar is focused/clicked -->
+                        <div id="sfPartyContactsList" class="sf-ct-list" role="listbox" aria-label="Parties"></div>
                     </div>
                 </div>
 
@@ -5238,10 +5359,10 @@ html.sf-dark .sf-upi-msg.ok{color:#34d399} html.sf-dark .sf-upi-msg.bad{color:#f
         // GOLD RATE CONFIGURATION (EDIT THESE VALUES IN HTML CODE TO SET DEFAULTS)
         // Changing the numbers below will automatically reflect in the application:
         // =========================================================================
-        const HTML_GOLD_RATE_24K = 12589; // 24K (999) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_24K = 12595; // 24K (999) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_22K = 11540; // 22K (916) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_18K = 9442; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "21/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_18K = 9440; // 18K (750) Gold Rate per gram (₹)
+        const HTML_GOLD_RATE_UPDATED_AT = "22/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -6903,8 +7024,20 @@ window.addEventListener('DOMContentLoaded', () => {
             if (!party) return;
             const inp = document.getElementById('mainCustomerSearchInput'); if (inp) inp.value = party.name;
             const ac = document.getElementById('autocompleteSuggestions'); if (ac) ac.classList.add('hidden');
-            document.getElementById('partyFilterSelect').value = partyId;
+            const clearBtn = document.getElementById('clearCustomerSearchBtn'); if (clearBtn) clearBtn.classList.remove('hidden');
+            // ensure option exists then select
+            const sel = document.getElementById('partyFilterSelect');
+            if (sel) {
+                if (![...sel.options].some(o => o.value === partyId)) {
+                    const opt = document.createElement('option');
+                    opt.value = partyId; opt.textContent = party.name; opt.setAttribute('data-no-translate','1');
+                    sel.appendChild(opt);
+                }
+                sel.value = partyId;
+            }
             onPartyFilterChange();
+            try { if (typeof sfRenderPartyContacts === 'function') sfRenderPartyContacts(); } catch (e) {}
+            try { if (typeof sfSyncPartySelectedUI === 'function') sfSyncPartySelectedUI(); } catch (e) {}
         }
 
         function filterPartyDropdownOptions() {
@@ -6925,15 +7058,224 @@ window.addEventListener('DOMContentLoaded', () => {
             const countEl = document.getElementById('partySearchCount');
             if (countEl) countEl.innerText = `${matchCount} Parties`;
             if ([...selectEl.options].some(o => o.value === currentVal)) selectEl.value = currentVal;
+            try { if (typeof sfRenderPartyContacts === 'function') sfRenderPartyContacts(); } catch (e) {}
+            try { if (typeof sfSyncPartySelectedUI === 'function') sfSyncPartySelectedUI(); } catch (e) {}
         }
 
         function clearMainCustomerSearch() {
             const inp = document.getElementById('mainCustomerSearchInput'); if (inp) inp.value = '';
             const ac = document.getElementById('autocompleteSuggestions'); if (ac) ac.classList.add('hidden');
+            const clearBtn = document.getElementById('clearCustomerSearchBtn'); if (clearBtn) clearBtn.classList.add('hidden');
             filterPartyDropdownOptions();
-            document.getElementById('partyFilterSelect').value = '';
+            const pf = document.getElementById('partyFilterSelect'); if (pf) pf.value = '';
             onPartyFilterChange();
+            try { if (typeof sfRenderPartyContacts === 'function') sfRenderPartyContacts(); } catch (e) {}
+            try { if (typeof sfSyncPartySelectedUI === 'function') sfSyncPartySelectedUI(); } catch (e) {}
         }
+
+        /* ===== Mobile contacts-style party picker ===== */
+        var SF_CT_COLORS = ['#0a5bb8','#7c3aed','#059669','#d97706','#e11d48','#0891b2','#4f46e5','#c026d3','#0f766e','#b45309'];
+        function sfPartyAvatarColor(name) {
+            var s = String(name || ''), h = 0;
+            for (var i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+            return SF_CT_COLORS[Math.abs(h) % SF_CT_COLORS.length];
+        }
+        function sfPartyInitial(name) {
+            var n = String(name || '').trim();
+            if (!n) return '?';
+            var parts = n.split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return n.slice(0, 2).toUpperCase();
+        }
+        function sfEsc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function sfSyncPartySelectedUI() {
+            var sel = document.getElementById('partyFilterSelect');
+            var pid = sel ? sel.value : '';
+            var nameEl = document.getElementById('sfPartySelectedName');
+            var subEl = document.getElementById('sfPartySelectedSub');
+            var av = document.getElementById('sfPartySelectedAv');
+            var btn = document.getElementById('sfPartySelectedBtn');
+            if (!nameEl || !subEl || !av) return;
+            if (!pid) {
+                /* All Parties = default master ledger — keep chip off the home page */
+                nameEl.textContent = 'All Parties';
+                nameEl.removeAttribute('data-no-translate');
+                subEl.textContent = 'Master Combined Ledger';
+                av.textContent = 'A';
+                av.className = 'sf-ct-av sf-ct-av-all';
+                av.style.background = '';
+                if (btn) btn.classList.add('hidden');
+            } else {
+                var party = (typeof parties !== 'undefined' ? parties : []).find(function (p) { return p.id === pid; });
+                var nm = party ? party.name : 'Party';
+                nameEl.textContent = nm;
+                nameEl.setAttribute('data-no-translate', '1');
+                subEl.textContent = (party && party.phone) ? party.phone : ((party && party.upiId) ? party.upiId : 'Selected party');
+                av.textContent = sfPartyInitial(nm);
+                av.className = 'sf-ct-av';
+                av.style.background = sfPartyAvatarColor(nm);
+                if (btn) btn.classList.remove('hidden');
+            }
+            document.querySelectorAll('#sfPartyContactsList .sf-ct-row').forEach(function (row) {
+                row.classList.toggle('is-active', (row.getAttribute('data-id') || '') === (pid || ''));
+            });
+        }
+        function sfRenderPartyContacts() {
+            var list = document.getElementById('sfPartyContactsList');
+            if (!list) return;
+            var searchEl = document.getElementById('mainCustomerSearchInput');
+            var q = (searchEl ? searchEl.value : '').toLowerCase().trim();
+            // placeholder visibility
+            var ph = document.getElementById('sfCtPlaceholder');
+            if (ph) {
+                if ((searchEl && searchEl.value.trim()) || (searchEl && document.activeElement === searchEl && searchEl.value.trim())) {
+                    ph.classList.add('sf-ct-ph-hide');
+                } else if (searchEl && document.activeElement === searchEl) {
+                    ph.classList.add('sf-ct-ph-hide');
+                } else if (searchEl && searchEl.value.trim()) {
+                    ph.classList.add('sf-ct-ph-hide');
+                } else {
+                    ph.classList.remove('sf-ct-ph-hide');
+                }
+            }
+            var all = (typeof parties !== 'undefined' ? parties : []).slice().sort(function (a, b) {
+                return String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' });
+            });
+            var filtered = all.filter(function (p) {
+                if (!q) return true;
+                return (p.name && p.name.toLowerCase().indexOf(q) >= 0) ||
+                       (p.phone && String(p.phone).toLowerCase().indexOf(q) >= 0) ||
+                       (p.ref && String(p.ref).toLowerCase().indexOf(q) >= 0) ||
+                       (p.upiId && String(p.upiId).toLowerCase().indexOf(q) >= 0);
+            });
+            var sel = document.getElementById('partyFilterSelect');
+            var activeId = sel ? sel.value : '';
+            var html = '';
+            /* Only existing contacts — "All Parties" is not shown here (default master ledger stays selected until a party is picked). List opens only via search bar. */
+            var lastLetter = '';
+            filtered.forEach(function (p) {
+                var name = p.name || 'Unnamed';
+                var letter = name.charAt(0).toUpperCase();
+                if (!/[A-Z]/.test(letter)) letter = '#';
+                if (letter !== lastLetter) {
+                    lastLetter = letter;
+                    html += '<div class="sf-ct-letter" data-no-translate="1">' + letter + '</div>';
+                }
+                var phone = p.phone || p.upiId || 'No phone';
+                var active = p.id === activeId ? ' is-active' : '';
+                html += '<button type="button" class="sf-ct-row' + active + '" data-id="' + sfEsc(p.id) + '" role="option" onclick="sfPickPartyContact(\'' + String(p.id).replace(/\\/g,'\\\\').replace(/'/g,"\\'") + '\')">' +
+                    '<span class="sf-ct-av" style="background:' + sfPartyAvatarColor(name) + '" data-no-translate="1">' + sfEsc(sfPartyInitial(name)) + '</span>' +
+                    '<span class="sf-ct-row-body"><span class="sf-ct-name" data-no-translate="1">' + sfEsc(name) + '</span>' +
+                    '<span class="sf-ct-phone" data-no-translate="1">' + sfEsc(phone) + '</span></span>' +
+                    '<i class="fa-solid fa-check sf-ct-check"></i></button>';
+            });
+            if (!filtered.length) {
+                html += '<div class="sf-ct-empty">' + (q ? 'No contacts match your search' : 'No contacts saved yet') + '</div>';
+            }
+            list.innerHTML = html;
+            var countEl = document.getElementById('partySearchCount');
+            if (countEl) countEl.innerText = filtered.length + (filtered.length === 1 ? ' Party' : ' Parties');
+            sfSyncPartySelectedUI();
+        }
+        function sfPickPartyContact(partyId) {
+            var sel = document.getElementById('partyFilterSelect');
+            if (sel) {
+                if (partyId && ![].some.call(sel.options, function (o) { return o.value === partyId; })) {
+                    var opt = document.createElement('option');
+                    opt.value = partyId;
+                    var party = (typeof parties !== 'undefined' ? parties : []).find(function (p) { return p.id === partyId; });
+                    opt.textContent = party ? party.name : partyId;
+                    opt.setAttribute('data-no-translate', '1');
+                    sel.appendChild(opt);
+                }
+                sel.value = partyId || '';
+            }
+            var searchEl = document.getElementById('mainCustomerSearchInput');
+            if (searchEl && !partyId) searchEl.value = '';
+            if (typeof onPartyFilterChange === 'function') onPartyFilterChange();
+            sfSyncPartySelectedUI();
+            sfRenderPartyContacts();
+            try {
+                if (typeof showToast === 'function') {
+                    if (!partyId) showToast('Showing all parties', 'fa-users');
+                    else {
+                        var pr = (typeof parties !== 'undefined' ? parties : []).find(function (p) { return p.id === partyId; });
+                        showToast((pr ? pr.name : 'Party') + ' selected', 'fa-user-check');
+                    }
+                }
+            } catch (e) {}
+            if (searchEl) { try { searchEl.blur(); } catch (e) {} }
+            if (typeof sfClosePartyContacts === 'function') sfClosePartyContacts();
+        }
+        function sfOpenPartyContacts() {
+            var list = document.getElementById('sfPartyContactsList');
+            var btn = document.getElementById('sfPartySelectedBtn');
+            if (list) {
+                list.classList.add('is-open');
+                if (!list._sfMousedownBound) {
+                    list._sfMousedownBound = true;
+                    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+                }
+            }
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+            var ph = document.getElementById('sfCtPlaceholder');
+            if (ph) ph.classList.add('sf-ct-ph-hide');
+            sfRenderPartyContacts();
+        }
+        function sfClosePartyContacts() {
+            var list = document.getElementById('sfPartyContactsList');
+            var btn = document.getElementById('sfPartySelectedBtn');
+            if (list) list.classList.remove('is-open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        function sfTogglePartyContacts() {
+            var list = document.getElementById('sfPartyContactsList');
+            if (!list) return;
+            if (list.classList.contains('is-open')) sfClosePartyContacts();
+            else sfOpenPartyContacts();
+        }
+        /* Typing-motion placeholder for party search */
+        (function sfCtTypingPlaceholder() {
+            var phrases = ['Search by name…', 'Type a phone number…', 'Find a party…', 'Search contacts…'];
+            var pi = 0, ci = 0, deleting = false;
+            function tick() {
+                var el = document.getElementById('sfCtPlaceholder');
+                var inp = document.getElementById('mainCustomerSearchInput');
+                if (!el) { setTimeout(tick, 800); return; }
+                if (inp && (document.activeElement === inp || (inp.value || '').trim().length > 0)) {
+                    el.classList.add('sf-ct-ph-hide');
+                    setTimeout(tick, 500);
+                    return;
+                }
+                el.classList.remove('sf-ct-ph-hide');
+                var full = phrases[pi];
+                if (!deleting) {
+                    ci++;
+                    el.innerHTML = full.slice(0, ci) + '<span class="sf-ct-cursor"></span>';
+                    if (ci >= full.length) { deleting = true; setTimeout(tick, 1400); return; }
+                    setTimeout(tick, 72);
+                } else {
+                    ci--;
+                    el.innerHTML = full.slice(0, Math.max(0, ci)) + '<span class="sf-ct-cursor"></span>';
+                    if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 380); return; }
+                    setTimeout(tick, 36);
+                }
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(tick, 700); });
+            else setTimeout(tick, 700);
+            // Initial contacts render when DOM ready
+            function bootContacts() {
+                try { if (typeof sfRenderPartyContacts === 'function') sfRenderPartyContacts(); } catch (e) {}
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(bootContacts, 300); });
+            else setTimeout(bootContacts, 300);
+            window.addEventListener('load', function () { setTimeout(bootContacts, 500); });
+        })();
+
 
         function handleTxnPartySearchInput() {
             const query = document.getElementById('txnPartySearchInput').value.trim();
@@ -6993,6 +7335,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
         function populatePartyDropdowns() {
             filterPartyDropdownOptions();
+            try { if (typeof sfRenderPartyContacts === 'function') sfRenderPartyContacts(); } catch (e) {}
             const printSel = document.getElementById('printPartySelect');
             const printVal = printSel ? printSel.value : '';
             if (printSel) {
@@ -7026,6 +7369,7 @@ window.addEventListener('DOMContentLoaded', () => {
             selectedLedgerCustomerId = pid || '';
             renderLedgerTable();
             updateStats();
+            try { if (typeof sfSyncPartySelectedUI === 'function') sfSyncPartySelectedUI(); } catch (e) {}
         }
 
         function getSystemDisplayLabel(sys, rate) {
@@ -7816,6 +8160,46 @@ window.addEventListener('DOMContentLoaded', () => {
             if (sInp) sInp.value = '';
             toggleLedgerSearchClear();
             renderLedgerTable();
+        }
+
+        /** Refresh Home: clear selected customer (all parties), close detail views, return to dashboard */
+        function sfHomeRefresh() {
+            try {
+                selectedLedgerCustomerId = '';
+                const partyFilter = document.getElementById('partyFilterSelect');
+                if (partyFilter) partyFilter.value = '';
+                const mainSearch = document.getElementById('mainCustomerSearchInput');
+                if (mainSearch) mainSearch.value = '';
+                const ac = document.getElementById('autocompleteSuggestions');
+                if (ac) ac.classList.add('hidden');
+                const ledgerSearch = document.getElementById('searchInput');
+                if (ledgerSearch) ledgerSearch.value = '';
+                try { if (typeof toggleLedgerSearchClear === 'function') toggleLedgerSearchClear(); } catch (e) {}
+                const qrCard = document.getElementById('mainViewUpiQrCard');
+                if (qrCard) qrCard.classList.add('hidden');
+                const sub = document.getElementById('topBarSubtitle');
+                if (sub) {
+                    sub.removeAttribute('data-no-translate');
+                    sub.innerText = '';
+                }
+                // Return to Home / dashboard tab
+                if (typeof switchTab === 'function') switchTab('dashboard');
+                // Recompute master combined stats and party list
+                try { if (typeof filterPartyDropdownOptions === 'function') filterPartyDropdownOptions(); } catch (e) {}
+                try { if (typeof sfRenderPartyContacts === 'function') sfRenderPartyContacts(); } catch (e) {}
+                try { if (typeof sfSyncPartySelectedUI === 'function') sfSyncPartySelectedUI(); } catch (e) {}
+                try { if (typeof sfClosePartyContacts === 'function') sfClosePartyContacts(); } catch (e) {}
+                try { if (typeof renderLedgerTable === 'function') renderLedgerTable(); } catch (e) {}
+                try { if (typeof updateStats === 'function') updateStats(); } catch (e) {}
+                try { if (typeof updateDashboardGreetings === 'function') updateDashboardGreetings(); } catch (e) {}
+                // Scroll to top so user lands at the home position
+                try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+                try {
+                    if (typeof showToast === 'function') showToast('Refreshed · showing all parties on Home', 'fa-arrows-rotate');
+                } catch (e) {}
+            } catch (err) {
+                console.error('sfHomeRefresh', err);
+            }
         }
 
         function openAddTxnForSelectedLedgerCustomer() {
