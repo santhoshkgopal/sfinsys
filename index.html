@@ -1231,12 +1231,10 @@
             box-shadow: 0 18px 40px -18px rgba(0,0,0,.4);
         }
         .bk-bal-label { font-size: 13px; color: #64748b; font-weight: 600; }
-        .bk-eye {
-            width: 34px; height: 34px;
-            border-radius: 10px;
-            background: #f1f5f9;
-            color: var(--bk-blue);
-        }
+        .bk-switch { position:relative; flex:0 0 auto; width:40px; height:22px; padding:0; border:0; border-radius:999px; background:var(--bk-blue,#0b63ce); cursor:pointer; transition:background .2s; }
+        .bk-switch span { position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transform:translateX(18px); transition:transform .2s; }
+        .sf-hide-bal .bk-switch { background:#cbd5e1; }
+        .sf-hide-bal .bk-switch span { transform:translateX(0); }
         .bk-bal-amount {
             font-size: 26px !important;
             font-weight: 800 !important;
@@ -1259,6 +1257,62 @@
         }
         .bk-bal-split span { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
         .bk-bal-split strong { font-size: 16px; font-weight: 800; color: var(--bk-navy); }
+        /* Dashboard summary rows — one by one, same font system as balance card */
+        .bk-bal-rows {
+            margin-top: 14px;
+            padding-top: 4px;
+            border-top: 1px dashed #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .bk-bal-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .bk-bal-row:last-child { border-bottom: 0; }
+        .bk-bal-row-label {
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            color: #64748b !important;
+            line-height: 1.25;
+            font-family: inherit;
+        }
+        .bk-bal-row-amt {
+            font-size: 16px !important;
+            font-weight: 800 !important;
+            color: var(--bk-navy) !important;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+        .bk-bal-footer {
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .bk-bal-label {
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            color: #64748b !important;
+            font-family: inherit;
+        }
+        .bk-bal-note {
+            font-size: 11px !important;
+            font-weight: 500 !important;
+            color: #94a3b8 !important;
+            font-family: inherit;
+        }
+        .bk-bal-amount {
+            font-family: inherit !important;
+        }
         .bk-statement-btn {
             font-size: 12px;
             font-weight: 700;
@@ -1268,8 +1322,7 @@
             border-radius: 10px;
         }
         .bk-statement-btn i { font-size: 10px; margin-left: 4px; }
-        .sf-hide-bal .sf-bal { filter: blur(9px); user-select: none; }
-        .sf-bal { transition: filter .2s; }
+        .sf-hide-bal .sf-bal { visibility: hidden; }
 
         .bk-panel {
             background: #fff;
@@ -1923,8 +1976,105 @@ html.sf-dark .sf-ct-row.is-active{background:#1a2f4a;}
 html.sf-dark .sf-ct-placeholder{color:#64748b;}
 html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
 </style>
+
+
+
+
+    <style id="sf-dashboard-summary-refinement">
+      /* Compact dashboard balance summary — tight amount/description gap + very small fonts */
+      .bk-balance-card {
+        padding: 12px 14px !important;
+      }
+      .bk-balance-card .bk-bal-label {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+      }
+      .bk-balance-card .bk-bal-amount {
+        font-size: 20px !important;
+        line-height: 1.15 !important;
+        margin-top: 1px !important;
+        margin-bottom: 0 !important;
+        letter-spacing: -0.03em !important;
+      }
+      .bk-balance-card .bk-bal-note {
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        margin-top: 1px !important;
+        margin-bottom: 0 !important;
+      }
+      .bk-balance-card .bk-bal-rows {
+        margin-top: 6px !important;
+        padding-top: 2px !important;
+      }
+      .bk-balance-card .bk-bal-row {
+        gap: 6px !important;
+        padding: 4px 0 !important;
+        min-height: 0 !important;
+      }
+      .bk-balance-card .bk-bal-row-label {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        min-width: 0;
+        align-self: stretch;
+        padding-right: 8px;
+        border-right: 1px solid #dbe4ef;
+        gap: 5px;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        line-height: 1.2 !important;
+      }
+      .bk-balance-card .bk-bal-row-label::before {
+        content: "•";
+        display: inline-flex;
+        flex: 0 0 6px;
+        width: 6px;
+        justify-content: center;
+        color: #f97316;
+        font-size: 10px;
+        line-height: 1;
+      }
+      .bk-balance-card .bk-bal-row:nth-child(1) .bk-bal-row-label::before { content: "◆"; font-size: 8px; }
+      .bk-balance-card .bk-bal-row:nth-child(2) .bk-bal-row-label::before { content: "↗"; font-size: 10px; }
+      .bk-balance-card .bk-bal-row:nth-child(3) .bk-bal-row-label::before { content: "↙"; font-size: 10px; }
+      .bk-balance-card .bk-bal-row:nth-child(4) .bk-bal-row-label::before { content: "％"; font-size: 9px; }
+      .bk-balance-card .bk-bal-row:nth-child(5) .bk-bal-row-label::before { content: "✓"; font-size: 10px; }
+      .bk-balance-card .bk-bal-row:nth-child(6) .bk-bal-row-label::before { content: "±"; font-size: 10px; }
+      .bk-balance-card .bk-bal-row-amt {
+        flex: 0 0 auto;
+        text-align: right;
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+      }
+      .bk-balance-card .bk-bal-footer {
+        margin-top: 2px !important;
+        padding-top: 8px !important;
+      }
+      .bk-balance-card .bk-statement-btn {
+        font-size: 10px !important;
+        padding: 6px 10px !important;
+      }
+      @media (max-width: 380px) {
+        .bk-balance-card { padding: 10px 12px !important; }
+        .bk-balance-card .bk-bal-amount { font-size: 18px !important; }
+        .bk-balance-card .bk-bal-row { gap: 5px !important; padding: 3px 0 !important; }
+        .bk-balance-card .bk-bal-row-label { padding-right: 6px; font-size: 9px !important; }
+        .bk-balance-card .bk-bal-row-amt { font-size: 10px !important; }
+      }
+      /* Keep each amount close to its description */
+      .bk-balance-card .bk-bal-rows {
+        align-self: flex-start;
+        width: -moz-fit-content;
+        width: fit-content;
+        min-width: min(220px, 100%);
+        max-width: 100%;
+      }
+      .bk-balance-card .bk-bal-row-label { white-space: nowrap; }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col bg-brandNavy-50 text-slate-900 antialiased overflow-x-hidden">
+<body class="sf-hide-bal min-h-screen flex flex-col bg-brandNavy-50 text-slate-900 antialiased overflow-x-hidden">
 
         <!-- ==================== APP PRE-LAUNCH SPLASH SCREEN OVERLAY ==================== -->
     <div id="appSplashScreen" onclick="dismissAppSplashScreen()" class="fixed inset-0 bg-gradient-to-br from-slate-950 via-brandNavy-950 to-brandMagenta-950 z-[9999] flex flex-col items-center justify-center p-6 pt-safe pb-safe no-print transition-opacity duration-500 cursor-pointer select-none">
@@ -2173,17 +2323,37 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                     <div class="bk-balance-card">
                         <div class="flex items-center justify-between">
                             <span class="bk-bal-label">Total payable amount</span>
-                            <button type="button" onclick="sfToggleBalance()" class="bk-eye" title="Show / hide balance">
-                                <i id="sfBalEye" class="fa-regular fa-eye"></i>
-                            </button>
+                            <button type="button" onclick="sfToggleBalance()" id="sfBalEye" class="bk-switch" role="switch" aria-checked="false" aria-label="Show balance" title="Show / hide balance"><span></span></button>
                         </div>
                         <h3 id="statTotalPayable" class="bk-bal-amount sf-bal">₹0.00</h3>
                         <p class="bk-bal-note">Principal balance + pending unpaid interest</p>
-                        <div class="bk-bal-split">
-                            <div>
-                                <span>Net principal balance</span>
-                                <strong id="statNetOutstanding" class="sf-bal">₹0.00</strong>
+                        <div class="bk-bal-rows">
+                            <div class="bk-bal-row">
+                                <span class="bk-bal-row-label">Net principal balance</span>
+                                <strong id="statNetOutstanding" class="bk-bal-row-amt sf-bal">₹0.00</strong>
                             </div>
+                            <div class="bk-bal-row">
+                                <span class="bk-bal-row-label">Total given</span>
+                                <strong id="statTotalGiven" class="bk-bal-row-amt text-rose-600 sf-bal">₹0.00</strong>
+                            </div>
+                            <div class="bk-bal-row">
+                                <span class="bk-bal-row-label">Principal received</span>
+                                <strong id="statTotalReceived" class="bk-bal-row-amt text-emerald-600 sf-bal">₹0.00</strong>
+                            </div>
+                            <div class="bk-bal-row">
+                                <span class="bk-bal-row-label">Gross interest</span>
+                                <strong id="statTotalInterest" class="bk-bal-row-amt text-brandMagenta-600 sf-bal">₹0.00</strong>
+                            </div>
+                            <div class="bk-bal-row">
+                                <span class="bk-bal-row-label">Interest paid</span>
+                                <strong id="statInterestPaid" class="bk-bal-row-amt text-purple-600 sf-bal">₹0.00</strong>
+                            </div>
+                            <div class="bk-bal-row">
+                                <span class="bk-bal-row-label">Round off</span>
+                                <strong id="statRoundOff" class="bk-bal-row-amt text-sky-700 sf-bal">₹0.00</strong>
+                            </div>
+                        </div>
+                        <div class="bk-bal-footer">
                             <button type="button" onclick="sfHomeRefresh()" class="bk-statement-btn" title="Refresh · clear selected customer and go Home">
                                 <i class="fa-solid fa-arrows-rotate" style="margin-left:0;margin-right:6px"></i>Refresh
                             </button>
@@ -2197,7 +2367,6 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                         <button type="button" onclick="openModal('transactionModal')"><span class="bk-ai c-blue"><i class="fa-solid fa-plus"></i></span>Add Entry</button>
                         <button type="button" onclick="openModal('partyModal')"><span class="bk-ai c-indigo"><i class="fa-solid fa-user-plus"></i></span>New Party</button>
                         <button type="button" onclick="selectTopMenuAction('entries')"><span class="bk-ai c-sky"><i class="fa-solid fa-book"></i></span>Ledger</button>
-                        <button type="button" onclick="openModal('summaryModal')"><span class="bk-ai c-violet"><i class="fa-solid fa-chart-pie"></i></span>Summary</button>
                         <button type="button" onclick="selectTopMenuAction('gst')"><span class="bk-ai c-violet"><i class="fa-solid fa-file-invoice"></i></span>GST Bill</button>
                         <button type="button" onclick="selectTopMenuAction('gold')"><span class="bk-ai c-gold"><i class="fa-solid fa-coins"></i></span>Gold Rate</button>
                         <button type="button" onclick="openModal('upiQrModal')" id="bkUpiQrAction" class="bk-upi-new"><span class="bk-ai c-blue"><i class="fa-solid fa-qrcode"></i></span>UPI QR<span class="bk-upi-new-badge">NEW</span></button>
@@ -4213,27 +4382,27 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                 <div class="bk-sum-box bk-sum-lg">
                     <span class="bk-sum-ic c-rose"><i class="fa-solid fa-arrow-up-right"></i></span>
                     <span class="bk-sum-lbl">Total given</span>
-                    <h3 id="statTotalGiven" class="bk-sum-amt text-rose-600 sf-bal">₹0.00</h3>
+                    <h3 class="bk-sum-amt text-rose-600 sf-bal modal-stat-given">₹0.00</h3>
                 </div>
                 <div class="bk-sum-box bk-sum-lg">
                     <span class="bk-sum-ic c-green"><i class="fa-solid fa-arrow-down-left"></i></span>
                     <span class="bk-sum-lbl">Principal received</span>
-                    <h3 id="statTotalReceived" class="bk-sum-amt text-emerald-600 sf-bal">₹0.00</h3>
+                    <h3 class="bk-sum-amt text-emerald-600 sf-bal modal-stat-received">₹0.00</h3>
                 </div>
                 <div class="bk-sum-box bk-sum-lg">
                     <span class="bk-sum-ic c-blue"><i class="fa-solid fa-percent"></i></span>
                     <span class="bk-sum-lbl">Gross interest</span>
-                    <h3 id="statTotalInterest" class="bk-sum-amt text-brandMagenta-600 sf-bal">₹0.00</h3>
+                    <h3 class="bk-sum-amt text-brandMagenta-600 sf-bal modal-stat-interest">₹0.00</h3>
                 </div>
                 <div class="bk-sum-box bk-sum-lg">
                     <span class="bk-sum-ic c-violet"><i class="fa-solid fa-receipt"></i></span>
                     <span class="bk-sum-lbl">Interest paid</span>
-                    <h3 id="statInterestPaid" class="bk-sum-amt text-purple-600 sf-bal">₹0.00</h3>
+                    <h3 class="bk-sum-amt text-purple-600 sf-bal modal-stat-interest-paid">₹0.00</h3>
                 </div>
                 <div class="bk-sum-box bk-sum-lg" style="grid-column: 1 / -1;">
                     <span class="bk-sum-ic c-blue"><i class="fa-solid fa-scissors"></i></span>
                     <span class="bk-sum-lbl">Round off</span>
-                    <h3 id="statRoundOff" class="bk-sum-amt text-sky-700 sf-bal">₹0.00</h3>
+                    <h3 class="bk-sum-amt text-sky-700 sf-bal modal-stat-roundoff">₹0.00</h3>
                 </div>
             </div>
             <button type="button" onclick="closeModal('summaryModal'); selectTopMenuAction('entries')" class="w-full py-3 bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow flex items-center justify-center gap-2"><i class="fa-solid fa-book"></i> View ledger</button>
@@ -5361,7 +5530,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
         const HTML_GOLD_RATE_24K = 12535; // 24K (999) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_22K = 11485; // 22K (916) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_18K = 9400; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "23/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_UPDATED_AT = "30/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -8059,13 +8228,20 @@ window.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            document.getElementById('statNetOutstanding').innerText = formatINR(netBalance);
-            document.getElementById('statTotalGiven').innerText = formatINR(totalGiven);
-            document.getElementById('statTotalReceived').innerText = formatINR(totalReceived);
-            document.getElementById('statTotalInterest').innerText = formatINR(grossInterest);
-            document.getElementById('statInterestPaid').innerText = formatINR(interestPaid);
-            document.getElementById('statTotalPayable').innerText = formatINR(totalPayable);
-            document.getElementById('statRoundOff').innerText = formatINR(roundOff);
+            const setStat = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            const setCls = (cls, val) => { document.querySelectorAll('.' + cls).forEach(el => { el.innerText = val; }); };
+            setStat('statNetOutstanding', formatINR(netBalance));
+            setStat('statTotalGiven', formatINR(totalGiven));
+            setStat('statTotalReceived', formatINR(totalReceived));
+            setStat('statTotalInterest', formatINR(grossInterest));
+            setStat('statInterestPaid', formatINR(interestPaid));
+            setStat('statTotalPayable', formatINR(totalPayable));
+            setStat('statRoundOff', formatINR(roundOff));
+            setCls('modal-stat-given', formatINR(totalGiven));
+            setCls('modal-stat-received', formatINR(totalReceived));
+            setCls('modal-stat-interest', formatINR(grossInterest));
+            setCls('modal-stat-interest-paid', formatINR(interestPaid));
+            setCls('modal-stat-roundoff', formatINR(roundOff));
         }
 
         let selectedLedgerCustomerId = '';
@@ -13807,10 +13983,8 @@ window.addEventListener('DOMContentLoaded', () => {
             const on = typeof force==='boolean' ? force : !document.body.classList.contains('sf-hide-bal');
             document.body.classList.toggle('sf-hide-bal', on);
             const eye=document.getElementById('sfBalEye');
-            if(eye) eye.className = on ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
-            try{ localStorage.setItem('sfHideBalance', on?'1':'0'); }catch(e){}
+            if(eye) eye.setAttribute('aria-checked', on ? 'false' : 'true');
         }
-        document.addEventListener('DOMContentLoaded',()=>{ let v=null; try{ v=localStorage.getItem('sfHideBalance'); }catch(e){} if(v==='1') sfToggleBalance(true); });
     </script>
 <script>
 /* Summary boxes: shrink amount text so it always fits on one line */
