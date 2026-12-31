@@ -1151,7 +1151,7 @@
         /* ================= HOME ================= */
         .bk-home .bk-hero {
             margin: -16px -16px 0;
-            padding: 18px 18px 24px;
+            padding: 18px 18px 18px;
             border-radius: 0 0 28px 28px;
             background: linear-gradient(155deg, #0a1f3d 0%, #0b3d7a 55%, #0a5bb8 100%);
             color: #fff;
@@ -1236,7 +1236,7 @@
         .sf-hide-bal .bk-switch { background:#cbd5e1; }
         .sf-hide-bal .bk-switch span { transform:translateX(0); }
         .bk-bal-amount {
-            font-size: 26px !important;
+            font-size: 20.8px !important;
             font-weight: 800 !important;
             letter-spacing: -0.03em;
             margin-top: 2px;
@@ -1283,7 +1283,7 @@
             font-family: inherit;
         }
         .bk-bal-row-amt {
-            font-size: 16px !important;
+            font-size: 19.2px !important;
             font-weight: 800 !important;
             color: var(--bk-navy) !important;
             letter-spacing: -0.02em;
@@ -1524,7 +1524,7 @@
         }
         #mainViewUpiQrCard { border-radius: 18px !important; }
         .bk-home > .bk-hero { margin-bottom: 0 !important; }
-        .bk-home > .bk-hero + * { margin-top: -6px !important; }
+        .bk-home > .bk-hero + * { margin-top: 8px !important; }
         #tab-dashboard #autocompleteSuggestions {
             border-radius: 14px !important;
             border-color: var(--bk-line) !important;
@@ -1991,7 +1991,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
         margin: 0 !important;
       }
       .bk-balance-card .bk-bal-amount {
-        font-size: clamp(21px, 5.4vw, 23px) !important;
+        font-size: clamp(16.8px, 4.32vw, 18.4px) !important;
         line-height: 1.15 !important;
         margin-top: 1px !important;
         margin-bottom: 0 !important;
@@ -2044,7 +2044,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
       .bk-balance-card .bk-bal-row-amt {
         flex: 0 0 auto;
         text-align: right;
-        font-size: clamp(11.5px, 3vw, 12.5px) !important;
+        font-size: clamp(13.8px, 3.6vw, 15px) !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
       }
@@ -2052,16 +2052,22 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
         margin-top: 2px !important;
         padding-top: 8px !important;
       }
+      .bk-balance-card .bk-bal-footer:empty {
+        display: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+      }
       .bk-balance-card .bk-statement-btn {
         font-size: 11px !important;
         padding: 6px 10px !important;
       }
       @media (max-width: 380px) {
         .bk-balance-card { padding: 10px 12px !important; }
-        .bk-balance-card .bk-bal-amount { font-size: 20px !important; }
+        .bk-balance-card .bk-bal-amount { font-size: 16px !important; }
         .bk-balance-card .bk-bal-row { gap: 5px !important; padding: 3px 0 !important; }
         .bk-balance-card .bk-bal-row-label { padding-right: 6px; font-size: 10px !important; }
-        .bk-balance-card .bk-bal-row-amt { font-size: 11px !important; }
+        .bk-balance-card .bk-bal-row-amt { font-size: 13.2px !important; }
       }
       /* Keep each amount close to its description */
       .bk-balance-card .bk-bal-rows {
@@ -2073,6 +2079,278 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
       }
       .bk-balance-card .bk-bal-row-label { white-space: nowrap; }
     </style>
+
+<style id="sfHappyNewYear2027">
+  /* Celebration zone — 100% width of balance card, tall stage */
+  .sf-nye-banner {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 18px 12px 22px;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 110%, rgba(251,191,36,.28), transparent 55%),
+      radial-gradient(circle at 15% 30%, rgba(244,114,182,.18), transparent 40%),
+      radial-gradient(circle at 85% 35%, rgba(56,189,248,.16), transparent 40%),
+      linear-gradient(165deg, rgba(10,31,61,.5) 0%, rgba(11,61,122,.32) 45%, rgba(10,91,184,.25) 100%);
+    border: 1px solid rgba(255,255,255,.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.25),
+      0 12px 28px -14px rgba(0,0,0,.45);
+  }
+  .sf-nye-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sf-nye-flowers, .sf-nye-bursts {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ===== Falling flowers ===== */
+  .sf-nye-flower {
+    position: absolute;
+    top: -14%;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 0;
+    animation: sfNyeFall linear infinite;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.28));
+  }
+  .sf-nye-flower:nth-child(1)  { left: 3%;  font-size: 17px; animation-duration: 4.2s; animation-delay: 0s; }
+  .sf-nye-flower:nth-child(2)  { left: 11%; font-size: 13px; animation-duration: 5.1s; animation-delay: .5s; }
+  .sf-nye-flower:nth-child(3)  { left: 19%; font-size: 19px; animation-duration: 3.8s; animation-delay: 1.0s; }
+  .sf-nye-flower:nth-child(4)  { left: 27%; font-size: 14px; animation-duration: 4.7s; animation-delay: .3s; }
+  .sf-nye-flower:nth-child(5)  { left: 35%; font-size: 16px; animation-duration: 5.4s; animation-delay: 1.4s; }
+  .sf-nye-flower:nth-child(6)  { left: 43%; font-size: 12px; animation-duration: 4.0s; animation-delay: .8s; }
+  .sf-nye-flower:nth-child(7)  { left: 51%; font-size: 18px; animation-duration: 4.9s; animation-delay: .2s; }
+  .sf-nye-flower:nth-child(8)  { left: 59%; font-size: 13px; animation-duration: 3.6s; animation-delay: 1.7s; }
+  .sf-nye-flower:nth-child(9)  { left: 67%; font-size: 17px; animation-duration: 5.2s; animation-delay: .6s; }
+  .sf-nye-flower:nth-child(10) { left: 75%; font-size: 12px; animation-duration: 4.4s; animation-delay: 1.2s; }
+  .sf-nye-flower:nth-child(11) { left: 83%; font-size: 16px; animation-duration: 3.9s; animation-delay: .9s; }
+  .sf-nye-flower:nth-child(12) { left: 91%; font-size: 14px; animation-duration: 5.0s; animation-delay: 1.5s; }
+  .sf-nye-flower:nth-child(13) { left: 7%;  font-size: 12px; animation-duration: 4.6s; animation-delay: 2.1s; }
+  .sf-nye-flower:nth-child(14) { left: 47%; font-size: 19px; animation-duration: 5.5s; animation-delay: 1.9s; }
+  .sf-nye-flower:nth-child(15) { left: 71%; font-size: 13px; animation-duration: 4.1s; animation-delay: 2.3s; }
+  .sf-nye-flower:nth-child(16) { left: 29%; font-size: 15px; animation-duration: 4.8s; animation-delay: 2.6s; }
+  .sf-nye-flower:nth-child(17) { left: 55%; font-size: 14px; animation-duration: 3.7s; animation-delay: 2.8s; }
+  .sf-nye-flower:nth-child(18) { left: 88%; font-size: 17px; animation-duration: 5.3s; animation-delay: 3.0s; }
+
+  @keyframes sfNyeFall {
+    0%   { transform: translate3d(0,0,0) rotate(0deg); opacity: 0; }
+    6%   { opacity: 1; }
+    40%  { transform: translate3d(14px, 70px, 0) rotate(140deg); opacity: 1; }
+    100% { transform: translate3d(-10px, 200px, 0) rotate(340deg); opacity: 0; }
+  }
+
+  /* ===== Cracker / firework bursts ===== */
+  .sf-nye-burst {
+    position: absolute;
+    width: 0; height: 0;
+    pointer-events: none;
+  }
+  .sf-nye-burst:nth-child(1) { left: 16%; top: 32%; }
+  .sf-nye-burst:nth-child(2) { left: 50%; top: 22%; }
+  .sf-nye-burst:nth-child(3) { left: 84%; top: 36%; }
+  .sf-nye-burst:nth-child(4) { left: 32%; top: 58%; }
+  .sf-nye-burst:nth-child(5) { left: 68%; top: 62%; }
+  .sf-nye-burst:nth-child(6) { left: 50%; top: 48%; }
+
+  .sf-nye-burst i {
+    position: absolute;
+    left: 0; top: 0;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: sfNyeRay 2.5s ease-out infinite;
+  }
+  .sf-nye-burst:nth-child(1) i { animation-delay: 0s; }
+  .sf-nye-burst:nth-child(2) i { animation-delay: .7s; }
+  .sf-nye-burst:nth-child(3) i { animation-delay: 1.4s; }
+  .sf-nye-burst:nth-child(4) i { animation-delay: .35s; animation-duration: 2.7s; }
+  .sf-nye-burst:nth-child(5) i { animation-delay: 1.85s; animation-duration: 2.7s; }
+  .sf-nye-burst:nth-child(6) i { animation-delay: 1.05s; animation-duration: 2.4s; }
+
+  .sf-nye-burst i:nth-child(1)  { --dx:  0px;   --dy: -36px; background:#fbbf24; box-shadow:0 0 8px #fbbf24; }
+  .sf-nye-burst i:nth-child(2)  { --dx: 18px;   --dy: -30px; background:#f472b6; box-shadow:0 0 8px #f472b6; }
+  .sf-nye-burst i:nth-child(3)  { --dx: 32px;   --dy: -12px; background:#38bdf8; box-shadow:0 0 8px #38bdf8; }
+  .sf-nye-burst i:nth-child(4)  { --dx: 34px;   --dy:  10px; background:#a78bfa; box-shadow:0 0 8px #a78bfa; }
+  .sf-nye-burst i:nth-child(5)  { --dx: 20px;   --dy:  28px; background:#fde68a; box-shadow:0 0 8px #fde68a; }
+  .sf-nye-burst i:nth-child(6)  { --dx:  0px;   --dy:  36px; background:#fb7185; box-shadow:0 0 8px #fb7185; }
+  .sf-nye-burst i:nth-child(7)  { --dx:-20px;   --dy:  28px; background:#34d399; box-shadow:0 0 8px #34d399; }
+  .sf-nye-burst i:nth-child(8)  { --dx:-34px;   --dy:  10px; background:#fbbf24; box-shadow:0 0 8px #fbbf24; }
+  .sf-nye-burst i:nth-child(9)  { --dx:-32px;   --dy: -12px; background:#60a5fa; box-shadow:0 0 8px #60a5fa; }
+  .sf-nye-burst i:nth-child(10) { --dx:-18px;   --dy: -30px; background:#e879f9; box-shadow:0 0 8px #e879f9; }
+  .sf-nye-burst i:nth-child(11) { --dx: 12px;   --dy: -22px; background:#fcd34d; width:4px; height:4px; }
+  .sf-nye-burst i:nth-child(12) { --dx:-12px;   --dy:  22px; background:#7dd3fc; width:4px; height:4px; }
+  .sf-nye-burst i:nth-child(13) { --dx: 26px;   --dy:  18px; background:#f9a8d4; width:4px; height:4px; }
+  .sf-nye-burst i:nth-child(14) { --dx:-26px;   --dy: -18px; background:#86efac; width:4px; height:4px; }
+
+  @keyframes sfNyeRay {
+    0%   { opacity: 0; transform: translate(-50%,-50%) scale(.25); }
+    10%  { opacity: 1; transform: translate(calc(-50% + var(--dx) * .3), calc(-50% + var(--dy) * .3)) scale(1.35); }
+    50%  { opacity: .9; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1.25), calc(-50% + var(--dy) * 1.25)) scale(.15); }
+  }
+
+  /* Blast core flash */
+  .sf-nye-flash {
+    position: absolute;
+    width: 16px; height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 22px 8px rgba(253,230,138,.9), 0 0 40px 14px rgba(251,191,36,.35);
+    opacity: 0;
+    animation: sfNyeFlash 2.5s ease-out infinite;
+  }
+  .sf-nye-burst:nth-child(1) .sf-nye-flash { animation-delay: 0s; }
+  .sf-nye-burst:nth-child(2) .sf-nye-flash { animation-delay: .7s; }
+  .sf-nye-burst:nth-child(3) .sf-nye-flash { animation-delay: 1.4s; }
+  .sf-nye-burst:nth-child(4) .sf-nye-flash { animation-delay: .35s; animation-duration: 2.7s; }
+  .sf-nye-burst:nth-child(5) .sf-nye-flash { animation-delay: 1.85s; animation-duration: 2.7s; }
+  .sf-nye-burst:nth-child(6) .sf-nye-flash { animation-delay: 1.05s; animation-duration: 2.4s; }
+
+  @keyframes sfNyeFlash {
+    0%, 6% { opacity: 0; transform: scale(.3); }
+    11% { opacity: 1; transform: scale(1.8); }
+    25% { opacity: .45; transform: scale(1); }
+    100% { opacity: 0; transform: scale(.5); }
+  }
+
+  /* Text */
+  .sf-nye-copy {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .sf-nye-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sf-nye-text {
+    font-weight: 900;
+    font-size: clamp(15px, 4.2vw, 18px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,.5), 0 0 22px rgba(251,191,36,.4);
+    white-space: nowrap;
+    animation: sfNyeGlow 2.2s ease-in-out infinite;
+  }
+  .sf-nye-year {
+    font-weight: 900;
+    font-size: clamp(30px, 9vw, 40px);
+    color: #fde68a;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-shadow:
+      0 0 22px rgba(251,191,36,.75),
+      0 3px 12px rgba(0,0,0,.45);
+    animation: sfNyePulse 1.55s ease-in-out infinite;
+  }
+  .sf-nye-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,.85);
+    letter-spacing: .05em;
+  }
+  .sf-nye-emoji {
+    font-size: 22px;
+    line-height: 1;
+    animation: sfNyeBounce 1.35s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+  .sf-nye-emoji.right { animation-delay: .3s; }
+
+  @keyframes sfNyeGlow {
+    0%, 100% { opacity: .92; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-1px); }
+  }
+  @keyframes sfNyePulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.08); filter: brightness(1.2); }
+  }
+  @keyframes sfNyeBounce {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-5px) rotate(10deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-nye-text, .sf-nye-year, .sf-nye-emoji,
+    .sf-nye-flower, .sf-nye-burst i, .sf-nye-flash {
+      animation: none !important;
+    }
+    .sf-nye-flower { opacity: .65; top: 18%; }
+    .sf-nye-burst i, .sf-nye-flash { opacity: 0; }
+  }
+
+  /* ===== Colourful blooms + flower garlands ===== */
+  .sf-nye-banner { box-sizing: border-box; min-height: 220px; margin: 12px 0 14px; padding: 30px 12px; }
+  .sf-nye-bloom, .sf-nye-garland {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.3));
+  }
+  .sf-nye-bloom b, .sf-nye-garland b {
+    position: absolute;
+    inset: 0;
+    /* six round petals */
+    background:
+      radial-gradient(circle at 50% 50%, var(--m) 0 17%, transparent 19%),
+      radial-gradient(circle at 50% 22%, var(--p) 0 21%, transparent 23%),
+      radial-gradient(circle at 74% 36%, var(--p) 0 21%, transparent 23%),
+      radial-gradient(circle at 74% 64%, var(--p) 0 21%, transparent 23%),
+      radial-gradient(circle at 50% 78%, var(--p) 0 21%, transparent 23%),
+      radial-gradient(circle at 26% 64%, var(--p) 0 21%, transparent 23%),
+      radial-gradient(circle at 26% 36%, var(--p) 0 21%, transparent 23%),
+      radial-gradient(circle at 50% 50%, var(--p) 0 30%, transparent 32%);
+  }
+  .sf-nye-bloom { top: -24px; opacity: 0; animation: sfNyeBloomFall linear infinite; }
+  .sf-nye-bloom b { animation: sfNyeSpin 4s linear infinite; }
+  .sf-nye-garland { margin-left: calc(var(--s) / -2); animation: sfNyeSway 3s ease-in-out infinite; }
+  .sf-nye-garland.top { top: -5px; }
+  .sf-nye-garland.bottom { bottom: -5px; }
+  @keyframes sfNyeBloomFall {
+    0%   { transform: translate3d(0,0,0); opacity: 0; }
+    8%   { opacity: 1; }
+    45%  { transform: translate3d(16px,115px,0); opacity: 1; }
+    100% { transform: translate3d(-12px,260px,0); opacity: 0; }
+  }
+  @keyframes sfNyeSpin { to { transform: rotate(360deg); } }
+  @keyframes sfNyeSway {
+    0%, 100% { transform: rotate(-18deg) scale(1); }
+    50% { transform: rotate(18deg) scale(1.18); }
+  }
+  @keyframes sfNyeFall {
+    0%   { transform: translate3d(0,0,0) rotate(0deg); opacity: 0; }
+    6%   { opacity: 1; }
+    40%  { transform: translate3d(14px, 100px, 0) rotate(140deg); opacity: 1; }
+    100% { transform: translate3d(-10px, 260px, 0) rotate(340deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sf-nye-bloom, .sf-nye-bloom b, .sf-nye-garland { animation: none !important; }
+  }
+  .sf-nye-banner { border: 0; box-shadow: none; }
+</style>
+
 </head>
 <body class="sf-hide-bal min-h-screen flex flex-col bg-brandNavy-50 text-slate-900 antialiased overflow-x-hidden">
 
@@ -2320,6 +2598,25 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                     </div>
                     <p id="seasonalSubtext" class="bk-sub">Have a productive day managing your ledger.</p>
 
+                                        <!-- Happy New Year 2027 — full balance-card width celebration -->
+                    <div class="sf-nye-banner" aria-label="Happy New Year 2027">
+                        <button type="button" id="sfNyeSoundBtn" data-no-translate="1" aria-label="Cracker sound" aria-pressed="true">🔊</button>
+                        <div class="sf-nye-stage">
+                            <div class="sf-nye-flowers"><span class="sf-nye-flower" aria-hidden="true">🌸</span><span class="sf-nye-flower" aria-hidden="true">🌺</span><span class="sf-nye-flower" aria-hidden="true">🌼</span><span class="sf-nye-flower" aria-hidden="true">🌻</span><span class="sf-nye-flower" aria-hidden="true">🌹</span><span class="sf-nye-flower" aria-hidden="true">💮</span><span class="sf-nye-flower" aria-hidden="true">🏵️</span><span class="sf-nye-flower" aria-hidden="true">🌷</span><span class="sf-nye-flower" aria-hidden="true">🌸</span><span class="sf-nye-flower" aria-hidden="true">🌺</span><span class="sf-nye-flower" aria-hidden="true">🌼</span><span class="sf-nye-flower" aria-hidden="true">🌻</span><span class="sf-nye-flower" aria-hidden="true">🌹</span><span class="sf-nye-flower" aria-hidden="true">💮</span><span class="sf-nye-flower" aria-hidden="true">🌷</span><span class="sf-nye-flower" aria-hidden="true">🌸</span><span class="sf-nye-flower" aria-hidden="true">🌺</span><span class="sf-nye-flower" aria-hidden="true">🌼</span></div>
+                            <div class="sf-nye-flowers"><span class="sf-nye-bloom" style="left:0.3%;--s:18px;animation-duration:3.81s;animation-delay:-3.93s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:4.6%;--s:13px;animation-duration:4.64s;animation-delay:-2.09s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:6.2%;--s:21px;animation-duration:5.19s;animation-delay:-3.84s;--p:#ff3b3b;--m:#ffd84d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:9.0%;--s:15px;animation-duration:6.07s;animation-delay:-4.96s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:12.1%;--s:14px;animation-duration:4.01s;animation-delay:-5.27s;--p:#ff3b3b;--m:#ffd84d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:16.3%;--s:17px;animation-duration:4.78s;animation-delay:-0.98s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:17.3%;--s:22px;animation-duration:5.65s;animation-delay:-3.68s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:21.2%;--s:14px;animation-duration:5.84s;animation-delay:-0.37s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:22.3%;--s:12px;animation-duration:4.31s;animation-delay:-5.98s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:25.4%;--s:12px;animation-duration:5.57s;animation-delay:-1.64s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:27.2%;--s:21px;animation-duration:5.19s;animation-delay:-4.48s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:30.9%;--s:18px;animation-duration:4.20s;animation-delay:-0.21s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:34.1%;--s:19px;animation-duration:5.33s;animation-delay:-3.23s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:36.9%;--s:16px;animation-duration:4.78s;animation-delay:-0.78s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:39.6%;--s:21px;animation-duration:4.57s;animation-delay:-1.71s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:42.9%;--s:18px;animation-duration:4.13s;animation-delay:-4.90s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:43.7%;--s:18px;animation-duration:4.30s;animation-delay:-3.64s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:47.9%;--s:15px;animation-duration:6.12s;animation-delay:-4.00s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:49.0%;--s:16px;animation-duration:5.54s;animation-delay:-3.97s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:53.5%;--s:15px;animation-duration:4.89s;animation-delay:-0.84s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:55.2%;--s:13px;animation-duration:6.17s;animation-delay:-4.26s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:57.4%;--s:16px;animation-duration:4.23s;animation-delay:-3.44s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:61.8%;--s:19px;animation-duration:5.85s;animation-delay:-4.45s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:62.4%;--s:15px;animation-duration:5.84s;animation-delay:-0.90s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:65.3%;--s:16px;animation-duration:5.84s;animation-delay:-1.16s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:68.1%;--s:15px;animation-duration:5.74s;animation-delay:-1.15s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:70.4%;--s:15px;animation-duration:4.67s;animation-delay:-0.09s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:75.0%;--s:13px;animation-duration:3.63s;animation-delay:-4.00s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:76.4%;--s:15px;animation-duration:4.98s;animation-delay:-0.75s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:79.8%;--s:17px;animation-duration:4.25s;animation-delay:-0.41s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:83.6%;--s:19px;animation-duration:5.06s;animation-delay:-3.91s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:83.8%;--s:13px;animation-duration:5.31s;animation-delay:-5.83s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:87.4%;--s:13px;animation-duration:5.42s;animation-delay:-1.09s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:91.7%;--s:19px;animation-duration:4.46s;animation-delay:-1.04s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:91.9%;--s:18px;animation-duration:4.10s;animation-delay:-1.44s;--p:#ff3b3b;--m:#ffd84d" aria-hidden="true"><b></b></span><span class="sf-nye-bloom" style="left:94.9%;--s:13px;animation-duration:4.83s;animation-delay:-0.87s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span></div>
+                            <div class="sf-nye-flowers"><span class="sf-nye-garland top" style="left:0.00%;--s:22px;animation-delay:-0.39s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:6.25%;--s:16px;animation-delay:-1.16s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:12.50%;--s:22px;animation-delay:-1.92s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:18.75%;--s:16px;animation-delay:-2.58s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:25.00%;--s:22px;animation-delay:-2.81s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:31.25%;--s:16px;animation-delay:-1.37s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:37.50%;--s:22px;animation-delay:-1.94s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:43.75%;--s:16px;animation-delay:-0.64s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:50.00%;--s:22px;animation-delay:-2.72s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:56.25%;--s:16px;animation-delay:-0.67s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:62.50%;--s:22px;animation-delay:-1.70s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:68.75%;--s:16px;animation-delay:-2.41s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:75.00%;--s:22px;animation-delay:-1.16s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:81.25%;--s:16px;animation-delay:-1.34s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:87.50%;--s:22px;animation-delay:-2.10s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:93.75%;--s:16px;animation-delay:-1.93s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:100.00%;--s:22px;animation-delay:-0.79s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:0.00%;--s:22px;animation-delay:-0.12s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:6.25%;--s:16px;animation-delay:-2.57s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:12.50%;--s:22px;animation-delay:-0.80s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:18.75%;--s:16px;animation-delay:-0.88s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:25.00%;--s:22px;animation-delay:-0.44s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:31.25%;--s:16px;animation-delay:-0.17s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:37.50%;--s:22px;animation-delay:-2.10s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:43.75%;--s:16px;animation-delay:-2.41s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:50.00%;--s:22px;animation-delay:-2.50s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:56.25%;--s:16px;animation-delay:-1.59s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:62.50%;--s:22px;animation-delay:-0.76s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:68.75%;--s:16px;animation-delay:-1.93s;--p:#ff3b3b;--m:#ffd84d" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:75.00%;--s:22px;animation-delay:-2.15s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:81.25%;--s:16px;animation-delay:-0.96s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:87.50%;--s:22px;animation-delay:-2.53s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:93.75%;--s:16px;animation-delay:-1.10s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:100.00%;--s:22px;animation-delay:-1.04s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span></div>
+                            <div class="sf-nye-bursts"><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                        </div>
+                        <div class="sf-nye-copy">
+                            <div class="sf-nye-row">
+                                <span class="sf-nye-emoji" aria-hidden="true">🎆</span>
+                                <span class="sf-nye-text">Happy New Year</span>
+                                <span class="sf-nye-emoji right" aria-hidden="true">🎇</span>
+                            </div>
+                            <span class="sf-nye-year">2027</span>
+                        </div>
+                    </div>
+
                     <div class="bk-balance-card">
                         <div class="flex items-center justify-between">
                             <span class="bk-bal-label">Total payable amount</span>
@@ -2352,13 +2649,10 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                                 <span class="bk-bal-row-label">Round off</span>
                                 <strong id="statRoundOff" class="bk-bal-row-amt text-sky-700 sf-bal">₹0.00</strong>
                             </div>
-                        </div>
-                        <div class="bk-bal-footer">
-                            <button type="button" onclick="sfHomeRefresh()" class="bk-statement-btn" title="Refresh · clear selected customer and go Home">
-                                <i class="fa-solid fa-arrows-rotate" style="margin-left:0;margin-right:6px"></i>Refresh
-                            </button>
-                        </div>
+                                                </div>
+
                     </div>
+
                 </div>
 
                 <!-- ===== QUICK ACTIONS GRID ===== -->
@@ -2383,9 +2677,14 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
 
                 <!-- ===== ACCOUNT SEARCH (mobile contacts style) ===== -->
                 <div id="sfActiveAccountBlock">
-                    <div class="bk-section-head">
-                        <h3>Active account</h3>
-                        <span id="partySearchCount" class="bk-chip">0 Parties</span>
+                    <div class="bk-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <h3 style="margin:0;">Active account</h3>
+                        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                            <span id="partySearchCount" class="bk-chip">0 Parties</span>
+                            <button type="button" onclick="sfHomeRefresh()" class="bk-statement-btn" title="Refresh · clear selected customer and go Home" style="white-space:nowrap;">
+                                <i class="fa-solid fa-arrows-rotate" style="margin-left:0;margin-right:6px"></i>Refresh
+                            </button>
+                        </div>
                     </div>
                     <div class="bk-panel sf-contacts-panel">
                         <!-- Hidden select kept for existing JS compatibility -->
@@ -5530,7 +5829,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
         const HTML_GOLD_RATE_24K = 12605; // 24K (999) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_22K = 11550; // 22K (916) Gold Rate per gram (₹)
         const HTML_GOLD_RATE_18K = 9450; // 18K (750) Gold Rate per gram (₹)
-        const HTML_GOLD_RATE_UPDATED_AT = "30/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
+        const HTML_GOLD_RATE_UPDATED_AT = "31/12/2026, 08:37:00 pm"; // Fixed timestamp when rates were set
         // =========================================================================
 
         // Gold Rate State - Initialized from HTML Code Config & Updatable Manually
@@ -17881,5 +18180,87 @@ html.sf-hero-top .bk-home .bk-hero {
   box-sizing: border-box !important;
 }
 </style>
+
+<style>
+  #sfNyeSoundBtn { position:absolute; top:24px; right:8px; z-index:5; width:34px; height:34px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.4); background:rgba(0,0,0,.35); color:#fff; font-size:16px; cursor:pointer; }
+</style>
+<script>
+/* New Year cracker sound, generated in the browser (no audio file) */
+(function () {
+  var banner = document.querySelector('.sf-nye-banner'), btn = document.getElementById('sfNyeSoundBtn');
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!banner || !btn) return;
+  if (!AC) { btn.remove(); return; }
+  var ctx, out, noise, on = true;
+  try { on = localStorage.getItem('sfNyeSound') !== 'off'; } catch (e) {}
+
+  function paint() { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-pressed', on); }
+
+  function init() {
+    if (!ctx) {
+      ctx = new AC();
+      out = ctx.createGain(); out.gain.value = 0.5;
+      var limit = ctx.createDynamicsCompressor();
+      out.connect(limit); limit.connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var d = noise.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  function hit(t, len, type, freq, vol) {
+    var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noise; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + len);
+    src.connect(f); f.connect(g); g.connect(out);
+    src.start(t, Math.random() * 0.4, len);
+  }
+
+  function cracker() {
+    var t = ctx.currentTime;
+    hit(t, 0.09, 'highpass', 1200, 0.9);                      /* sharp crack */
+    hit(t, 0.55, 'lowpass', 350 + Math.random() * 250, 1.0);  /* boom */
+    for (var i = 0; i < 16; i++)                              /* crackle */
+      hit(t + 0.08 + Math.random() * 0.6, 0.025, 'highpass', 2500, 0.15 + Math.random() * 0.3);
+  }
+
+  function audible() {
+    if (!on || !ctx || ctx.state !== 'running' || document.hidden) return false;
+    var r = banner.getBoundingClientRect();
+    if (!r.height || r.bottom <= 0 || r.top >= window.innerHeight) return false;
+    /* stay quiet when the splash screen or a popup covers the banner */
+    var x = r.left + r.width / 2, y = (Math.max(r.top, 0) + Math.min(r.bottom, window.innerHeight)) / 2;
+    return banner.contains(document.elementFromPoint(x, y));
+  }
+
+  /* one bang each time a burst flashes */
+  banner.addEventListener('animationstart', schedule);
+  banner.addEventListener('animationiteration', schedule);
+  function schedule(e) {
+    if (e.animationName !== 'sfNyeFlash') return;
+    var ms = parseFloat(getComputedStyle(e.target).animationDuration) * 110;
+    setTimeout(function () { if (audible()) cracker(); }, ms);
+  }
+
+  /* browsers only allow sound after the first tap or key press */
+  function unlock(e) { if (on && !btn.contains(e.target)) init(); }
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (n) {
+    document.addEventListener(n, unlock, true);
+  });
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    /* first tap while still locked starts the sound instead of muting */
+    on = (on && (!ctx || ctx.state !== 'running')) ? true : !on;
+    try { localStorage.setItem('sfNyeSound', on ? 'on' : 'off'); } catch (err) {}
+    paint();
+    if (on) { init(); cracker(); }
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
