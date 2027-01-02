@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Sfinsys Pro · v3.0 · Happy New Year</title>
+    <title>Sfinsys Pro · Professional</title>
 
     <!-- Android Web App Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes">
@@ -2292,136 +2292,11 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
     50% { transform: translateY(-5px) rotate(10deg); }
   }
 
-
-  /* ===== Two party kittens celebrating Happy New Year ===== */
-  .sf-nye-kittens {
-    position: absolute;
-    left: 0; right: 0; bottom: 6px;
-    z-index: 4;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding: 0 10px;
-    pointer-events: none;
-  }
-  .sf-nye-kit {
-    position: relative;
-    width: 56px;
-    height: 58px;
-    transform-origin: 50% 100%;
-  }
-  .sf-nye-kit.left  { animation: sfKitDanceL 1.4s ease-in-out infinite; }
-  .sf-nye-kit.right { animation: sfKitDanceR 1.4s ease-in-out infinite .2s; }
-  .sf-nye-kit .body {
-    position: absolute; left: 10px; bottom: 8px;
-    width: 36px; height: 28px; border-radius: 16px 16px 12px 12px;
-    background: linear-gradient(180deg, #f8c6a8 0%, #f0a878 100%);
-    box-shadow: inset 0 -4px 0 rgba(0,0,0,.08);
-  }
-  .sf-nye-kit.right .body { background: linear-gradient(180deg, #ffe4b5 0%, #f5c98a 55%, #e8b06a 100%); }
-  .sf-nye-kit .head {
-    position: absolute; left: 12px; bottom: 28px;
-    width: 32px; height: 28px; border-radius: 50%;
-    background: linear-gradient(180deg, #fad1b6, #f0a878);
-  }
-  .sf-nye-kit.right .head { background: linear-gradient(180deg, #ffe9c4, #f0c080); }
-  .sf-nye-kit .ear {
-    position: absolute; top: -6px; width: 12px; height: 14px;
-    background: #f0a878; border-radius: 2px 10px 0 0;
-    transform-origin: bottom center;
-  }
-  .sf-nye-kit.right .ear { background: #f0c080; }
-  .sf-nye-kit .ear.l { left: 2px; transform: rotate(-18deg); }
-  .sf-nye-kit .ear.r { right: 2px; transform: rotate(18deg); }
-  .sf-nye-kit .ear::after {
-    content: ""; position: absolute; left: 3px; top: 3px;
-    width: 6px; height: 8px; border-radius: 1px 7px 0 0; background: #ffb6c1;
-  }
-  .sf-nye-kit .eye {
-    position: absolute; top: 10px; width: 5px; height: 6px;
-    background: #1e293b; border-radius: 50%;
-    animation: sfKitBlink 3.2s ease-in-out infinite;
-  }
-  .sf-nye-kit .eye.l { left: 8px; }
-  .sf-nye-kit .eye.r { right: 8px; }
-  .sf-nye-kit .nose {
-    position: absolute; left: 50%; top: 16px; transform: translateX(-50%);
-    width: 5px; height: 3px; background: #fb7185; border-radius: 50%;
-  }
-  .sf-nye-kit .mouth {
-    position: absolute; left: 50%; top: 19px; transform: translateX(-50%);
-    width: 10px; height: 5px; border: 1.5px solid #9a3412;
-    border-top: 0; border-radius: 0 0 8px 8px;
-  }
-  .sf-nye-kit .tail {
-    position: absolute; right: -2px; bottom: 14px;
-    width: 16px; height: 6px; border-radius: 6px;
-    background: #f0a878; transform-origin: left center;
-    animation: sfKitTail 0.9s ease-in-out infinite;
-  }
-  .sf-nye-kit.right .tail { background: #e8b06a; left: -2px; right: auto; transform-origin: right center; }
-  .sf-nye-kit .paw {
-    position: absolute; bottom: 2px; width: 10px; height: 8px;
-    background: #f8c6a8; border-radius: 4px;
-  }
-  .sf-nye-kit.left .paw.l  { left: 12px; animation: sfKitPaw 1.4s ease-in-out infinite; }
-  .sf-nye-kit.left .paw.r  { left: 28px; animation: sfKitPaw 1.4s ease-in-out infinite .2s; }
-  .sf-nye-kit.right .paw.l { left: 12px; animation: sfKitPaw 1.4s ease-in-out infinite .15s; }
-  .sf-nye-kit.right .paw.r { left: 28px; animation: sfKitPaw 1.4s ease-in-out infinite .35s; }
-  .sf-nye-kit .hat {
-    position: absolute; left: 50%; top: -16px; transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-bottom: 18px solid #ef4444;
-    filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
-  }
-  .sf-nye-kit .hat::after {
-    content: ""; position: absolute; left: -4px; top: -6px;
-    width: 8px; height: 8px; border-radius: 50%; background: #fde68a;
-    box-shadow: 0 0 6px #fbbf24;
-  }
-  .sf-nye-kit .party {
-    position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
-    font-size: 14px; animation: sfKitParty 1.1s ease-in-out infinite;
-  }
-  .sf-nye-kit.right .party { animation-delay: .25s; }
-  @keyframes sfKitDanceL {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-10px) rotate(6deg); }
-  }
-  @keyframes sfKitDanceR {
-    0%, 100% { transform: translateY(0) rotate(4deg) scaleX(-1); }
-    50% { transform: translateY(-10px) rotate(-6deg) scaleX(-1); }
-  }
-  @keyframes sfKitPaw {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  @keyframes sfKitTail {
-    0%, 100% { transform: rotate(-18deg); }
-    50% { transform: rotate(22deg); }
-  }
-  .sf-nye-kit.right .tail { animation-name: sfKitTailR; }
-  @keyframes sfKitTailR {
-    0%, 100% { transform: rotate(18deg); }
-    50% { transform: rotate(-22deg); }
-  }
-  @keyframes sfKitBlink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    95% { transform: scaleY(0.1); }
-  }
-  @keyframes sfKitParty {
-    0%, 100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
-    50% { transform: translateX(-50%) translateY(-8px) scale(1.15); opacity: .9; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .sf-nye-text, .sf-nye-year, .sf-nye-emoji,
-    .sf-nye-flower, .sf-nye-burst i, .sf-nye-flash,
-    .sf-nye-kit, .sf-nye-kit .paw, .sf-nye-kit .tail, .sf-nye-kit .eye, .sf-nye-kit .party {
+    .sf-nye-flower, .sf-nye-burst i, .sf-nye-flash {
       animation: none !important;
     }
-    .sf-nye-kit.right { transform: scaleX(-1); }
     .sf-nye-flower { opacity: .65; top: 18%; }
     .sf-nye-burst i, .sf-nye-flash { opacity: 0; }
   }
@@ -2690,7 +2565,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                     <button type="button" id="sfThemeBtn" onclick="sfToggleTheme()" class="app-power-btn" title="Switch to dark mode" aria-label="Toggle dark mode" aria-pressed="false">
                         <i class="fa-solid fa-moon text-xs"></i>
                     </button>
-                    <button type="button" id="deviceLinkHeaderBtn" onclick="SfLink.open()" class="app-power-btn" title="Multi-Device Link — QR &amp; Barcode" aria-label="Multi-Device Link">
+                    <button type="button" id="deviceLinkHeaderBtn" onclick="SfLink.open()" class="app-power-btn" title="Device Link — QR Code &amp; Barcode" aria-label="Device Link">
                         <i class="fa-solid fa-link text-xs"></i>
                     </button>
                     <button type="button" onclick="handleLogout()" class="app-power-btn active:scale-95 transition" title="Power Off — Exit to PIN Screen" aria-label="Power Off">
@@ -2732,34 +2607,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
                             <div class="sf-nye-flowers"><span class="sf-nye-garland top" style="left:0.00%;--s:22px;animation-delay:-0.39s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:6.25%;--s:16px;animation-delay:-1.16s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:12.50%;--s:22px;animation-delay:-1.92s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:18.75%;--s:16px;animation-delay:-2.58s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:25.00%;--s:22px;animation-delay:-2.81s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:31.25%;--s:16px;animation-delay:-1.37s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:37.50%;--s:22px;animation-delay:-1.94s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:43.75%;--s:16px;animation-delay:-0.64s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:50.00%;--s:22px;animation-delay:-2.72s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:56.25%;--s:16px;animation-delay:-0.67s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:62.50%;--s:22px;animation-delay:-1.70s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:68.75%;--s:16px;animation-delay:-2.41s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:75.00%;--s:22px;animation-delay:-1.16s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:81.25%;--s:16px;animation-delay:-1.34s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:87.50%;--s:22px;animation-delay:-2.10s;--p:#35d07f;--m:#fff7ae" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:93.75%;--s:16px;animation-delay:-1.93s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland top" style="left:100.00%;--s:22px;animation-delay:-0.79s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:0.00%;--s:22px;animation-delay:-0.12s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:6.25%;--s:16px;animation-delay:-2.57s;--p:#2ec5ff;--m:#fff06a" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:12.50%;--s:22px;animation-delay:-0.80s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:18.75%;--s:16px;animation-delay:-0.88s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:25.00%;--s:22px;animation-delay:-0.44s;--p:#ff4d8d;--m:#ffe14d" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:31.25%;--s:16px;animation-delay:-0.17s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:37.50%;--s:22px;animation-delay:-2.10s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:43.75%;--s:16px;animation-delay:-2.41s;--p:#ffffff;--m:#ffb300" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:50.00%;--s:22px;animation-delay:-2.50s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:56.25%;--s:16px;animation-delay:-1.59s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:62.50%;--s:22px;animation-delay:-0.76s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:68.75%;--s:16px;animation-delay:-1.93s;--p:#ff3b3b;--m:#ffd84d" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:75.00%;--s:22px;animation-delay:-2.15s;--p:#b86bff;--m:#ffe66d" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:81.25%;--s:16px;animation-delay:-0.96s;--p:#ffd21f;--m:#e8590c" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:87.50%;--s:22px;animation-delay:-2.53s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:93.75%;--s:16px;animation-delay:-1.10s;--p:#ff7a1a;--m:#fff3a0" aria-hidden="true"><b></b></span><span class="sf-nye-garland bottom" style="left:100.00%;--s:22px;animation-delay:-1.04s;--p:#ff6ad5;--m:#ffffff" aria-hidden="true"><b></b></span></div>
                             <div class="sf-nye-bursts"><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sf-nye-burst"><span class="sf-nye-flash"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
                         </div>
-                        
-                        <div class="sf-nye-kittens" aria-hidden="true">
-                            <div class="sf-nye-kit left" title="Party kitten">
-                                <span class="party">🎉</span>
-                                <div class="hat"></div>
-                                <div class="head">
-                                    <span class="ear l"></span><span class="ear r"></span>
-                                    <span class="eye l"></span><span class="eye r"></span>
-                                    <span class="nose"></span><span class="mouth"></span>
-                                </div>
-                                <div class="body"></div>
-                                <span class="paw l"></span><span class="paw r"></span>
-                                <span class="tail"></span>
-                            </div>
-                            <div class="sf-nye-kit right" title="Party kitten">
-                                <span class="party">✨</span>
-                                <div class="hat"></div>
-                                <div class="head">
-                                    <span class="ear l"></span><span class="ear r"></span>
-                                    <span class="eye l"></span><span class="eye r"></span>
-                                    <span class="nose"></span><span class="mouth"></span>
-                                </div>
-                                <div class="body"></div>
-                                <span class="paw l"></span><span class="paw r"></span>
-                                <span class="tail"></span>
-                            </div>
-                        </div>
-<div class="sf-nye-copy">
+                        <div class="sf-nye-copy">
                             <div class="sf-nye-row">
                                 <span class="sf-nye-emoji" aria-hidden="true">🎆</span>
                                 <span class="sf-nye-text">Happy New Year</span>
@@ -5637,7 +5485,7 @@ html.sf-dark .sf-ct-clear{background:#2a3a50;color:#cbd5e1;}
             </div>
 
             <button type="button" onclick="closeModal('backupModal'); SfLink.open();" class="w-full py-2.5 bg-emerald-600 text-white font-extrabold rounded-xl text-xs shadow flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-link"></i> Multi-Device Link (QR &amp; Barcode)
+                <i class="fa-solid fa-link"></i> Device Link (QR Code &amp; Barcode)
             </button>
 
             <!-- Share Same User Data to Another Device -->
@@ -14496,7 +14344,7 @@ window.addEventListener('DOMContentLoaded', () => {
 <div id="sfLinkModal" class="no-print" hidden role="dialog" aria-modal="true" aria-labelledby="sfLinkTitle">
     <div class="sfl-box">
         <div class="sfl-head">
-            <h3 id="sfLinkTitle">Multi-Device Link</h3>
+            <h3 id="sfLinkTitle">Device Link</h3>
             <button type="button" class="sfl-x" aria-label="Close" onclick="SfLink.close()">&times;</button>
         </div>
         <div id="sfLinkBody"></div>
@@ -14511,7 +14359,7 @@ const SfLink = (() => {
     const PREFIX = 'SFLINK1:';
     const ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
     const CODE_LEN = 16;
-    const MAX_DEVICES = 8;
+    const MAX_DEVICES = 4;
     const LIBS = {
         Peer: 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js',
         QRCode: 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
@@ -15106,7 +14954,7 @@ const SfLink = (() => {
             <div class="sfl-bar"><svg id="sfLinkBar" aria-label="Link barcode"></svg></div>
             <div class="sfl-cap">QR code and barcode carry the same one-time link</div>
             <div class="sfl-code" id="sfLinkCode">····</div>
-            <ol class="sfl-steps"><li>Open Sfinsys Pro on your <b>phone</b> and log in</li><li>Tap the <b>link icon</b> at the top (Device Link) → <b>Link another device</b></li><li>Scan the <b>QR code or barcode</b>, then type your registered mobile number on the phone</li></ol>
+            <ol class="sfl-steps"><li>Open Sfinsys Pro on your <b>phone</b> and log in</li><li>Tap the <b>link icon</b> at the top (Device Link) → <b>Link a Device</b></li><li>Scan the <b>QR code or barcode</b>, then type your registered mobile number on the phone</li></ol>
             <div class="sfl-note">Valid for 3 minutes, one use. Do not share this screen.</div>
             <button type="button" class="sfl-btn alt" onclick="SfLink.home()">Back</button>`);
         setStatus('Preparing code…');
@@ -15173,7 +15021,7 @@ const SfLink = (() => {
         if (!isAuthed()) return setStatus('Log in first.', true);
         const s = readState();
         if (s.role === 'companion') return setStatus('This device is itself linked to a phone. Link new devices from the phone.', true);
-        if (s.devices.filter(d => !d.revoked).length >= MAX_DEVICES) return setStatus(`Multi-device ready: link up to ${MAX_DEVICES} phones, tablets or computers. Remove one first.`, true);
+        if (s.devices.filter(d => !d.revoked).length >= MAX_DEVICES) return setStatus(`You can link up to ${MAX_DEVICES} devices. Remove one first.`, true);
         view('scan', `<video id="sfLinkVideo" class="sfl-video" playsinline muted autoplay></video>
             <div class="sfl-note">Point the camera at the QR code <b>or barcode</b> on your computer.</div>
             <label class="sfl-btn alt" style="cursor:pointer">Take / choose a photo of the QR or barcode<input type="file" accept="image/*" hidden onchange="SfLink.scanImage(this)"></label>
@@ -15371,14 +15219,14 @@ const SfLink = (() => {
         }).join('') : '';
         let actions = '';
         if (s.role !== 'companion') {
-            if (authed) actions += `<button type="button" class="sfl-btn" onclick="SfLink.showScanner()"><i class="fa-solid fa-qrcode"></i> Link another device (scan QR / barcode)</button>`;
+            if (authed) actions += `<button type="button" class="sfl-btn" onclick="SfLink.showScanner()"><i class="fa-solid fa-qrcode"></i> Link a Device (scan QR / barcode)</button>`;
             if (!s.role) actions += `<button type="button" class="sfl-btn ${authed ? 'alt' : ''}" onclick="SfLink.showQr()"><i class="fa-solid fa-desktop"></i> This is the computer: show QR code &amp; barcode</button>`;
         }
         const note = s.role === 'companion'
             ? 'Live sync: while Sfinsys Pro is open on both devices, every entry shows on the other device within a second or two. Entries made while the phone is offline are sent automatically when it reconnects.'
             : s.role === 'primary'
             ? 'Live sync: while Sfinsys Pro is open on both devices, every entry shows on the other device within a second or two. Entries made while the other device is offline are sent automatically when it reconnects.'
-            : 'On the computer choose <b>show QR code &amp; barcode</b> and type your registered mobile number. On the phone choose <b>Link another device</b>, scan it, and type the registered number again. Once linked, both apps stay in live sync while open with internet.';
+            : 'On the computer choose <b>show QR code &amp; barcode</b> and type your registered mobile number. On the phone choose <b>Link a Device</b>, scan it, and type the registered number again. Once linked, both apps stay in live sync while open with internet.';
         const live = authed && s.role && isLive() ? '<div class="sfl-live"><i class="fa-solid fa-circle-check"></i> Live — entries sync instantly</div>' : '';
         return live + list + actions + `<div class="sfl-note">${note}</div>`;
     }
@@ -16042,10 +15890,10 @@ const SfLink = (() => {
       "Device Link": "ಸಾಧನ ಸಂಪರ್ಕ",
       "Device Link (QR Code & Barcode)": "ಸಾಧನ ಸಂಪರ್ಕ (QR ಕೋಡ್ ಮತ್ತು ಬಾರ್‌ಕೋಡ್)",
       "Device Link — QR Code & Barcode": "ಸಾಧನ ಸಂಪರ್ಕ — QR ಕೋಡ್ ಮತ್ತು ಬಾರ್‌ಕೋಡ್",
-      "Link another device": "ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಿ",
-      "Link another device (scan QR / barcode)": "ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಿ (QR / ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ)",
-      "This computer hosts the link — show QR for more devices": "ಇದು ಕಂಪ್ಯೂಟರ್: QR ಕೋಡ್ ಮತ್ತು ಬಾರ್‌ಕೋಡ್ ತೋರಿಸಿ",
-      "QR & barcode to link phones, tablets & computers": "ಮೊಬೈಲ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್ ಸಂಪರ್ಕಿಸಲು QR ಕೋಡ್ ಮತ್ತು ಬಾರ್‌ಕೋಡ್",
+      "Link a Device": "ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಿ",
+      "Link a Device (scan QR / barcode)": "ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಿ (QR / ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ)",
+      "This is the computer: show QR code & barcode": "ಇದು ಕಂಪ್ಯೂಟರ್: QR ಕೋಡ್ ಮತ್ತು ಬಾರ್‌ಕೋಡ್ ತೋರಿಸಿ",
+      "QR code & barcode to link Mobile & Computer": "ಮೊಬೈಲ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್ ಸಂಪರ್ಕಿಸಲು QR ಕೋಡ್ ಮತ್ತು ಬಾರ್‌ಕೋಡ್",
       "Unlink": "ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ",
       "About Sfinsys Pro": "Sfinsys Pro ಬಗ್ಗೆ",
       "What Sfinsys Pro Helps You Do": "Sfinsys Pro ನಿಮಗೆ ಏನು ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ",
@@ -16868,10 +16716,10 @@ const SfLink = (() => {
       "Device Link": "ഉപകരണ ലിങ്ക്",
       "Device Link (QR Code & Barcode)": "ഉപകരണ ലിങ്ക് (QR കോഡും ബാർകോഡും)",
       "Device Link — QR Code & Barcode": "ഉപകരണ ലിങ്ക് — QR കോഡും ബാർകോഡും",
-      "Link another device": "ഉപകരണം ബന്ധിപ്പിക്കുക",
-      "Link another device (scan QR / barcode)": "ഉപകരണം ബന്ധിപ്പിക്കുക (QR / ബാർകോഡ് സ്കാൻ ചെയ്യുക)",
-      "This computer hosts the link — show QR for more devices": "ഇത് കമ്പ്യൂട്ടറാണ്: QR കോഡും ബാർകോഡും കാണിക്കുക",
-      "QR & barcode to link phones, tablets & computers": "മൊബൈലും കമ്പ്യൂട്ടറും ബന്ധിപ്പിക്കാൻ QR കോഡും ബാർകോഡും",
+      "Link a Device": "ഉപകരണം ബന്ധിപ്പിക്കുക",
+      "Link a Device (scan QR / barcode)": "ഉപകരണം ബന്ധിപ്പിക്കുക (QR / ബാർകോഡ് സ്കാൻ ചെയ്യുക)",
+      "This is the computer: show QR code & barcode": "ഇത് കമ്പ്യൂട്ടറാണ്: QR കോഡും ബാർകോഡും കാണിക്കുക",
+      "QR code & barcode to link Mobile & Computer": "മൊബൈലും കമ്പ്യൂട്ടറും ബന്ധിപ്പിക്കാൻ QR കോഡും ബാർകോഡും",
       "Unlink": "ബന്ധം വിച്ഛേദിക്കുക",
       "About Sfinsys Pro": "Sfinsys Pro-യെക്കുറിച്ച്",
       "What Sfinsys Pro Helps You Do": "Sfinsys Pro നിങ്ങളെ എന്തെല്ലാം ചെയ്യാൻ സഹായിക്കുന്നു",
